@@ -22,6 +22,7 @@ if errorlevel 1 (
   echo 没有检测到本地变更，直接检查推送...
 )
 
+set GIT_CONFIG_GLOBAL=NUL
 git push -u origin main
 if errorlevel 1 (
   echo [失败] 推送未成功，请检查网络或 GitHub 登录凭据。
