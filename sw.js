@@ -1,4 +1,4 @@
-const CACHE_NAME = 'study-quiz-cache-v2';
+const CACHE_NAME = 'study-quiz-cache-v3';
 
 const PRECACHE_ASSETS = [
   './',
@@ -9,7 +9,6 @@ const PRECACHE_ASSETS = [
   './icons/icon-180.png',
   './icons/icon-512.png',
   './js/storage.js',
-  './js/sample-data.js',
   './js/fintech-data.js',
   './js/frm-data.js',
   './js/parser.js',

@@ -3,7 +3,6 @@
 
   var StudyApp = (root.StudyApp = root.StudyApp || {});
   var Storage = StudyApp.Storage;
-  var SampleData = StudyApp.SampleData;
   var Parser = StudyApp.Parser;
   var Engine = StudyApp.PracticeEngine;
   var escapeHtml = Parser.escapeHtml;
@@ -199,21 +198,53 @@
     });
   }
 
-  function seedSampleIfNeeded() {
-    if (STATE.subjects.length === 0 && STATE.questions.length === 0 && !STATE.settings.seeded) {
-      var sample = SampleData.getSampleDataset();
-      return Promise.all(
-        sample.subjects.map(function (s) { return Storage.saveSubject(s); })
-      )
-        .then(function () {
-          return Storage.bulkSaveQuestions(sample.questions);
-        })
-        .then(function () {
-          return Storage.saveSettings(Object.assign({}, STATE.settings, { seeded: true }));
-        })
-        .then(reloadData);
-    }
-    return Promise.resolve();
+  var SAMPLE_SUBJECT_IDS = ['sub_cs_basics', 'sub_english_grammar', 'sub_world_history'];
+
+  function cleanupSampleSubjectsIfNeeded() {
+    return Storage.getSettings().then(function (currentSettings) {
+      if (currentSettings && currentSettings.sampleCleanedV1) {
+        return false;
+      }
+
+      var sampleSet = {};
+      SAMPLE_SUBJECT_IDS.forEach(function (id) { sampleSet[id] = true; });
+
+      return Promise.all([
+        Storage.getSubjects(),
+        Storage.getQuestions()
+      ]).then(function (res) {
+        var subs = res[0] || [];
+        var qs = res[1] || [];
+        var subsToDelete = subs.filter(function (s) { return Boolean(sampleSet[s.id]); });
+        var orphanQIds = qs
+          .filter(function (q) { return Boolean(sampleSet[q.subjectId]); })
+          .map(function (q) { return q.id; });
+
+        return Promise.all(
+          subsToDelete.map(function (s) { return Storage.deleteSubject(s.id); })
+        )
+          .then(function () {
+            return orphanQIds.length ? Storage.bulkDeleteQuestions(orphanQIds) : Promise.resolve();
+          })
+          .then(function () {
+            var nextSettings = Object.assign({}, currentSettings || STATE.settings, {
+              seeded: true,
+              sampleCleanedV1: true
+            });
+            return Storage.saveSettings(nextSettings);
+          })
+          .then(reloadData)
+          .then(function () {
+            if (sampleSet[STATE.importTargetSubjectId]) {
+              STATE.importTargetSubjectId = STATE.subjects.length ? STATE.subjects[0].id : '';
+            }
+            if (sampleSet[STATE.bankSubjectId]) {
+              STATE.bankSubjectId = 'all';
+            }
+            return subsToDelete.length > 0 || orphanQIds.length > 0;
+          });
+      });
+    });
   }
 
   function normalizeCompareText(s) {
@@ -1936,7 +1967,6 @@
       '      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:4px;">' +
       '        <button type="button" class="btn btn-secondary btn-sm" id="backupExportBtn">导出全库备份 (.json)</button>' +
       '        <button type="button" class="btn btn-secondary btn-sm" id="backupImportBtn">恢复全库备份</button>' +
-      '        <button type="button" class="btn btn-outline btn-sm" id="restoreSampleBtn">恢复示例题库</button>' +
       '        <button type="button" class="btn btn-outline btn-sm" id="syncBuiltinPacksBtn">重新同步内置题库</button>' +
       '        <input type="file" id="backupFileInput" accept=".json,application/json" style="display:none;">' +
       '      </div>' +
@@ -2160,21 +2190,6 @@
         }
       };
       reader.readAsText(file, 'utf-8');
-    };
-
-    $('restoreSampleBtn').onclick = function () {
-      confirmDialog('恢复内置示例题库', '将重新写入 3 个示例科目与 20 道演示题（合并模式，不会删除你已有的自建题库）。', '确认恢复', false)
-        .then(function (ok) {
-          if (!ok) return;
-          var sample = SampleData.getSampleDataset();
-          Promise.all(sample.subjects.map(function (s) { return Storage.saveSubject(s); }))
-            .then(function () { return Storage.bulkSaveQuestions(sample.questions); })
-            .then(reloadData)
-            .then(function () {
-              showToast('示例题库已恢复', 'success');
-              renderCurrentView();
-            });
-        });
     };
 
     $('syncBuiltinPacksBtn').onclick = function () {
@@ -2463,7 +2478,7 @@
         }
         return reloadData();
       })
-      .then(seedSampleIfNeeded)
+      .then(cleanupSampleSubjectsIfNeeded)
       .then(function () {
         return syncBuiltinPacksIfNeeded(false);
       })
@@ -2489,6 +2504,7 @@
   StudyApp.App = {
     navigateTo: navigateTo,
     sortTagsNaturally: sortTagsNaturally,
-    syncBuiltinPacks: syncBuiltinPacksIfNeeded
+    syncBuiltinPacks: syncBuiltinPacksIfNeeded,
+    cleanupSampleSubjects: cleanupSampleSubjectsIfNeeded
   };
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -27,6 +27,7 @@
       id: 'app_settings',
       theme: 'light',
       seeded: false,
+      sampleCleanedV1: false,
       importedPacks: {},
       defaultCount: 10,
       defaultMode: 'instant',
