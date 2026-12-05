@@ -990,7 +990,7 @@
       '    </div>' +
       '  </div>' +
       '  <div class="kbd-hint-bar">' +
-      '    <span><span class="kbd">1-6</span> / <span class="kbd">A-F</span> 选择选项</span>' +
+      '    <span><span class="kbd">1-8</span> / <span class="kbd">A-H</span> 选择选项</span>' +
       '    <span><span class="kbd">Enter</span> 提交或下一题</span>' +
       '    <span><span class="kbd">Space</span> 查看参考答案</span>' +
       '    <span><span class="kbd">S</span> 收藏题目</span>' +
@@ -2193,7 +2193,7 @@
     };
 
     $('syncBuiltinPacksBtn').onclick = function () {
-      confirmDialog('重新同步内置题库', '将合并同步全部内置题库（金融科技、金融风险管理），自动匹配已有同名科目并跳过重复题目，不会删除你已有的自建数据。', '确认同步', false)
+      confirmDialog('重新同步内置题库', '将合并同步全部内置题库（金融科技、金融风险管理、计量经济学），自动匹配已有同名科目并跳过重复题目，不会删除你已有的自建数据。', '确认同步', false)
         .then(function (ok) {
           if (!ok) return;
           syncBuiltinPacksIfNeeded(true).then(function (count) {
@@ -2419,12 +2419,12 @@
       var q = item.question;
       var keyUpper = e.key.toUpperCase();
 
-      if (/^[1-6]$/.test(e.key)) {
+      if (/^[1-8]$/.test(e.key)) {
         var letter = String.fromCharCode(64 + Number(e.key));
         handleSelectOption(letter);
         return;
       }
-      if (/^[A-F]$/.test(keyUpper)) {
+      if (/^[A-H]$/.test(keyUpper)) {
         handleSelectOption(keyUpper);
         return;
       }

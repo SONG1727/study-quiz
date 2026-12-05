@@ -53,7 +53,7 @@
     }
     var s = String(raw || '').trim().toUpperCase();
     if (!s) return [];
-    var letters = s.match(/[A-F]/g);
+    var letters = s.match(/[A-H]/g);
     if (!letters) return [];
     var seen = {};
     var unique = [];
@@ -156,7 +156,7 @@
       }
       var validKeys = {};
       options.forEach(function (o, idx) {
-        if (!/^[A-F]$/.test(o.key)) o.key = String.fromCharCode(65 + idx);
+        if (!/^[A-H]$/.test(o.key)) o.key = String.fromCharCode(65 + idx);
         validKeys[o.key] = true;
       });
       var letters = parseAnswerLetters(rawAnswer).filter(function (k) { return validKeys[k]; });
