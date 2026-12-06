@@ -484,8 +484,8 @@ body.sidebar-collapsed .sidebar {
   justify-content: center;
 }
 
-.compact-menu-btn,
-.compact-theme-btn,
+.icon-btn.compact-menu-btn,
+.icon-btn.compact-theme-btn,
 .tablet-tab-bar,
 .mobile-tab-bar {
   display: none;
@@ -1676,8 +1676,8 @@ body.sidebar-collapsed .sidebar {
     display: none;
   }
 
-  .compact-menu-btn,
-  .compact-theme-btn {
+  .icon-btn.compact-menu-btn,
+  .icon-btn.compact-theme-btn {
     display: inline-flex;
   }
 
@@ -1730,6 +1730,16 @@ body.sidebar-collapsed .sidebar {
 
 /* 平板端顶部居中浮动 Liquid Glass Tab Bar */
 @media (min-width: 769px) and (max-width: 1023px) {
+  .top-bar-leading {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .top-bar-trailing {
+    flex: 1;
+    justify-content: flex-end;
+  }
+
   .tablet-tab-bar {
     display: inline-flex;
     align-items: center;
@@ -1739,6 +1749,7 @@ body.sidebar-collapsed .sidebar {
     background: var(--glass-bg-strong);
     border: 1px solid var(--border);
     box-shadow: var(--shadow-sm);
+    flex-shrink: 0;
   }
 
   .tablet-tab-bar .nav-item {
