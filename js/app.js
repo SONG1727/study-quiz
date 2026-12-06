@@ -28,8 +28,15 @@
     bankType: 'all',
     bankMastery: 'all',
     bankSelectedIds: {},
+    bankStudyMode: false,
+    bankRevealedIds: {},
     // Practice view state
     practicePhase: 'setup', // 'setup' | 'running' | 'summary'
+    practiceFontSize: 'md', // 'sm' | 'md' | 'lg'
+    practiceAutoNext: false,
+    practiceFocusMode: false,
+    practiceMapOpen: false,
+    autoNextTimerId: null,
     practiceConfig: {
       subjectId: 'all',
       strategy: 'random',
@@ -170,7 +177,7 @@
     document.documentElement.setAttribute('data-theme', t);
     var themeMeta = document.querySelector('meta[name="theme-color"]');
     if (themeMeta) {
-      themeMeta.setAttribute('content', t === 'dark' ? '#000000' : '#f2f2f7');
+      themeMeta.setAttribute('content', t === 'dark' ? '#0b1017' : '#eff2f5');
     }
     var label = $('themeSwitchLabel');
     if (label) {
@@ -197,6 +204,12 @@
       STATE.questions = res[1];
       STATE.sessions = res[2];
       STATE.settings = res[3];
+      if (STATE.settings && STATE.settings.practiceFontSize) {
+        STATE.practiceFontSize = STATE.settings.practiceFontSize;
+      }
+      if (STATE.settings && typeof STATE.settings.practiceAutoNext === 'boolean') {
+        STATE.practiceAutoNext = STATE.settings.practiceAutoNext;
+      }
       if (!STATE.importTargetSubjectId && STATE.subjects.length) {
         STATE.importTargetSubjectId = STATE.subjects[0].id;
       }
@@ -423,16 +436,34 @@
     if (backdrop) backdrop.classList.remove('open');
   }
 
+  function clearAutoNextTimer() {
+    if (STATE.autoNextTimerId) {
+      clearTimeout(STATE.autoNextTimerId);
+      STATE.autoNextTimerId = null;
+    }
+  }
+
+  function exitFocusMode() {
+    STATE.practiceFocusMode = false;
+    if (typeof document !== 'undefined' && document.body && document.body.classList) {
+      document.body.classList.remove('focus-mode');
+    }
+  }
+
   function stopPracticeTimer() {
     if (STATE.practiceTimerId) {
       clearInterval(STATE.practiceTimerId);
       STATE.practiceTimerId = null;
     }
+    clearAutoNextTimer();
   }
 
   function navigateTo(viewName) {
     if (STATE.view === 'practice' && STATE.practicePhase === 'running' && viewName !== 'practice') {
       stopPracticeTimer();
+      exitFocusMode();
+    } else if (viewName !== 'practice') {
+      exitFocusMode();
     }
     STATE.view = viewName;
     setNavActive(viewName);
@@ -458,8 +489,180 @@
   }
 
   // =========================================================================
-  // 1. 学习总览 (Dashboard)
+  // 1. 学习总览 (Dashboard & Study Analytics)
   // =========================================================================
+  function localDateKey(ts) {
+    var d = new Date(ts || Date.now());
+    var y = d.getFullYear();
+    var m = String(d.getMonth() + 1).padStart(2, '0');
+    var day = String(d.getDate()).padStart(2, '0');
+    return y + '-' + m + '-' + day;
+  }
+
+  function computeStudyActivity() {
+    var todayStr = localDateKey(Date.now());
+    var activeDays = {};
+    var todaySessionTotal = 0;
+    var todayQuestionsTouched = 0;
+
+    (STATE.sessions || []).forEach(function (ses) {
+      if (!ses || !ses.finishedAt) return;
+      var k = localDateKey(ses.finishedAt);
+      activeDays[k] = true;
+      if (k === todayStr) {
+        todaySessionTotal += Number(ses.total) || 0;
+      }
+    });
+
+    (STATE.questions || []).forEach(function (q) {
+      var ts = q && q.stats && q.stats.lastPracticedAt;
+      if (ts) {
+        var k = localDateKey(ts);
+        activeDays[k] = true;
+        if (k === todayStr) {
+          todayQuestionsTouched += 1;
+        }
+      }
+    });
+
+    var streakDays = 0;
+    var cursor = new Date();
+    cursor.setHours(12, 0, 0, 0);
+    if (!activeDays[localDateKey(cursor.getTime())]) {
+      cursor.setDate(cursor.getDate() - 1);
+    }
+    while (activeDays[localDateKey(cursor.getTime())]) {
+      streakDays += 1;
+      cursor.setDate(cursor.getDate() - 1);
+    }
+
+    return {
+      todayCount: Math.max(todaySessionTotal, todayQuestionsTouched),
+      streakDays: streakDays
+    };
+  }
+
+  function computeWeakChapters(limit) {
+    var buckets = {};
+    (STATE.questions || []).forEach(function (q) {
+      if (!q || !Array.isArray(q.tags) || !q.tags.length) return;
+      var st = q.stats || {};
+      var sub = getSubjectById(q.subjectId);
+      var subName = sub ? sub.name : getQuestionSubjectName(q.subjectId);
+      var subColor = (sub && sub.color) || '#1b4fd8';
+
+      q.tags.forEach(function (tag) {
+        var key = q.subjectId + '||' + tag;
+        if (!buckets[key]) {
+          buckets[key] = {
+            subjectId: q.subjectId,
+            subjectName: subName,
+            color: subColor,
+            tag: tag,
+            count: 0,
+            practiced: 0,
+            wrong: 0,
+            masterySum: 0
+          };
+        }
+        var b = buckets[key];
+        b.count += 1;
+        b.masterySum += typeof st.mastery === 'number' ? st.mastery : 0;
+        if ((st.attempts || 0) > 0) b.practiced += 1;
+        if ((st.wrong || 0) > 0) b.wrong += st.wrong;
+      });
+    });
+
+    var list = Object.keys(buckets)
+      .map(function (k) {
+        var b = buckets[k];
+        return {
+          subjectId: b.subjectId,
+          subjectName: b.subjectName,
+          color: b.color,
+          tag: b.tag,
+          count: b.count,
+          practiced: b.practiced,
+          wrong: b.wrong,
+          avgMastery: b.count > 0 ? Math.round(b.masterySum / b.count) : 0
+        };
+      })
+      .filter(function (item) {
+        return item.wrong > 0 || (item.practiced > 0 && item.avgMastery < 75);
+      });
+
+    list.sort(function (a, b) {
+      if ((b.wrong > 0) !== (a.wrong > 0)) return b.wrong > 0 ? 1 : -1;
+      if (a.avgMastery !== b.avgMastery) return a.avgMastery - b.avgMastery;
+      return b.wrong - a.wrong;
+    });
+
+    return list.slice(0, limit || 3);
+  }
+
+  function computeRecommendedPractice(wrongQCount) {
+    if (!STATE.subjects.length || !STATE.questions.length) {
+      return {
+        empty: true,
+        kicker: '开始备考',
+        title: '创建或导入你的第一份题库',
+        desc: '建立学习科目并导入选择题或判断题后，即可开始随机抽题与智能薄弱训练。',
+        ctaLabel: '前往导入题库'
+      };
+    }
+
+    if (wrongQCount >= 3) {
+      return {
+        subjectId: 'all',
+        strategy: 'wrong',
+        count: Math.min(10, wrongQCount),
+        kicker: '错题清零建议',
+        title: '专项复盘 ' + wrongQCount + ' 道待攻克错题',
+        desc: '系统已汇总你历史答错的题目，建议先完成一轮 10 题错题专项巩固。',
+        ctaLabel: '开始错题专项'
+      };
+    }
+
+    var candidates = STATE.subjects
+      .map(function (sub) {
+        var qs = STATE.questions.filter(function (q) { return q.subjectId === sub.id; });
+        var practiced = qs.filter(function (q) { return q.stats && q.stats.attempts > 0; }).length;
+        var sumM = qs.reduce(function (acc, q) { return acc + ((q.stats && q.stats.mastery) || 0); }, 0);
+        return {
+          sub: sub,
+          total: qs.length,
+          unpracticed: qs.length - practiced,
+          avgMastery: qs.length ? sumM / qs.length : 100
+        };
+      })
+      .filter(function (c) { return c.total > 0; });
+
+    candidates.sort(function (a, b) {
+      if (a.avgMastery !== b.avgMastery) return a.avgMastery - b.avgMastery;
+      return b.unpracticed - a.unpracticed;
+    });
+
+    var pick = candidates[0];
+    return {
+      subjectId: pick.sub.id,
+      strategy: 'smart',
+      count: Math.min(10, pick.total),
+      kicker: '推荐下一轮练习',
+      title: pick.sub.name + '：还有 ' + pick.unpracticed + ' 题未覆盖',
+      desc: '按薄弱优先策略随机抽取 10 题，未练过与掌握度偏低的题目将优先出现。',
+      ctaLabel: '开始 ' + pick.sub.name + ' 10 题'
+    };
+  }
+
+  function startChapterPractice(subjectId, tag) {
+    STATE.practiceConfig.subjectId = subjectId || 'all';
+    STATE.practiceConfig.tag = tag || 'all';
+    STATE.practiceConfig.strategy = 'smart';
+    STATE.practiceConfig.types = ['single', 'multiple', 'boolean', 'short'];
+    STATE.practiceConfig.count = '10';
+    beginPracticeSession(STATE.practiceConfig);
+  }
+
   function renderDashboard(container) {
     var totalQ = STATE.questions.length;
     var practicedQ = 0;
@@ -475,7 +678,48 @@
       if (st.wrong > 0) wrongQCount += 1;
     });
 
+    var coveragePct = totalQ > 0 ? Math.round((practicedQ / totalQ) * 100) : 0;
     var accuracyPct = totalAttempts > 0 ? Math.round((totalCorrect / totalAttempts) * 100) : 0;
+    var activity = computeStudyActivity();
+    var rec = computeRecommendedPractice(wrongQCount);
+    var weakChapters = computeWeakChapters(3);
+
+    var heroHtml =
+      '<section class="study-hero" aria-label="今日备考焦点台">' +
+      '  <div class="hero-focus-pane">' +
+      '    <div>' +
+      '      <div class="hero-context-line">' + escapeHtml(rec.kicker) + '</div>' +
+      '      <h1 class="hero-title">' + escapeHtml(rec.title) + '</h1>' +
+      '      <p class="hero-desc">' + escapeHtml(rec.desc) + '</p>' +
+      '    </div>' +
+      '    <div class="hero-cta-row">' +
+      '      <button type="button" class="btn btn-primary btn-lg" id="dashHeroStartBtn">' + escapeHtml(rec.ctaLabel) + '</button>' +
+      (wrongQCount > 0 && rec.strategy !== 'wrong'
+        ? '<button type="button" class="btn btn-secondary" id="dashHeroWrongBtn">错题专项 (' + wrongQCount + ')</button>'
+        : '<button type="button" class="btn btn-secondary" id="dashStartRandomBtn">全科随机抽题</button>') +
+      '      <button type="button" class="btn btn-secondary" id="dashHeroExamBtn">模拟测验</button>' +
+      '    </div>' +
+      '  </div>' +
+      '  <div class="hero-ledger-pane">' +
+      '    <div>' +
+      '      <div class="hero-ledger-head">' +
+      '        <span class="hero-ledger-label">总题库覆盖进度</span>' +
+      '        <span class="hero-ledger-pct">' + coveragePct + '%</span>' +
+      '      </div>' +
+      '      <div class="hero-ledger-track"><div class="hero-ledger-fill" style="width:' + coveragePct + '%"></div></div>' +
+      '    </div>' +
+      '    <div class="hero-ledger-metrics">' +
+      '      <div><div class="ledger-metric-label">题库总题数</div><div class="ledger-metric-val">' + totalQ + '</div></div>' +
+      '      <div><div class="ledger-metric-label">已覆盖题目</div><div class="ledger-metric-val">' + practicedQ + '</div></div>' +
+      '      <div><div class="ledger-metric-label">历史正确率</div><div class="ledger-metric-val">' + accuracyPct + '%</div></div>' +
+      '      <div><div class="ledger-metric-label">待攻克错题</div><div class="ledger-metric-val" style="color:' + (wrongQCount ? 'var(--danger)' : 'var(--success)') + '">' + wrongQCount + '</div></div>' +
+      '    </div>' +
+      '    <div class="hero-ledger-streak">' +
+      '      <span>今日已刷 <strong>' + activity.todayCount + '</strong> 题</span>' +
+      '      <span>连续学习 <strong>' + activity.streakDays + '</strong> 天</span>' +
+      '    </div>' +
+      '  </div>' +
+      '</section>';
 
     var subjectsHtml = '';
     if (STATE.subjects.length === 0) {
@@ -490,14 +734,40 @@
       STATE.subjects.forEach(function (sub) {
         var qs = STATE.questions.filter(function (q) { return q.subjectId === sub.id; });
         var subMastery = 0;
+        var subPracticed = 0;
         if (qs.length > 0) {
-          var sum = qs.reduce(function (acc, q) { return acc + ((q.stats && q.stats.mastery) || 0); }, 0);
+          var sum = 0;
+          qs.forEach(function (q) {
+            sum += (q.stats && q.stats.mastery) || 0;
+            if (q.stats && q.stats.attempts > 0) subPracticed += 1;
+          });
           subMastery = Math.round(sum / qs.length);
         }
+
+        var tags = collectTagsForSubject(sub.id);
+        var chapterChipsHtml = '';
+        if (tags.length > 0) {
+          chapterChipsHtml = '<div class="chapter-chip-row">';
+          tags.slice(0, 4).forEach(function (tag) {
+            var tagCnt = qs.filter(function (q) { return Array.isArray(q.tags) && q.tags.indexOf(tag) !== -1; }).length;
+            chapterChipsHtml +=
+              '<button type="button" class="chapter-chip dash-chapter-btn" data-sub="' + escapeHtml(sub.id) + '" data-tag="' + escapeHtml(tag) + '" title="点击直接抽取该章节题目">' +
+              '  <span>' + escapeHtml(tag) + '</span>' +
+              '  <span class="chapter-chip-count">' + tagCnt + '</span>' +
+              '</button>';
+          });
+          if (tags.length > 4) {
+            chapterChipsHtml +=
+              '<button type="button" class="chapter-chip dash-manage-sub" data-sub="' + escapeHtml(sub.id) + '">+' + (tags.length - 4) + ' 章</button>';
+          }
+          chapterChipsHtml += '</div>';
+        }
+
+        var subAccent = escapeHtml(sub.color || '#1b4fd8');
         subjectsHtml +=
-          '<div class="subject-card">' +
+          '<div class="subject-card" style="--sub-accent:' + subAccent + '">' +
           '  <div class="subject-top">' +
-          '    <div class="subject-badge-icon" style="background:' + escapeHtml(sub.color || '#3b6ff5') + '">' + escapeHtml(sub.icon || '📘') + '</div>' +
+          '    <div class="subject-badge-icon" style="background:' + subAccent + '">' + escapeHtml(sub.icon || '📘') + '</div>' +
           '    <div class="subject-meta">' +
           '      <h3 class="subject-title">' + escapeHtml(sub.name) + '</h3>' +
           '      <p class="subject-desc">' + escapeHtml(sub.description || '暂无科目简介') + '</p>' +
@@ -505,21 +775,48 @@
           '    <span class="badge">' + qs.length + ' 题</span>' +
           '  </div>' +
           '  <div class="progress-wrap">' +
-          '    <div class="progress-meta"><span>平均掌握度</span><strong>' + subMastery + '%</strong></div>' +
-          '    <div class="progress-track"><div class="progress-fill" style="width:' + subMastery + '%;background:' + escapeHtml(sub.color || '#3b6ff5') + '"></div></div>' +
+          '    <div class="progress-meta"><span>已覆盖 ' + subPracticed + '/' + qs.length + '</span><strong>掌握度 ' + subMastery + '%</strong></div>' +
+          '    <div class="progress-track"><div class="progress-fill" style="width:' + subMastery + '%;background:' + subAccent + '"></div></div>' +
           '  </div>' +
+          chapterChipsHtml +
           '  <div class="subject-actions">' +
-          '    <button type="button" class="btn btn-primary btn-sm dash-quick-quiz" data-sub="' + escapeHtml(sub.id) + '">随机抽10题</button>' +
-          '    <button type="button" class="btn btn-secondary btn-sm dash-manage-sub" data-sub="' + escapeHtml(sub.id) + '">管理题库</button>' +
+          '    <button type="button" class="btn btn-secondary btn-sm dash-quick-quiz" data-sub="' + escapeHtml(sub.id) + '">抽 10 题</button>' +
+          '    <button type="button" class="btn btn-outline btn-sm dash-manage-sub" data-sub="' + escapeHtml(sub.id) + '">浏览与背题</button>' +
           '  </div>' +
           '</div>';
       });
       subjectsHtml += '</div>';
     }
 
+    var weaknessHtml = '';
+    if (weakChapters.length > 0) {
+      weaknessHtml =
+        '<div class="weakness-section">' +
+        '  <div class="section-title"><span>薄弱章节诊断</span><span style="font-size:12.5px;font-weight:500;color:var(--text-muted);">按错题频次与低掌握度排序</span></div>' +
+        '  <div class="weakness-grid">' +
+        weakChapters
+          .map(function (w) {
+            return (
+              '<div class="weakness-card">' +
+              '  <div>' +
+              '    <div class="weakness-sub">' + escapeHtml(w.subjectName) + '</div>' +
+              '    <div class="weakness-tag" title="' + escapeHtml(w.tag) + '">' + escapeHtml(w.tag) + '</div>' +
+              '  </div>' +
+              '  <div class="weakness-foot">' +
+              '    <span style="color:var(--text-secondary);">掌握度 <strong>' + w.avgMastery + '%</strong>' + (w.wrong > 0 ? ' / 错 ' + w.wrong + ' 次' : '') + '</span>' +
+              '    <button type="button" class="btn btn-secondary btn-sm dash-chapter-btn" data-sub="' + escapeHtml(w.subjectId) + '" data-tag="' + escapeHtml(w.tag) + '">专项攻克</button>' +
+              '  </div>' +
+              '</div>'
+            );
+          })
+          .join('') +
+        '  </div>' +
+        '</div>';
+    }
+
     var sessionsHtml = '';
     if (STATE.sessions.length === 0) {
-      sessionsHtml = '<div class="empty-state" style="padding:22px 10px;"><p style="margin:0;">暂无练习记录，快去随机抽一组题目热热身吧！</p></div>';
+      sessionsHtml = '<div class="empty-state" style="padding:22px 10px;"><p style="margin:0;">暂无练习记录，点击上方按钮开始你的第一轮刷题。</p></div>';
     } else {
       sessionsHtml =
         '<div class="preview-table-wrap"><table class="data-table"><thead><tr>' +
@@ -540,33 +837,49 @@
     }
 
     container.innerHTML =
-      '<div class="page-header">' +
-      '  <div>' +
-      '    <h1 class="page-title">学习总览</h1>' +
-      '    <p class="page-subtitle">分好科目、导入题库，随时随机抽题巩固记忆</p>' +
-      '  </div>' +
-      '  <div class="header-actions">' +
-      '    <button type="button" class="btn btn-secondary" id="dashImportBtn">导入题库</button>' +
-      '    <button type="button" class="btn btn-primary" id="dashStartRandomBtn">全科随机抽题</button>' +
+      heroHtml +
+      '<div class="section-title">' +
+      '  <span>学科进度矩阵</span>' +
+      '  <div style="display:flex;gap:8px;flex-wrap:wrap;">' +
+      '    <button type="button" class="btn btn-outline btn-sm" id="dashImportBtn">导入题库</button>' +
+      '    <button type="button" class="btn btn-secondary btn-sm" id="dashNewSubjectBtn">+ 新建科目</button>' +
       '  </div>' +
       '</div>' +
-      '<div class="stats-grid">' +
-      '  <div class="stat-card"><div class="stat-label">题库总题数</div><div class="stat-value">' + totalQ + '</div><div class="stat-hint">共 ' + STATE.subjects.length + ' 个科目</div></div>' +
-      '  <div class="stat-card"><div class="stat-label">已覆盖题目</div><div class="stat-value">' + practicedQ + '</div><div class="stat-hint">覆盖率 ' + (totalQ ? Math.round((practicedQ / totalQ) * 100) : 0) + '%</div></div>' +
-      '  <div class="stat-card"><div class="stat-label">历史正确率</div><div class="stat-value">' + accuracyPct + '%</div><div class="stat-hint">累计作答 ' + totalAttempts + ' 次</div></div>' +
-      '  <div class="stat-card"><div class="stat-label">待攻克错题</div><div class="stat-value" style="color:' + (wrongQCount ? 'var(--danger)' : 'var(--success)') + '">' + wrongQCount + '</div><div class="stat-hint">可在错题本专项重练</div></div>' +
-      '</div>' +
-      '<div class="section-title"><span>我的学习科目</span><button type="button" class="btn btn-secondary btn-sm" id="dashNewSubjectBtn">+ 新建科目</button></div>' +
       subjectsHtml +
+      weaknessHtml +
       '<div class="card">' +
       '  <div class="section-title" style="margin-bottom:10px;"><span>最近练习记录</span></div>' +
       sessionsHtml +
       '</div>';
 
+    var heroStartBtn = $('dashHeroStartBtn');
+    if (heroStartBtn) {
+      heroStartBtn.onclick = function () {
+        if (rec.empty) navigateTo('import');
+        else startQuickPractice(rec.subjectId, rec.strategy, rec.count);
+      };
+    }
+    var heroWrongBtn = $('dashHeroWrongBtn');
+    if (heroWrongBtn) {
+      heroWrongBtn.onclick = function () {
+        startQuickPractice('all', 'wrong', 10);
+      };
+    }
+    var heroExamBtn = $('dashHeroExamBtn');
+    if (heroExamBtn) {
+      heroExamBtn.onclick = function () {
+        STATE.practiceConfig.mode = 'exam';
+        STATE.practicePhase = 'setup';
+        navigateTo('practice');
+      };
+    }
     $('dashImportBtn').onclick = function () { navigateTo('import'); };
-    $('dashStartRandomBtn').onclick = function () {
-      startQuickPractice('all', 'random', 10);
-    };
+    var startRandBtn = $('dashStartRandomBtn');
+    if (startRandBtn) {
+      startRandBtn.onclick = function () {
+        startQuickPractice('all', 'random', 10);
+      };
+    }
     var newSubBtn = $('dashNewSubjectBtn');
     if (newSubBtn) newSubBtn.onclick = function () { openSubjectModal(null); };
     var emptySubBtn = $('dashCreateSubBtn');
@@ -574,7 +887,7 @@
 
     container.querySelectorAll('.dash-quick-quiz').forEach(function (btn) {
       btn.onclick = function () {
-        startQuickPractice(btn.getAttribute('data-sub'), 'random', 10);
+        startQuickPractice(btn.getAttribute('data-sub'), 'smart', 10);
       };
     });
     container.querySelectorAll('.dash-manage-sub').forEach(function (btn) {
@@ -582,6 +895,11 @@
         STATE.bankSubjectId = btn.getAttribute('data-sub');
         STATE.bankTag = 'all';
         navigateTo('bank');
+      };
+    });
+    container.querySelectorAll('.dash-chapter-btn').forEach(function (btn) {
+      btn.onclick = function () {
+        startChapterPractice(btn.getAttribute('data-sub'), btn.getAttribute('data-tag'));
       };
     });
   }
@@ -809,7 +1127,7 @@
       '      </div>' +
       '    </div>' +
       '    <div style="margin-top:22px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">' +
-      '      <span style="font-size:13px;color:var(--text-muted);">提示：练习时可使用快捷键 1-6 / A-F 选答案、Enter 提交/下一题、S 收藏</span>' +
+      '      <span style="font-size:13px;color:var(--text-muted);">提示：练习时可使用快捷键 1-8 / A-H 选答案、Enter 提交/下一题、S 收藏</span>' +
       '      <button type="button" class="btn btn-primary btn-lg" id="startPracticeBtn"' + (matchCount === 0 ? ' disabled' : '') + '>开始抽题练习</button>' +
       '    </div>' +
       '  </div>' +
@@ -1007,52 +1325,116 @@
 
     var needSubmitBtn = !isExam && q.type !== 'short' && !item.submitted;
     var isLast = ses.currentIndex === total - 1;
+    var answeredCount = ses.items.filter(function (it) {
+      return isExam ? (it.userSelected.length > 0 || (it.userText || '').trim().length > 0) : it.submitted;
+    }).length;
+    var gradedItems = ses.items.filter(function (it) { return it.submitted; });
+    var liveCorrect = gradedItems.filter(function (it) { return it.isCorrect; }).length;
+    var liveAcc = gradedItems.length > 0 ? Math.round((liveCorrect / gradedItems.length) * 100) : 0;
 
-    container.innerHTML =
-      '<div class="practice-shell">' +
-      '  <div class="practice-topbar">' +
-      '    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">' +
-      '      <button type="button" class="btn btn-outline btn-sm" id="exitPracticeBtn">退出练习</button>' +
-      '      <span class="badge badge-primary">' + escapeHtml(ses.subjectName) + '</span>' +
-      '      <span class="badge">' + escapeHtml(ses.strategyLabel) + '</span>' +
-      '    </div>' +
-      '    <div style="display:flex;align-items:center;gap:14px;">' +
-      '      <span>第 <strong>' + (ses.currentIndex + 1) + '</strong> / ' + total + ' 题</span>' +
-      '      <span class="badge" id="practiceTimerText">' + escapeHtml(formatDuration(ses.elapsedSec)) + '</span>' +
+    var qmapCellsHtml = ses.items
+      .map(function (it, idx) {
+        var cls = 'qmap-cell';
+        if (idx === ses.currentIndex) cls += ' is-current';
+        if (it.question && it.question.starred) cls += ' is-starred';
+        if (isExam) {
+          if (it.userSelected.length > 0 || (it.userText || '').trim().length > 0) cls += ' is-answered';
+        } else if (it.submitted) {
+          cls += it.isCorrect ? ' is-correct' : ' is-wrong';
+        }
+        return '<button type="button" class="' + cls + '" data-qmap-idx="' + idx + '" aria-label="第 ' + (idx + 1) + ' 题">' + (idx + 1) + '</button>';
+      })
+      .join('');
+
+    var qmapPanelHtml =
+      '<aside class="question-map-panel' + (STATE.practiceMapOpen ? ' is-open' : '') + '" id="questionMapPanel" aria-label="答题卡">' +
+      '  <div class="qmap-header">' +
+      '    <span class="qmap-title">答题卡</span>' +
+      '    <span class="qmap-count">' + answeredCount + ' / ' + total + '</span>' +
+      '  </div>' +
+      '  <div class="qmap-grid">' + qmapCellsHtml + '</div>' +
+      '  <div class="qmap-stats">' +
+      (!isExam
+        ? '<div>实时正确率：<strong>' + liveAcc + '%</strong>（对 ' + liveCorrect + ' / 已评 ' + gradedItems.length + '）</div>'
+        : '<div>已作答：<strong>' + answeredCount + '</strong> / ' + total + ' 题</div>') +
+      '    <div class="qmap-legend">' +
+      (!isExam
+        ? '<span><i class="qmap-legend-dot" style="background:var(--success-fill)"></i>正确</span>' +
+          '<span><i class="qmap-legend-dot" style="background:var(--danger-fill)"></i>错误</span>'
+        : '<span><i class="qmap-legend-dot" style="background:var(--primary)"></i>已选</span>') +
+      '      <span><i class="qmap-legend-dot" style="background:var(--warning-fill)"></i>标星</span>' +
       '    </div>' +
       '  </div>' +
-      '  <div class="practice-progress-bar"><div class="practice-progress-fill" style="width:' + pct + '%"></div></div>' +
-      '  <div class="question-card">' +
-      '    <div class="question-meta-row">' +
-      '      <div class="question-meta-left">' +
-      '        <span class="badge badge-info">' + escapeHtml(Parser.TYPE_LABELS[q.type] || q.type) + '</span>' +
-      '        <span class="badge">' + escapeHtml(getQuestionSubjectName(q.subjectId)) + '</span>' +
-      (q.type === 'multiple' ? '<span class="badge badge-warning">可多选</span>' : '') +
+      '  <button type="button" class="btn btn-secondary btn-sm" id="qmapFinishBtn">交卷查看结果</button>' +
+      '</aside>';
+
+    container.innerHTML =
+      '<div class="practice-layout font-scale-' + escapeHtml(STATE.practiceFontSize || 'md') + '">' +
+      '  <div class="practice-shell">' +
+      '    <div class="practice-topbar">' +
+      '      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">' +
+      '        <button type="button" class="btn btn-outline btn-sm" id="exitPracticeBtn">退出练习</button>' +
+      '        <span class="badge badge-primary">' + escapeHtml(ses.subjectName) + '</span>' +
+      '        <span class="badge">' + escapeHtml(ses.strategyLabel) + '</span>' +
       '      </div>' +
-      '      <button type="button" class="icon-btn ' + (q.starred ? 'starred' : '') + '" id="toggleStarPracticeBtn" title="收藏/取消收藏 (S)">' +
-      (q.starred ? '★' : '☆') +
-      '      </button>' +
+      '      <div style="display:flex;align-items:center;gap:12px;">' +
+      '        <span style="font-variant-numeric:tabular-nums;">第 <strong>' + (ses.currentIndex + 1) + '</strong> / ' + total + ' 题</span>' +
+      '        <span class="badge" id="practiceTimerText">' + escapeHtml(formatDuration(ses.elapsedSec)) + '</span>' +
+      '      </div>' +
       '    </div>' +
-      '    <h2 class="question-stem">' + escapeHtml(q.stem) + '</h2>' +
+      '    <div class="reading-toolbar">' +
+      '      <div class="reading-toolbar-group">' +
+      '        <div class="font-scale-group" role="group" aria-label="字号调节">' +
+      '          <button type="button" class="font-scale-btn' + (STATE.practiceFontSize === 'sm' ? ' active' : '') + '" data-fscale="sm">小</button>' +
+      '          <button type="button" class="font-scale-btn' + (STATE.practiceFontSize === 'md' ? ' active' : '') + '" data-fscale="md">标准</button>' +
+      '          <button type="button" class="font-scale-btn' + (STATE.practiceFontSize === 'lg' ? ' active' : '') + '" data-fscale="lg">大</button>' +
+      '        </div>' +
+      (!isExam
+        ? '<label class="reading-toggle-pill' + (STATE.practiceAutoNext ? ' active' : '') + '">' +
+          '  <input type="checkbox" id="toggleAutoNextCb"' + (STATE.practiceAutoNext ? ' checked' : '') + '>' +
+          '  <span>答对自动跳题</span>' +
+          '</label>'
+        : '') +
+      '      </div>' +
+      '      <div class="reading-toolbar-group">' +
+      '        <button type="button" class="btn btn-outline btn-sm qmap-mobile-toggle" id="toggleQMapBtn">' + (STATE.practiceMapOpen ? '收起答题卡' : '答题卡 (' + answeredCount + '/' + total + ')') + '</button>' +
+      '        <button type="button" class="btn ' + (STATE.practiceFocusMode ? 'btn-primary' : 'btn-secondary') + ' btn-sm" id="toggleFocusModeBtn">' + (STATE.practiceFocusMode ? '退出专注' : '专注模式') + '</button>' +
+      '      </div>' +
+      '    </div>' +
+      '    <div class="practice-progress-bar"><div class="practice-progress-fill" style="width:' + pct + '%"></div></div>' +
+      '    <div class="question-card">' +
+      '      <div class="question-meta-row">' +
+      '        <div class="question-meta-left">' +
+      '          <span class="badge badge-info">' + escapeHtml(Parser.TYPE_LABELS[q.type] || q.type) + '</span>' +
+      '          <span class="badge">' + escapeHtml(getQuestionSubjectName(q.subjectId)) + '</span>' +
+      (q.type === 'multiple' ? '<span class="badge badge-warning">可多选</span>' : '') +
+      '        </div>' +
+      '        <button type="button" class="icon-btn ' + (q.starred ? 'starred' : '') + '" id="toggleStarPracticeBtn" title="收藏/取消收藏 (S)">' +
+      (q.starred ? '★' : '☆') +
+      '        </button>' +
+      '      </div>' +
+      '      <h2 class="question-stem">' + escapeHtml(q.stem) + '</h2>' +
       optionsHtml +
       feedbackHtml +
       tagsHtml +
-      '  </div>' +
-      '  <div class="practice-controls">' +
-      '    <button type="button" class="btn btn-secondary" id="prevQuestionBtn"' + (ses.currentIndex === 0 ? ' disabled' : '') + '>上一题</button>' +
-      '    <div style="display:flex;gap:10px;flex-wrap:wrap;">' +
+      '    </div>' +
+      '    <div class="practice-controls">' +
+      '      <button type="button" class="btn btn-secondary" id="prevQuestionBtn"' + (ses.currentIndex === 0 ? ' disabled' : '') + '>上一题</button>' +
+      '      <div style="display:flex;gap:10px;flex-wrap:wrap;">' +
       (needSubmitBtn ? '<button type="button" class="btn btn-primary" id="submitAnswerBtn">确认提交</button>' : '') +
       (isLast
         ? '<button type="button" class="btn btn-success" id="finishPracticeBtn">交卷查看结果</button>'
         : '<button type="button" class="btn ' + (needSubmitBtn ? 'btn-outline' : 'btn-primary') + '" id="nextQuestionBtn">下一题</button>') +
+      '      </div>' +
+      '    </div>' +
+      '    <div class="kbd-hint-bar">' +
+      '      <span><span class="kbd">1-8</span> / <span class="kbd">A-H</span> 选择选项</span>' +
+      '      <span><span class="kbd">Enter</span> 提交或下一题</span>' +
+      '      <span><span class="kbd">Space</span> 查看参考答案</span>' +
+      '      <span><span class="kbd">S</span> 收藏题目</span>' +
       '    </div>' +
       '  </div>' +
-      '  <div class="kbd-hint-bar">' +
-      '    <span><span class="kbd">1-8</span> / <span class="kbd">A-H</span> 选择选项</span>' +
-      '    <span><span class="kbd">Enter</span> 提交或下一题</span>' +
-      '    <span><span class="kbd">Space</span> 查看参考答案</span>' +
-      '    <span><span class="kbd">S</span> 收藏题目</span>' +
-      '  </div>' +
+      qmapPanelHtml +
       '</div>';
 
     bindPracticeRunningEvents(container);
@@ -1068,12 +1450,72 @@
       confirmDialog('退出当前练习', '当前练习尚未交卷，确定要返回抽题配置吗？', '确认退出', false).then(function (ok) {
         if (ok) {
           stopPracticeTimer();
+          exitFocusMode();
           STATE.practiceSession = null;
           STATE.practicePhase = 'setup';
           renderCurrentView();
         }
       });
     };
+
+    container.querySelectorAll('[data-fscale]').forEach(function (btn) {
+      btn.onclick = function () {
+        var nextSize = btn.getAttribute('data-fscale');
+        STATE.practiceFontSize = nextSize;
+        STATE.settings.practiceFontSize = nextSize;
+        Storage.saveSettings(STATE.settings);
+        renderPracticeRunning(container);
+      };
+    });
+
+    var autoNextCb = $('toggleAutoNextCb');
+    if (autoNextCb) {
+      autoNextCb.onchange = function () {
+        STATE.practiceAutoNext = autoNextCb.checked;
+        STATE.settings.practiceAutoNext = autoNextCb.checked;
+        if (!autoNextCb.checked) clearAutoNextTimer();
+        Storage.saveSettings(STATE.settings);
+        renderPracticeRunning(container);
+      };
+    }
+
+    var focusBtn = $('toggleFocusModeBtn');
+    if (focusBtn) {
+      focusBtn.onclick = function () {
+        STATE.practiceFocusMode = !STATE.practiceFocusMode;
+        if (document.body && document.body.classList) {
+          document.body.classList.toggle('focus-mode', STATE.practiceFocusMode);
+        }
+        renderPracticeRunning(container);
+      };
+    }
+
+    var toggleMapBtn = $('toggleQMapBtn');
+    if (toggleMapBtn) {
+      toggleMapBtn.onclick = function () {
+        STATE.practiceMapOpen = !STATE.practiceMapOpen;
+        renderPracticeRunning(container);
+      };
+    }
+
+    container.querySelectorAll('[data-qmap-idx]').forEach(function (btn) {
+      btn.onclick = function () {
+        clearAutoNextTimer();
+        var nextIdx = parseInt(btn.getAttribute('data-qmap-idx'), 10);
+        if (!isNaN(nextIdx) && nextIdx >= 0 && nextIdx < ses.items.length) {
+          ses.currentIndex = nextIdx;
+          STATE.practiceMapOpen = false;
+          renderPracticeRunning(container);
+        }
+      };
+    });
+
+    var qmapFinishBtn = $('qmapFinishBtn');
+    if (qmapFinishBtn) {
+      qmapFinishBtn.onclick = function () {
+        finishPracticeSession();
+      };
+    }
 
     $('toggleStarPracticeBtn').onclick = function () {
       toggleQuestionStar(q.id);
@@ -1123,6 +1565,7 @@
     }
 
     $('prevQuestionBtn').onclick = function () {
+      clearAutoNextTimer();
       if (ses.currentIndex > 0) {
         ses.currentIndex -= 1;
         renderPracticeRunning(container);
@@ -1132,6 +1575,7 @@
     var nextBtn = $('nextQuestionBtn');
     if (nextBtn) {
       nextBtn.onclick = function () {
+        clearAutoNextTimer();
         if (ses.currentIndex < ses.items.length - 1) {
           ses.currentIndex += 1;
           renderPracticeRunning(container);
@@ -1175,8 +1619,10 @@
   }
 
   function submitCurrentChoiceAnswer() {
+    clearAutoNextTimer();
     var ses = STATE.practiceSession;
-    var item = ses.items[ses.currentIndex];
+    var activeIndex = ses.currentIndex;
+    var item = ses.items[activeIndex];
     if (!item.userSelected.length) {
       showToast('请先选择一个选项', 'warning');
       return;
@@ -1187,6 +1633,27 @@
 
     persistQuestionStats(item.question, graded.isCorrect).then(function () {
       renderPracticeRunning($('mainContent'));
+      if (
+        STATE.practiceAutoNext &&
+        ses.mode === 'instant' &&
+        (item.question.type === 'single' || item.question.type === 'boolean') &&
+        graded.isCorrect &&
+        activeIndex < ses.items.length - 1
+      ) {
+        STATE.autoNextTimerId = setTimeout(function () {
+          STATE.autoNextTimerId = null;
+          if (
+            STATE.view === 'practice' &&
+            STATE.practicePhase === 'running' &&
+            STATE.practiceSession === ses &&
+            ses.currentIndex === activeIndex &&
+            ses.currentIndex < ses.items.length - 1
+          ) {
+            ses.currentIndex += 1;
+            renderPracticeRunning($('mainContent'));
+          }
+        }, 900);
+      }
     });
   }
 
@@ -1218,6 +1685,7 @@
     var ses = STATE.practiceSession;
     if (!ses) return;
     stopPracticeTimer();
+    exitFocusMode();
 
     var statPromises = [];
     ses.items.forEach(function (item) {
@@ -1315,7 +1783,7 @@
     container.innerHTML =
       '<div class="practice-shell">' +
       '  <div class="page-header">' +
-      '    <div><h1 class="page-title">练习成绩单</h1><p class="page-subtitle">' + escapeHtml(ses.subjectName + ' · ' + ses.strategyLabel) + '</p></div>' +
+      '    <div><h1 class="page-title">练习成绩单</h1><p class="page-subtitle">' + escapeHtml(ses.subjectName + ' - ' + ses.strategyLabel) + '</p></div>' +
       '    <div class="header-actions">' +
       '      <button type="button" class="btn btn-outline" id="summaryBackSetupBtn">返回配置</button>' +
       (wrongItems.length > 0 ? '<button type="button" class="btn btn-danger" id="retryWrongBtn">重练本轮错题 (' + wrongItems.length + ')</button>' : '') +
@@ -1445,6 +1913,36 @@
       filtered.forEach(function (q) {
         var checked = Boolean(STATE.bankSelectedIds[q.id]);
         var mastery = (q.stats && q.stats.mastery) || 0;
+        var isRevealed = !STATE.bankStudyMode || Boolean(STATE.bankRevealedIds[q.id]);
+
+        var optsPreviewHtml = '';
+        if (STATE.bankStudyMode && Array.isArray(q.options) && q.options.length > 0) {
+          var ansArr = Array.isArray(q.answer) ? q.answer : [String(q.answer || '')];
+          optsPreviewHtml = '<div class="study-options-preview">' + q.options.map(function (o) {
+            var hit = isRevealed && ansArr.indexOf(o.key) !== -1;
+            return '<div class="study-opt-line' + (hit ? ' is-answer-hit' : '') + '">' + escapeHtml(o.key + '. ' + o.text) + '</div>';
+          }).join('') + '</div>';
+        }
+
+        var answerBlockHtml = '';
+        if (STATE.bankStudyMode) {
+          if (!isRevealed) {
+            answerBlockHtml =
+              '<button type="button" class="study-reveal-btn" data-reveal-qid="' + escapeHtml(q.id) + '">点击查看答案与解析</button>';
+          } else {
+            answerBlockHtml =
+              '<div class="study-answer-panel">' +
+              '  <div>参考答案：<strong style="color:var(--success)">' + escapeHtml(formatAnswerDisplay(q)) + '</strong></div>' +
+              (q.explanation ? '<div style="margin-top:4px;color:var(--text-secondary);">解析：' + escapeHtml(q.explanation) + '</div>' : '') +
+              '  <button type="button" class="study-reveal-btn" data-reveal-qid="' + escapeHtml(q.id) + '">收起答案</button>' +
+              '</div>';
+          }
+        } else {
+          answerBlockHtml =
+            '<div class="question-row-answer">答案：<strong>' + escapeHtml(formatAnswerDisplay(q)) + '</strong>' +
+            (q.explanation ? ' | 解析：' + escapeHtml(q.explanation) : '') + '</div>';
+        }
+
         listHtml +=
           '<div class="question-row">' +
           '  <input type="checkbox" class="bank-row-cb" data-qid="' + escapeHtml(q.id) + '" style="margin-top:5px;"' + (checked ? ' checked' : '') + '>' +
@@ -1456,8 +1954,8 @@
           (q.tags && q.tags.length ? q.tags.map(function (t) { return '<span class="tag-chip">' + escapeHtml(t) + '</span>'; }).join('') : '') +
           '    </div>' +
           '    <div class="question-row-stem">' + escapeHtml(q.stem) + '</div>' +
-          '    <div class="question-row-answer">答案：<strong>' + escapeHtml(formatAnswerDisplay(q)) + '</strong>' +
-          (q.explanation ? ' ｜ 解析：' + escapeHtml(q.explanation) : '') + '</div>' +
+          optsPreviewHtml +
+          answerBlockHtml +
           '  </div>' +
           '  <div class="question-row-actions">' +
           '    <button type="button" class="icon-btn bank-star-btn ' + (q.starred ? 'starred' : '') + '" data-qid="' + escapeHtml(q.id) + '" title="收藏">' + (q.starred ? '★' : '☆') + '</button>' +
@@ -1471,8 +1969,10 @@
 
     container.innerHTML =
       '<div class="page-header">' +
-      '  <div><h1 class="page-title">科目与题库管理</h1><p class="page-subtitle">管理你的分科题库、新增编辑题目与筛选掌握情况</p></div>' +
+      '  <div><h1 class="page-title">科目与题库管理</h1><p class="page-subtitle">管理你的分科题库、切换背题模式或按筛选直接抽题</p></div>' +
       '  <div class="header-actions">' +
+      '    <button type="button" class="btn ' + (STATE.bankStudyMode ? 'btn-primary' : 'btn-secondary') + '" id="bankStudyModeBtn">' + (STATE.bankStudyMode ? '退出背题模式' : '背题模式') + '</button>' +
+      (filtered.length > 0 ? '<button type="button" class="btn btn-secondary" id="bankDrillFilteredBtn">刷这组题 (' + Math.min(20, filtered.length) + ')</button>' : '') +
       '    <button type="button" class="btn btn-outline" id="bankNewSubBtn">+ 新建科目</button>' +
       '    <button type="button" class="btn btn-primary" id="bankNewQBtn">+ 新增题目</button>' +
       '  </div>' +
@@ -1537,6 +2037,28 @@
     };
     $('bankNewSubBtn').onclick = function () { openSubjectModal(null); };
     $('bankNewQBtn').onclick = function () { openQuestionModal(null); };
+    var studyModeBtn = $('bankStudyModeBtn');
+    if (studyModeBtn) {
+      studyModeBtn.onclick = function () {
+        STATE.bankStudyMode = !STATE.bankStudyMode;
+        STATE.bankRevealedIds = {};
+        renderBank(container);
+      };
+    }
+    var drillFilteredBtn = $('bankDrillFilteredBtn');
+    if (drillFilteredBtn) {
+      drillFilteredBtn.onclick = function () {
+        var ids = filtered.slice(0, 20).map(function (q) { return q.id; });
+        startQuickPractice(STATE.bankSubjectId, 'random', ids.length, ids);
+      };
+    }
+    container.querySelectorAll('[data-reveal-qid]').forEach(function (btn) {
+      btn.onclick = function () {
+        var qid = btn.getAttribute('data-reveal-qid');
+        STATE.bankRevealedIds[qid] = !STATE.bankRevealedIds[qid];
+        renderBank(container);
+      };
+    });
 
     var editSubBtn = $('bankEditSubBtn');
     if (editSubBtn && activeSub) {
@@ -2031,19 +2553,14 @@
       '    </div>' +
       '  </div>' +
       '</div>' +
-      '<div class="card" style="margin-top:18px;">' +
-      '  <div class="section-title">' +
-      '    <span>iPad / 多端 GitHub 云同步（私有 Gist）</span>' +
-      (syncCfg.username ? '<span class="badge badge-success">已连接 @' + escapeHtml(syncCfg.username) + '</span>' : '<span class="badge">未配置</span>') +
-      '  </div>' +
+      '<details class="card advanced-disclosure" style="margin-top:18px;">' +
+      '  <summary>' +
+      '    <span>高级备份：GitHub 私有 Gist 双向同步（可选）</span>' +
+      (syncCfg.username ? '<span class="badge badge-success">已连接 @' + escapeHtml(syncCfg.username) + '</span>' : '<span class="badge">点击展开配置</span>') +
+      '  </summary>' +
       '  <p style="margin:0 0 12px;font-size:13px;color:var(--text-secondary);line-height:1.6;">' +
-      '    在电脑和 iPad 填写同一个 GitHub Token（仅需勾选 <code>gist</code> 权限），即可把自建题库、错题本、收藏与掌握度双向合并到你自己的私有 Gist，凭据仅保存在当前设备本地。' +
+      '    你已开启云端账号同步；如需额外备份到个人 GitHub 私有 Gist，可在此填写仅含 <code>gist</code> 权限的 Token，凭据仅保存在当前设备本地。' +
       '  </p>' +
-      '  <div style="font-size:12px;color:var(--text-muted);background:var(--bg-muted);padding:10px 12px;border-radius:var(--radius-sm);margin-bottom:14px;line-height:1.6;">' +
-      '    获取 Token 三步：1. 登录 GitHub → Settings → Developer settings → Personal access tokens (Tokens classic)；' +
-      '    2. 点击 Generate new token (classic)，只勾选 <strong>gist</strong> 权限；' +
-      '    3. 复制生成的 Token 分别填入电脑端与 iPad 端即可自动发现并同步。' +
-      '  </div>' +
       '  <div class="form-grid">' +
       '    <div class="form-group">' +
       '      <label class="form-label" for="cloudTokenInput">GitHub Token (gist 权限)</label>' +
@@ -2067,7 +2584,7 @@
       '      <button type="button" class="btn btn-primary btn-sm" id="cloudSyncNowBtn">保存并立即双向同步</button>' +
       '    </div>' +
       '  </div>' +
-      '</div>';
+      '</details>';
 
     bindImportEvents(container);
   }
@@ -2491,6 +3008,13 @@
         closeModal();
         return;
       }
+      if (e.key === 'Escape' && STATE.practiceFocusMode) {
+        exitFocusMode();
+        if (STATE.view === 'practice' && STATE.practicePhase === 'running') {
+          renderPracticeRunning($('mainContent'));
+        }
+        return;
+      }
       if (STATE.view !== 'practice' || STATE.practicePhase !== 'running' || !STATE.practiceSession) return;
       if ($('modalOverlay').classList.contains('open')) return;
       if (isInputFocused(e.target)) return;
@@ -2656,9 +3180,12 @@
 
   function resetTransientViewState() {
     stopPracticeTimer();
+    exitFocusMode();
     STATE.practiceSession = null;
     STATE.practicePhase = 'setup';
+    STATE.practiceMapOpen = false;
     STATE.bankSelectedIds = {};
+    STATE.bankRevealedIds = {};
     STATE.importTargetSubjectId = '';
     STATE.bankSubjectId = 'all';
     STATE.bankTag = 'all';
@@ -3131,6 +3658,10 @@
     openAuthModal: openAuthModal,
     openAccountModal: openAccountModal,
     activateUserWorkspace: activateUserWorkspace,
-    renderAccountPill: renderAccountPill
+    renderAccountPill: renderAccountPill,
+    computeStudyActivity: computeStudyActivity,
+    computeWeakChapters: computeWeakChapters,
+    startChapterPractice: startChapterPractice,
+    exitFocusMode: exitFocusMode
   };
 })(typeof window !== 'undefined' ? window : globalThis);
