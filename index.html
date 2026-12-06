@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="theme-color" content="#3b6ff5">
+  <meta name="theme-color" content="#f2f2f7">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="智学题库">
   <title>智学题库 · 分科随机刷题系统</title>
   <link rel="manifest" href="manifest.webmanifest">
@@ -15,116 +15,206 @@
 </head>
 <body>
   <div class="app-shell">
-    <!-- 移动端顶栏 -->
-    <header class="mobile-header">
-      <button type="button" class="icon-btn" id="mobileMenuBtn" aria-label="打开菜单">
-        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-          <line x1="3" y1="6" x2="21" y2="6"></line>
-          <line x1="3" y1="12" x2="21" y2="12"></line>
-          <line x1="3" y1="18" x2="21" y2="18"></line>
-        </svg>
-      </button>
-      <div class="brand-inline">
-        <span class="brand-logo" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"></path>
-            <path d="m9 10 2 2 4-4"></path>
-          </svg>
-        </span>
-        <span class="brand-name">智学题库</span>
-      </div>
-      <button type="button" class="icon-btn theme-toggle-btn" id="mobileThemeBtn" aria-label="切换明暗主题" title="切换主题"></button>
-    </header>
-
     <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
 
-    <!-- 左侧导航栏 -->
+    <!-- 左侧浮动 Liquid Glass 侧栏（桌面端显示，平板端可呼出） -->
     <aside class="sidebar" id="sidebar" aria-label="主导航">
       <div class="sidebar-header">
         <div class="brand">
           <div class="brand-logo" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"></path>
               <path d="m9 10 2 2 4-4"></path>
             </svg>
           </div>
-          <div>
+          <div class="brand-copy">
             <div class="brand-name">智学题库</div>
             <div class="brand-sub">分科 · 随机 · 掌握</div>
           </div>
         </div>
       </div>
 
-      <nav class="nav-list" id="navList">
-        <button type="button" class="nav-item active" data-view="dashboard">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="3" y="3" width="7" height="7" rx="1"></rect>
-            <rect x="14" y="3" width="7" height="7" rx="1"></rect>
-            <rect x="14" y="14" width="7" height="7" rx="1"></rect>
-            <rect x="3" y="14" width="7" height="7" rx="1"></rect>
-          </svg>
-          <span>学习总览</span>
-        </button>
+      <div class="sidebar-scroll">
+        <div class="sidebar-section-label">导航</div>
+        <nav class="nav-list" id="navList" aria-label="视图切换">
+          <button type="button" class="nav-item active" data-view="dashboard" aria-current="page">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="7" height="7" rx="1.75"></rect>
+              <rect x="14" y="3" width="7" height="7" rx="1.75"></rect>
+              <rect x="14" y="14" width="7" height="7" rx="1.75"></rect>
+              <rect x="3" y="14" width="7" height="7" rx="1.75"></rect>
+            </svg>
+            <span>学习总览</span>
+          </button>
 
-        <button type="button" class="nav-item" data-view="practice">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <polygon points="5 3 19 12 5 21 5 3"></polygon>
-          </svg>
-          <span>随机抽题练习</span>
-        </button>
+          <button type="button" class="nav-item" data-view="practice">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="6 4 20 12 6 20 6 4"></polygon>
+            </svg>
+            <span>随机抽题练习</span>
+          </button>
 
-        <button type="button" class="nav-item" data-view="bank">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"></path>
-          </svg>
-          <span>科目与题库</span>
-        </button>
+          <button type="button" class="nav-item" data-view="bank">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"></path>
+            </svg>
+            <span>科目与题库</span>
+          </button>
 
-        <button type="button" class="nav-item" data-view="import">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-            <polyline points="17 8 12 3 7 8"></polyline>
-            <line x1="12" y1="3" x2="12" y2="15"></line>
-          </svg>
-          <span>导入与备份</span>
-        </button>
+          <button type="button" class="nav-item" data-view="import">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="17 8 12 3 7 8"></polyline>
+              <line x1="12" y1="3" x2="12" y2="15"></line>
+            </svg>
+            <span>导入与备份</span>
+          </button>
 
-        <button type="button" class="nav-item" data-view="mistakes">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
-          </svg>
-          <span>错题与收藏</span>
-        </button>
-      </nav>
+          <button type="button" class="nav-item" data-view="mistakes">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+            </svg>
+            <span>错题与收藏</span>
+          </button>
+        </nav>
 
-      <div class="sidebar-footer">
-        <div class="storage-badge" id="storageBadge" title="本地数据持久化状态">
-          <span class="dot"></span>
-          <span id="storageBadgeText">本地存储就绪</span>
-        </div>
-        <button type="button" class="theme-switch-row theme-toggle-btn" id="desktopThemeBtn">
-          <span class="theme-switch-label" id="themeSwitchLabel">深色模式</span>
-          <span class="theme-switch-icon" aria-hidden="true"></span>
-        </button>
+        <div class="sidebar-section-label">我的科目</div>
+        <div class="sidebar-subjects" id="sidebarSubjects" aria-label="快捷科目列表"></div>
       </div>
     </aside>
 
-    <!-- 主内容区域 -->
-    <main class="main-content" id="mainContent">
-      <div class="loading-state">
-        <div class="spinner"></div>
-        <p>正在加载本地题库...</p>
-      </div>
-    </main>
+    <!-- 右侧主工作区：顶部浮动控制栏 + 内容画布 -->
+    <div class="main-viewport">
+      <header class="top-bar" id="topBar">
+        <div class="top-bar-leading">
+          <button type="button" class="icon-btn chrome-btn desktop-only-btn" id="sidebarCollapseBtn" aria-label="显示或隐藏侧边栏" aria-expanded="true" title="切换侧边栏">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="16" rx="3"></rect>
+              <line x1="9" y1="4" x2="9" y2="20"></line>
+            </svg>
+          </button>
+          <button type="button" class="icon-btn chrome-btn compact-menu-btn" id="mobileMenuBtn" aria-label="打开科目与导航菜单" title="打开菜单">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
+              <line x1="4" y1="7" x2="20" y2="7"></line>
+              <line x1="4" y1="12" x2="20" y2="12"></line>
+              <line x1="4" y1="17" x2="20" y2="17"></line>
+            </svg>
+          </button>
+          <div class="topbar-wayfinding">
+            <span class="brand-mini-dot" aria-hidden="true"></span>
+            <span class="topbar-view-title" id="topbarViewTitle">学习总览</span>
+          </div>
+        </div>
+
+        <!-- iPad / 平板端顶部居中浮动 Tab Bar -->
+        <nav class="tablet-tab-bar" id="tabletTabBar" aria-label="平板主导航">
+          <button type="button" class="nav-item active" data-view="dashboard" aria-current="page">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="7" height="7" rx="1.75"></rect>
+              <rect x="14" y="3" width="7" height="7" rx="1.75"></rect>
+              <rect x="14" y="14" width="7" height="7" rx="1.75"></rect>
+              <rect x="3" y="14" width="7" height="7" rx="1.75"></rect>
+            </svg>
+            <span>总览</span>
+          </button>
+          <button type="button" class="nav-item" data-view="practice">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="6 4 20 12 6 20 6 4"></polygon>
+            </svg>
+            <span>练习</span>
+          </button>
+          <button type="button" class="nav-item" data-view="bank">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"></path>
+            </svg>
+            <span>题库</span>
+          </button>
+          <button type="button" class="nav-item" data-view="import">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="17 8 12 3 7 8"></polyline>
+              <line x1="12" y1="3" x2="12" y2="15"></line>
+            </svg>
+            <span>导入</span>
+          </button>
+          <button type="button" class="nav-item" data-view="mistakes">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+            </svg>
+            <span>错题</span>
+          </button>
+        </nav>
+
+        <div class="top-bar-trailing">
+          <div class="storage-badge" id="storageBadge" title="本地数据持久化状态">
+            <span class="dot" aria-hidden="true"></span>
+            <span id="storageBadgeText">本地存储就绪</span>
+          </div>
+          <button type="button" class="theme-pill-btn theme-toggle-btn desktop-only-btn" id="desktopThemeBtn" aria-label="切换明暗主题" title="切换外观">
+            <span class="theme-switch-icon" aria-hidden="true"></span>
+            <span class="theme-switch-label" id="themeSwitchLabel">深色模式</span>
+          </button>
+          <button type="button" class="icon-btn chrome-btn compact-theme-btn theme-toggle-btn" id="mobileThemeBtn" aria-label="切换明暗主题" title="切换外观"></button>
+        </div>
+      </header>
+
+      <!-- 主内容区域 -->
+      <main class="main-content" id="mainContent">
+        <div class="loading-state">
+          <div class="spinner"></div>
+          <p>正在加载本地题库...</p>
+        </div>
+      </main>
+    </div>
+
+    <!-- iPhone / 窄屏底部浮动 Liquid Glass Tab Bar -->
+    <nav class="mobile-tab-bar" id="mobileTabBar" aria-label="底部主标签栏">
+      <button type="button" class="nav-item active" data-view="dashboard" aria-current="page">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="3" width="7" height="7" rx="1.75"></rect>
+          <rect x="14" y="3" width="7" height="7" rx="1.75"></rect>
+          <rect x="14" y="14" width="7" height="7" rx="1.75"></rect>
+          <rect x="3" y="14" width="7" height="7" rx="1.75"></rect>
+        </svg>
+        <span>总览</span>
+      </button>
+      <button type="button" class="nav-item" data-view="practice">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polygon points="6 4 20 12 6 20 6 4"></polygon>
+        </svg>
+        <span>练习</span>
+      </button>
+      <button type="button" class="nav-item" data-view="bank">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"></path>
+        </svg>
+        <span>题库</span>
+      </button>
+      <button type="button" class="nav-item" data-view="import">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+          <polyline points="17 8 12 3 7 8"></polyline>
+          <line x1="12" y1="3" x2="12" y2="15"></line>
+        </svg>
+        <span>导入</span>
+      </button>
+      <button type="button" class="nav-item" data-view="mistakes">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+        </svg>
+        <span>错题</span>
+      </button>
+    </nav>
   </div>
 
-  <!-- 全局模态框容器 -->
+  <!-- 全局模态框容器（移动端以底部 Sheet 形式呈现） -->
   <div class="modal-overlay" id="modalOverlay" aria-hidden="true">
     <div class="modal-dialog" id="modalDialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="sheet-grabber" aria-hidden="true"></div>
       <div class="modal-header">
         <h3 class="modal-title" id="modalTitle">标题</h3>
         <button type="button" class="icon-btn" id="modalCloseBtn" aria-label="关闭弹窗">
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
             <line x1="18" y1="6" x2="6" y2="18"></line>
             <line x1="6" y1="6" x2="18" y2="18"></line>
           </svg>

@@ -167,6 +167,10 @@
   function applyTheme(theme) {
     var t = theme === 'dark' ? 'dark' : 'light';
     document.documentElement.setAttribute('data-theme', t);
+    var themeMeta = document.querySelector('meta[name="theme-color"]');
+    if (themeMeta) {
+      themeMeta.setAttribute('content', t === 'dark' ? '#000000' : '#f2f2f7');
+    }
     var label = $('themeSwitchLabel');
     if (label) {
       label.textContent = t === 'dark' ? '浅色模式' : '深色模式';
@@ -195,6 +199,7 @@
       if (!STATE.importTargetSubjectId && STATE.subjects.length) {
         STATE.importTargetSubjectId = STATE.subjects[0].id;
       }
+      renderSidebarSubjects();
     });
   }
 
@@ -355,14 +360,58 @@
     });
   }
 
+  var VIEW_TITLES = {
+    dashboard: '学习总览',
+    practice: '随机抽题练习',
+    bank: '科目与题库',
+    import: '导入与备份',
+    mistakes: '错题与收藏'
+  };
+
   function setNavActive(viewName) {
     var items = document.querySelectorAll('.nav-item');
     items.forEach(function (btn) {
       if (btn.getAttribute('data-view') === viewName) {
         btn.classList.add('active');
+        btn.setAttribute('aria-current', 'page');
       } else {
         btn.classList.remove('active');
+        btn.removeAttribute('aria-current');
       }
+    });
+    var topTitle = $('topbarViewTitle');
+    if (topTitle) {
+      topTitle.textContent = VIEW_TITLES[viewName] || '智学题库';
+    }
+  }
+
+  function renderSidebarSubjects() {
+    var container = $('sidebarSubjects');
+    if (!container) return;
+    if (!STATE.subjects || !STATE.subjects.length) {
+      container.innerHTML = '<div class="sidebar-empty-hint">暂无科目</div>';
+      return;
+    }
+    container.innerHTML = STATE.subjects
+      .map(function (sub) {
+        var count = STATE.questions.filter(function (q) { return q.subjectId === sub.id; }).length;
+        var isActive = STATE.view === 'bank' && STATE.bankSubjectId === sub.id;
+        return (
+          '<button type="button" class="sidebar-sub-item' + (isActive ? ' active' : '') + '" data-sidebar-sub="' + escapeHtml(sub.id) + '">' +
+          '  <span class="sidebar-sub-icon" aria-hidden="true">' + escapeHtml(sub.icon || '📘') + '</span>' +
+          '  <span class="sidebar-sub-name">' + escapeHtml(sub.name) + '</span>' +
+          '  <span class="sidebar-sub-count">' + count + '</span>' +
+          '</button>'
+        );
+      })
+      .join('');
+
+    container.querySelectorAll('.sidebar-sub-item').forEach(function (btn) {
+      btn.onclick = function () {
+        STATE.bankSubjectId = btn.getAttribute('data-sidebar-sub');
+        STATE.bankTag = 'all';
+        navigateTo('bank');
+      };
     });
   }
 
@@ -391,6 +440,7 @@
   }
 
   function renderCurrentView() {
+    renderSidebarSubjects();
     var main = $('mainContent');
     if (!main) return;
     if (STATE.view === 'dashboard') {
@@ -459,7 +509,7 @@
           '  </div>' +
           '  <div class="subject-actions">' +
           '    <button type="button" class="btn btn-primary btn-sm dash-quick-quiz" data-sub="' + escapeHtml(sub.id) + '">随机抽10题</button>' +
-          '    <button type="button" class="btn btn-outline btn-sm dash-manage-sub" data-sub="' + escapeHtml(sub.id) + '">管理题库</button>' +
+          '    <button type="button" class="btn btn-secondary btn-sm dash-manage-sub" data-sub="' + escapeHtml(sub.id) + '">管理题库</button>' +
           '  </div>' +
           '</div>';
       });
@@ -495,7 +545,7 @@
       '    <p class="page-subtitle">分好科目、导入题库，随时随机抽题巩固记忆</p>' +
       '  </div>' +
       '  <div class="header-actions">' +
-      '    <button type="button" class="btn btn-outline" id="dashImportBtn">导入题库</button>' +
+      '    <button type="button" class="btn btn-secondary" id="dashImportBtn">导入题库</button>' +
       '    <button type="button" class="btn btn-primary" id="dashStartRandomBtn">全科随机抽题</button>' +
       '  </div>' +
       '</div>' +
@@ -910,9 +960,15 @@
         var isSelected = item.userSelected.indexOf(opt.displayKey) !== -1;
         var isRightKey = item.correctDisplayKeys.indexOf(opt.displayKey) !== -1;
         var cls = 'option-item';
+        var statusIcon = '';
         if (showFeedback) {
-          if (isRightKey) cls += ' correct';
-          else if (isSelected && !isRightKey) cls += ' wrong';
+          if (isRightKey) {
+            cls += ' correct';
+            statusIcon = '<span class="option-status" aria-label="正确选项">✓</span>';
+          } else if (isSelected && !isRightKey) {
+            cls += ' wrong';
+            statusIcon = '<span class="option-status" aria-label="错选选项">✕</span>';
+          }
         } else if (isSelected) {
           cls += ' selected';
         }
@@ -920,6 +976,7 @@
           '<button type="button" class="' + cls + '" data-opt-key="' + escapeHtml(opt.displayKey) + '"' + (showFeedback ? ' disabled' : '') + '>' +
           '  <span class="option-key">' + escapeHtml(opt.displayKey) + '</span>' +
           '  <span class="option-text">' + escapeHtml(opt.text) + '</span>' +
+          statusIcon +
           '</button>';
       });
       optionsHtml += '</div>';
@@ -2385,11 +2442,23 @@
       };
     });
 
-    $('mobileMenuBtn').onclick = function () {
-      $('sidebar').classList.toggle('open');
-      $('sidebarBackdrop').classList.toggle('open');
-    };
-    $('sidebarBackdrop').onclick = closeMobileDrawer;
+    var menuBtn = $('mobileMenuBtn');
+    if (menuBtn) {
+      menuBtn.onclick = function () {
+        $('sidebar').classList.toggle('open');
+        $('sidebarBackdrop').classList.toggle('open');
+      };
+    }
+    var backdropEl = $('sidebarBackdrop');
+    if (backdropEl) backdropEl.onclick = closeMobileDrawer;
+
+    var collapseBtn = $('sidebarCollapseBtn');
+    if (collapseBtn) {
+      collapseBtn.onclick = function () {
+        var collapsed = document.body.classList.toggle('sidebar-collapsed');
+        collapseBtn.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+      };
+    }
 
     document.querySelectorAll('.theme-toggle-btn').forEach(function (btn) {
       btn.onclick = function () {
@@ -2483,7 +2552,18 @@
         return syncBuiltinPacksIfNeeded(false);
       })
       .then(function (addedCount) {
-        applyTheme(STATE.settings.theme || 'light');
+        var prefersDark =
+          typeof window !== 'undefined' &&
+          window.matchMedia &&
+          window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var initialTheme =
+          STATE.settings && STATE.settings.theme
+            ? STATE.settings.theme
+            : prefersDark
+              ? 'dark'
+              : 'light';
+        applyTheme(initialTheme);
+        setNavActive(STATE.view);
         bindGlobalEvents();
         renderCurrentView();
         registerServiceWorkerSafely();
