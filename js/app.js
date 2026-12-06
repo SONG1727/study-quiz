@@ -5,6 +5,7 @@
   var Storage = StudyApp.Storage;
   var Parser = StudyApp.Parser;
   var Engine = StudyApp.PracticeEngine;
+  var Auth = StudyApp.Auth;
   var escapeHtml = Parser.escapeHtml;
 
   var SUBJECT_COLORS = [
@@ -2452,6 +2453,17 @@
     var backdropEl = $('sidebarBackdrop');
     if (backdropEl) backdropEl.onclick = closeMobileDrawer;
 
+    var accountBtn = $('accountPillBtn');
+    if (accountBtn) {
+      accountBtn.onclick = function () {
+        if (Auth && Auth.getSession()) {
+          openAccountModal();
+        } else {
+          openAuthModal('login');
+        }
+      };
+    }
+
     var collapseBtn = $('sidebarCollapseBtn');
     if (collapseBtn) {
       collapseBtn.onclick = function () {
@@ -2538,13 +2550,535 @@
     });
   }
 
-  function bootstrap() {
-    Storage.init()
+  function getEffectiveAuth() {
+    return StudyApp.Auth || Auth;
+  }
+
+  function applyInitialTheme() {
+    var prefersDark =
+      typeof window !== 'undefined' &&
+      window.matchMedia &&
+      window.matchMedia('(prefers-color-scheme: dark)').matches;
+    var initialTheme =
+      STATE.settings && STATE.settings.theme
+        ? STATE.settings.theme
+        : prefersDark
+          ? 'dark'
+          : 'light';
+    applyTheme(initialTheme);
+  }
+
+  function updateStorageBadge(info) {
+    var badgeText = $('storageBadgeText');
+    if (badgeText && info) {
+      badgeText.textContent = info.mode === 'IndexedDB' ? 'IndexedDB 本地存储' : 'LocalStorage 兼容模式';
+    }
+  }
+
+  function renderAccountPill() {
+    var btn = $('accountPillBtn');
+    if (!btn) return;
+    var authApi = getEffectiveAuth();
+    var ses = authApi && authApi.getSession();
+    if (!ses || !ses.user) {
+      btn.innerHTML =
+        '<span class="account-avatar guest" aria-hidden="true">' +
+        '  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
+        '    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>' +
+        '    <circle cx="12" cy="7" r="4"></circle>' +
+        '  </svg>' +
+        '</span>' +
+        '<span class="account-name">登录</span>';
+      btn.setAttribute('title', '登录或注册账号以跨设备同步数据');
+      return;
+    }
+
+    var name = ses.user.displayName || ses.user.rawIdentifier || '用户';
+    var initial = String(name).trim().charAt(0).toUpperCase() || 'U';
+    var st = authApi.getStatus ? authApi.getStatus() : { state: 'idle' };
+    var dotCls = 'account-sync-dot';
+    var dotTitle = '已登录';
+    if (st.state === 'syncing') {
+      dotCls += ' syncing';
+      dotTitle = '正在同步云端数据...';
+    } else if (st.state === 'synced') {
+      dotCls += ' synced';
+      dotTitle = '云端已同步';
+    } else if (st.state === 'offline' || st.state === 'error') {
+      dotCls += ' ' + st.state;
+      dotTitle = st.error || '离线/同步待重试';
+    }
+
+    btn.innerHTML =
+      '<span class="account-avatar" aria-hidden="true">' + escapeHtml(initial) + '</span>' +
+      '<span class="account-name">' + escapeHtml(name) + '</span>' +
+      '<span class="' + dotCls + '" title="' + escapeHtml(dotTitle) + '" aria-hidden="true"></span>';
+    btn.setAttribute('title', name + ' · ' + dotTitle);
+  }
+
+  function hasMeaningfulProgress(backup) {
+    if (!backup) return false;
+    if (Array.isArray(backup.sessions) && backup.sessions.length > 0) return true;
+    return (backup.questions || []).some(function (q) {
+      return q.starred || (q.stats && q.stats.attempts > 0);
+    });
+  }
+
+  function importGuestDataIntoCurrentAccount() {
+    if (typeof Storage.exportLegacyGuestBackup !== 'function') {
+      return Promise.resolve({ merged: false });
+    }
+    return Promise.all([
+      Storage.exportBackup(),
+      Storage.exportLegacyGuestBackup()
+    ]).then(function (res) {
+      var cur = res[0];
+      var guest = res[1];
+      if (!guest || ((!guest.subjects || !guest.subjects.length) && (!guest.questions || !guest.questions.length))) {
+        return { merged: false };
+      }
+      var merged =
+        StudyApp.CloudSync && typeof StudyApp.CloudSync.mergeDatasets === 'function'
+          ? StudyApp.CloudSync.mergeDatasets(cur, guest)
+          : cur;
+      Storage.setSyncMute(true);
+      return Storage.importBackup(merged, 'replace')
+        .then(function () {
+          Storage.setSyncMute(false);
+          return { merged: true, sessions: (merged.sessions || []).length };
+        })
+        .catch(function (err) {
+          Storage.setSyncMute(false);
+          throw err;
+        });
+    });
+  }
+
+  function resetTransientViewState() {
+    stopPracticeTimer();
+    STATE.practiceSession = null;
+    STATE.practicePhase = 'setup';
+    STATE.bankSelectedIds = {};
+    STATE.importTargetSubjectId = '';
+    STATE.bankSubjectId = 'all';
+    STATE.bankTag = 'all';
+  }
+
+  function activateUserWorkspace(session, importGuestData) {
+    var authApi = getEffectiveAuth();
+    if (!session || !session.user || !session.user.id) return Promise.resolve();
+    resetTransientViewState();
+    Storage.setNamespace('u_' + session.user.id);
+
+    return Storage.init()
       .then(function (info) {
-        var badgeText = $('storageBadgeText');
-        if (badgeText) {
-          badgeText.textContent = info.mode === 'IndexedDB' ? 'IndexedDB 本地存储' : 'LocalStorage 兼容模式';
+        updateStorageBadge(info);
+        return reloadData();
+      })
+      .then(cleanupSampleSubjectsIfNeeded)
+      .then(function () {
+        return syncBuiltinPacksIfNeeded(false);
+      })
+      .then(function () {
+        return importGuestData ? importGuestDataIntoCurrentAccount() : { merged: false };
+      })
+      .then(function () {
+        return reloadData();
+      })
+      .then(function () {
+        applyInitialTheme();
+        renderAccountPill();
+        renderCurrentView();
+        if (authApi && authApi.isConfigured()) {
+          return authApi
+            .syncNow(Storage)
+            .then(function () {
+              return reloadData();
+            })
+            .then(function () {
+              applyInitialTheme();
+              renderAccountPill();
+              renderCurrentView();
+            })
+            .catch(function () {
+              renderAccountPill();
+            });
         }
+      });
+  }
+
+  function openAuthModal(defaultTab, options) {
+    var authApi = getEffectiveAuth();
+    var opts = options || {};
+    var activeTab = defaultTab === 'register' ? 'register' : 'login';
+    var errorMsg = '';
+    var busy = false;
+    var hasGuest = false;
+    var savedIdentifier = '';
+    var savedNickname = '';
+
+    function renderModalContent() {
+      var configured = authApi ? authApi.isConfigured() : false;
+      var subtitle = opts.welcome
+        ? '登录后，你的做题进度、错题本与自建题库将云端独立保存，电脑与 iPad 随时同步。'
+        : '切换或注册个人学习账号，每位用户的做题数据互相独立。';
+
+      var configBanner = !configured
+        ? '<div class="auth-warn-banner">当前尚未填入 Supabase 项目地址与 Key，暂无法连接云端注册/登录。请先点击下方「先以访客模式使用」。</div>'
+        : '';
+      var errBanner = errorMsg
+        ? '<div class="auth-error-banner" role="alert">' + escapeHtml(errorMsg) + '</div>'
+        : '';
+
+      var bodyHtml =
+        '<div class="auth-hero">' +
+        '  <div class="auth-hero-icon" aria-hidden="true">' +
+        '    <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
+        '      <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>' +
+        '      <circle cx="12" cy="7" r="4"></circle>' +
+        '    </svg>' +
+        '  </div>' +
+        '  <h4 class="auth-hero-title">' + (activeTab === 'login' ? '登录智学题库' : '创建个人学习账号') + '</h4>' +
+        '  <p class="auth-hero-sub">' + escapeHtml(subtitle) + '</p>' +
+        '</div>' +
+        '<div class="tabs auth-tabs" role="tablist">' +
+        '  <button type="button" class="tab-btn' + (activeTab === 'login' ? ' active' : '') + '" id="authTabLogin" role="tab">登录</button>' +
+        '  <button type="button" class="tab-btn' + (activeTab === 'register' ? ' active' : '') + '" id="authTabRegister" role="tab">注册新账号</button>' +
+        '</div>' +
+        configBanner +
+        errBanner +
+        '<form id="authModalForm" novalidate>' +
+        '  <div class="form-group">' +
+        '    <label class="form-label" for="authIdentifierInput">账号或邮箱</label>' +
+        '    <input class="input" id="authIdentifierInput" type="text" autocomplete="username" placeholder="如：alice123 或 name@example.com" value="' + escapeHtml(savedIdentifier) + '">' +
+        '    <div class="auth-hint">支持 3-24 位字母/数字/下划线账号，或直接输入邮箱</div>' +
+        '  </div>' +
+        (activeTab === 'register'
+          ? '<div class="form-group">' +
+            '  <label class="form-label" for="authNicknameInput">昵称（选填）</label>' +
+            '  <input class="input" id="authNicknameInput" type="text" placeholder="用于右上角头像与欢迎语展示" value="' + escapeHtml(savedNickname) + '">' +
+            '</div>'
+          : '') +
+        '  <div class="form-group">' +
+        '    <label class="form-label" for="authPasswordInput">密码</label>' +
+        '    <input class="input" id="authPasswordInput" type="password" autocomplete="' + (activeTab === 'login' ? 'current-password' : 'new-password') + '" placeholder="至少 6 位密码">' +
+        '  </div>' +
+        (hasGuest
+          ? '<div class="form-group" style="margin-top:8px;">' +
+            '  <label class="checkbox-row">' +
+            '    <input type="checkbox" id="authMergeGuestCb">' +
+            '    <span>将本机原有访客做题记录合并到此账号</span>' +
+            '  </label>' +
+            '</div>'
+          : '') +
+        '</form>';
+
+      return bodyHtml;
+    }
+
+    function renderFooterHtml() {
+      var configured = authApi ? authApi.isConfigured() : false;
+      return (
+        '<button type="button" class="btn btn-secondary" id="authGuestBtn">先以访客模式使用</button>' +
+        '<button type="button" class="btn btn-primary" id="authSubmitBtn"' + (!configured || busy ? ' disabled' : '') + '>' +
+        (busy ? (activeTab === 'login' ? '登录中...' : '注册中...') : (activeTab === 'login' ? '登录' : '注册并进入')) +
+        '</button>'
+      );
+    }
+
+    function mountAuthEvents() {
+      var idEl = $('authIdentifierInput');
+      var nickEl = $('authNicknameInput');
+      var pwdEl = $('authPasswordInput');
+      var formEl = $('authModalForm');
+      var loginTab = $('authTabLogin');
+      var regTab = $('authTabRegister');
+      var guestBtn = $('authGuestBtn');
+      var submitBtn = $('authSubmitBtn');
+
+      function preserveDraft() {
+        if (idEl) savedIdentifier = idEl.value || '';
+        if (nickEl) savedNickname = nickEl.value || '';
+      }
+
+      if (loginTab) {
+        loginTab.onclick = function () {
+          if (busy || activeTab === 'login') return;
+          preserveDraft();
+          errorMsg = '';
+          activeTab = 'login';
+          refreshModal();
+        };
+      }
+      if (regTab) {
+        regTab.onclick = function () {
+          if (busy || activeTab === 'register') return;
+          preserveDraft();
+          errorMsg = '';
+          activeTab = 'register';
+          refreshModal();
+        };
+      }
+      if (guestBtn) {
+        guestBtn.onclick = function () {
+          if (authApi && authApi.setGuestDismissed) authApi.setGuestDismissed(true);
+          closeModal();
+        };
+      }
+
+      function handleSubmit() {
+        if (busy || !authApi || !authApi.isConfigured()) return;
+        preserveDraft();
+        var identifier = idEl ? idEl.value : '';
+        var password = pwdEl ? pwdEl.value : '';
+        var nickname = nickEl ? nickEl.value : '';
+        var mergeGuest = Boolean($('authMergeGuestCb') && $('authMergeGuestCb').checked);
+
+        errorMsg = '';
+        busy = true;
+        refreshModal();
+
+        var op =
+          activeTab === 'login'
+            ? authApi.signIn(identifier, password)
+            : authApi.signUp(identifier, password, nickname);
+
+        op.then(function (res) {
+          if (res && res.needsEmailConfirm) {
+            busy = false;
+            errorMsg = '账号已创建，请先查收验证邮件后再登录。';
+            activeTab = 'login';
+            refreshModal();
+            return;
+          }
+          if (!res || !res.session) {
+            throw new Error('未能获取有效会话');
+          }
+          return activateUserWorkspace(res.session, mergeGuest).then(function () {
+            busy = false;
+            closeModal();
+            showToast('欢迎回来，' + (res.session.user.displayName || '同学'), 'success');
+          });
+        }).catch(function (err) {
+          busy = false;
+          errorMsg = (err && err.message) || '操作失败，请重试';
+          refreshModal();
+        });
+      }
+
+      if (submitBtn) submitBtn.onclick = handleSubmit;
+      if (formEl) {
+        formEl.onsubmit = function (e) {
+          e.preventDefault();
+          handleSubmit();
+        };
+      }
+      if (pwdEl) {
+        pwdEl.onkeydown = function (e) {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            handleSubmit();
+          }
+        };
+      }
+    }
+
+    function refreshModal() {
+      var body = $('modalBody');
+      var footer = $('modalFooter');
+      if (!body || !footer) return;
+      body.innerHTML = renderModalContent();
+      footer.innerHTML = renderFooterHtml();
+      mountAuthEvents();
+    }
+
+    openModal({
+      title: '个人账号',
+      width: '440px',
+      bodyHtml: renderModalContent(),
+      footerHtml: renderFooterHtml(),
+      onMount: function () {
+        mountAuthEvents();
+        if (typeof Storage.exportLegacyGuestBackup === 'function') {
+          Storage.exportLegacyGuestBackup()
+            .then(function (guestBackup) {
+              if (hasMeaningfulProgress(guestBackup)) {
+                hasGuest = true;
+                if ($('modalOverlay') && $('modalOverlay').classList.contains('open')) {
+                  refreshModal();
+                }
+              }
+            })
+            .catch(function () {});
+        }
+      }
+    });
+  }
+
+  function openAccountModal() {
+    var authApi = getEffectiveAuth();
+    var ses = authApi && authApi.getSession();
+    if (!ses || !ses.user) {
+      openAuthModal('login');
+      return;
+    }
+
+    var st = authApi.getStatus ? authApi.getStatus() : { state: 'idle' };
+    var name = ses.user.displayName || ses.user.rawIdentifier || '学习者';
+    var initial = String(name).trim().charAt(0).toUpperCase() || 'U';
+    var statusLabel = '等待同步';
+    var badgeCls = 'badge';
+    if (st.state === 'synced') {
+      statusLabel = '云端已同步';
+      badgeCls = 'badge badge-success';
+    } else if (st.state === 'syncing') {
+      statusLabel = '正在同步...';
+      badgeCls = 'badge badge-primary';
+    } else if (st.state === 'offline' || st.state === 'error') {
+      statusLabel = st.error || '离线（已暂存本地）';
+      badgeCls = 'badge badge-warning';
+    }
+    var lastTime = st.lastSyncedAt ? formatDate(st.lastSyncedAt) : '尚未同步';
+
+    var bodyHtml =
+      '<div class="account-profile-card">' +
+      '  <span class="account-avatar lg" aria-hidden="true">' + escapeHtml(initial) + '</span>' +
+      '  <div class="account-profile-meta">' +
+      '    <div class="account-profile-name">' + escapeHtml(name) + '</div>' +
+      '    <div class="account-profile-id">' + escapeHtml(ses.user.rawIdentifier || ses.user.email || '') + '</div>' +
+      '  </div>' +
+      '  <span class="' + badgeCls + '">' + escapeHtml(statusLabel) + '</span>' +
+      '</div>' +
+      '<div class="account-sync-card">' +
+      '  <div class="account-sync-row"><span style="color:var(--text-secondary);">最近云端同步</span><strong>' + escapeHtml(lastTime) + '</strong></div>' +
+      '  <div class="account-sync-row" style="margin-top:8px;"><span style="color:var(--text-secondary);">当前本地空间</span><span>' + escapeHtml(String(STATE.questions.length)) + ' 题 / ' + escapeHtml(String(STATE.sessions.length)) + ' 次练习</span></div>' +
+      '</div>' +
+      '<div class="account-actions-stack">' +
+      '  <button type="button" class="btn btn-primary" id="acctSyncNowBtn">立即云端双向同步</button>' +
+      '  <button type="button" class="btn btn-secondary" id="acctSwitchBtn">切换其他账号</button>' +
+      '  <button type="button" class="btn btn-danger" id="acctLogoutBtn">退出登录</button>' +
+      '</div>';
+
+    openModal({
+      title: '账号与云端同步',
+      width: '440px',
+      bodyHtml: bodyHtml,
+      footerHtml: '<button type="button" class="btn btn-secondary" id="acctCloseBtn">完成</button>',
+      onMount: function () {
+        var closeBtn = $('acctCloseBtn');
+        if (closeBtn) closeBtn.onclick = closeModal;
+
+        var syncBtn = $('acctSyncNowBtn');
+        if (syncBtn) {
+          syncBtn.onclick = function () {
+            if (!authApi.isConfigured()) {
+              showToast('尚未配置 Supabase，无法同步云端', 'warning');
+              return;
+            }
+            syncBtn.disabled = true;
+            syncBtn.textContent = '正在同步...';
+            authApi
+              .syncNow(Storage)
+              .then(function () {
+                return reloadData();
+              })
+              .then(function () {
+                renderAccountPill();
+                renderCurrentView();
+                showToast('云端数据同步成功', 'success');
+                openAccountModal();
+              })
+              .catch(function (err) {
+                syncBtn.disabled = false;
+                syncBtn.textContent = '立即云端双向同步';
+                renderAccountPill();
+                showToast((err && err.message) || '同步失败', 'error');
+              });
+          };
+        }
+
+        var switchBtn = $('acctSwitchBtn');
+        if (switchBtn) {
+          switchBtn.onclick = function () {
+            openAuthModal('login');
+          };
+        }
+
+        var logoutBtn = $('acctLogoutBtn');
+        if (logoutBtn) {
+          logoutBtn.onclick = function () {
+            logoutBtn.disabled = true;
+            logoutBtn.textContent = '正在安全退出...';
+            var flush =
+              authApi.isConfigured()
+                ? authApi.syncNow(Storage).catch(function () {})
+                : Promise.resolve();
+
+            flush
+              .then(function () {
+                return authApi.signOut();
+              })
+              .then(function () {
+                resetTransientViewState();
+                Storage.setNamespace(null);
+                return Storage.init();
+              })
+              .then(function (info) {
+                updateStorageBadge(info);
+                return reloadData();
+              })
+              .then(cleanupSampleSubjectsIfNeeded)
+              .then(function () {
+                return syncBuiltinPacksIfNeeded(false);
+              })
+              .then(function () {
+                return reloadData();
+              })
+              .then(function () {
+                applyInitialTheme();
+                renderAccountPill();
+                renderCurrentView();
+                closeModal();
+                showToast('已退出登录，当前为访客模式', 'info');
+              })
+              .catch(function (err) {
+                logoutBtn.disabled = false;
+                logoutBtn.textContent = '退出登录';
+                showToast((err && err.message) || '退出失败', 'error');
+              });
+          };
+        }
+      }
+    });
+  }
+
+  function bootstrap() {
+    var authApi = getEffectiveAuth();
+    Storage.onMutate(function () {
+      var curAuth = getEffectiveAuth();
+      if (curAuth && curAuth.getSession()) {
+        curAuth.scheduleSync(Storage);
+      }
+    });
+    if (authApi && authApi.onStatusChange) {
+      authApi.onStatusChange(renderAccountPill);
+    }
+
+    var sessionCheck = authApi ? authApi.ensureValidSession() : Promise.resolve(null);
+    var activeSession = null;
+
+    sessionCheck
+      .then(function (ses) {
+        activeSession = ses;
+        if (ses && ses.user && ses.user.id) {
+          Storage.setNamespace('u_' + ses.user.id);
+        } else {
+          Storage.setNamespace(null);
+        }
+        return Storage.init();
+      })
+      .then(function (info) {
+        updateStorageBadge(info);
         return reloadData();
       })
       .then(cleanupSampleSubjectsIfNeeded)
@@ -2552,23 +3086,31 @@
         return syncBuiltinPacksIfNeeded(false);
       })
       .then(function (addedCount) {
-        var prefersDark =
-          typeof window !== 'undefined' &&
-          window.matchMedia &&
-          window.matchMedia('(prefers-color-scheme: dark)').matches;
-        var initialTheme =
-          STATE.settings && STATE.settings.theme
-            ? STATE.settings.theme
-            : prefersDark
-              ? 'dark'
-              : 'light';
-        applyTheme(initialTheme);
+        applyInitialTheme();
         setNavActive(STATE.view);
         bindGlobalEvents();
+        renderAccountPill();
         renderCurrentView();
         registerServiceWorkerSafely();
         if (addedCount > 0) {
           showToast('已自动同步新题库（+' + addedCount + ' 题）', 'success');
+        }
+        if (activeSession && authApi && authApi.isConfigured()) {
+          authApi
+            .syncNow(Storage)
+            .then(function () {
+              return reloadData();
+            })
+            .then(function () {
+              applyInitialTheme();
+              renderAccountPill();
+              renderCurrentView();
+            })
+            .catch(function () {
+              renderAccountPill();
+            });
+        } else if (!activeSession && authApi && authApi.isConfigured() && !authApi.isGuestDismissed()) {
+          openAuthModal('login', { welcome: true });
         }
       })
       .catch(function (err) {
@@ -2585,6 +3127,10 @@
     navigateTo: navigateTo,
     sortTagsNaturally: sortTagsNaturally,
     syncBuiltinPacks: syncBuiltinPacksIfNeeded,
-    cleanupSampleSubjects: cleanupSampleSubjectsIfNeeded
+    cleanupSampleSubjects: cleanupSampleSubjectsIfNeeded,
+    openAuthModal: openAuthModal,
+    openAccountModal: openAccountModal,
+    activateUserWorkspace: activateUserWorkspace,
+    renderAccountPill: renderAccountPill
   };
 })(typeof window !== 'undefined' ? window : globalThis);

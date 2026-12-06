@@ -1,4 +1,4 @@
-const CACHE_NAME = 'study-quiz-cache-v6';
+const CACHE_NAME = 'study-quiz-cache-v7';
 
 const PRECACHE_ASSETS = [
   './',
@@ -15,6 +15,8 @@ const PRECACHE_ASSETS = [
   './js/parser.js',
   './js/practice.js',
   './js/cloud-sync.js',
+  './js/supabase-config.js',
+  './js/auth.js',
   './js/app.js'
 ];
 

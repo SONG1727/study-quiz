@@ -150,6 +150,15 @@
             <span class="dot" aria-hidden="true"></span>
             <span id="storageBadgeText">本地存储就绪</span>
           </div>
+          <button type="button" class="account-pill-btn" id="accountPillBtn" aria-label="账号登录与云端同步" title="账号与云端同步">
+            <span class="account-avatar guest" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                <circle cx="12" cy="7" r="4"></circle>
+              </svg>
+            </span>
+            <span class="account-name">登录</span>
+          </button>
           <button type="button" class="theme-pill-btn theme-toggle-btn desktop-only-btn" id="desktopThemeBtn" aria-label="切换明暗主题" title="切换外观">
             <span class="theme-switch-icon" aria-hidden="true"></span>
             <span class="theme-switch-label" id="themeSwitchLabel">深色模式</span>
@@ -236,6 +245,8 @@
   <script src="js/parser.js"></script>
   <script src="js/practice.js"></script>
   <script src="js/cloud-sync.js"></script>
+  <script src="js/supabase-config.js"></script>
+  <script src="js/auth.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>

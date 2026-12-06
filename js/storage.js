@@ -3,14 +3,42 @@
 
   var StudyApp = (root.StudyApp = root.StudyApp || {});
 
-  var DB_NAME = 'StudyQuizDB';
+  var BASE_DB_NAME = 'StudyQuizDB';
+  var BASE_LS_KEY = 'StudyQuizDB_fallback_v1';
   var DB_VERSION = 1;
   var STORES = ['subjects', 'questions', 'sessions', 'settings'];
-  var LS_KEY = 'StudyQuizDB_fallback_v1';
 
   var db = null;
   var usingFallback = false;
   var initialized = false;
+  var currentNamespace = null;
+  var syncMuted = false;
+  var mutateListeners = [];
+
+  function sanitizeNamespace(ns) {
+    if (!ns) return null;
+    var clean = String(ns).replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 48);
+    return clean || null;
+  }
+
+  function getDbName() {
+    return currentNamespace ? BASE_DB_NAME + '_' + currentNamespace : BASE_DB_NAME;
+  }
+
+  function getLsKey() {
+    return currentNamespace ? 'StudyQuizDB_fallback_' + currentNamespace : BASE_LS_KEY;
+  }
+
+  function notifyMutate(op) {
+    if (syncMuted) return;
+    mutateListeners.forEach(function (fn) {
+      try {
+        fn(op);
+      } catch (e) {
+        // ignore listener failure
+      }
+    });
+  }
 
   function generateId(prefix) {
     var rand = Math.random().toString(36).slice(2, 8);
@@ -44,9 +72,9 @@
     };
   }
 
-  function readFallbackState() {
+  function readFallbackState(customKey) {
     try {
-      var raw = root.localStorage.getItem(LS_KEY);
+      var raw = root.localStorage.getItem(customKey || getLsKey());
       if (!raw) return createEmptyFallbackState();
       var parsed = JSON.parse(raw);
       return {
@@ -62,13 +90,13 @@
 
   function writeFallbackState(state) {
     try {
-      root.localStorage.setItem(LS_KEY, JSON.stringify(state));
+      root.localStorage.setItem(getLsKey(), JSON.stringify(state));
     } catch (e) {
       throw new Error('本地存储空间不足或不可用：' + e.message);
     }
   }
 
-  function openIndexedDB() {
+  function openIndexedDB(customDbName) {
     return new Promise(function (resolve, reject) {
       if (!root.indexedDB) {
         reject(new Error('IndexedDB not supported'));
@@ -84,7 +112,7 @@
       }, 2500);
 
       try {
-        var req = root.indexedDB.open(DB_NAME, DB_VERSION);
+        var req = root.indexedDB.open(customDbName || getDbName(), DB_VERSION);
 
         req.onupgradeneeded = function (event) {
           var database = event.target.result;
@@ -275,21 +303,51 @@
   var Storage = {
     generateId: generateId,
 
+    getNamespace: function () {
+      return currentNamespace;
+    },
+
+    setNamespace: function (ns) {
+      var next = sanitizeNamespace(ns);
+      if (next === currentNamespace) return currentNamespace;
+      if (db && typeof db.close === 'function') {
+        try {
+          db.close();
+        } catch (e) {
+          // ignore
+        }
+      }
+      db = null;
+      initialized = false;
+      currentNamespace = next;
+      return currentNamespace;
+    },
+
+    setSyncMute: function (muted) {
+      syncMuted = Boolean(muted);
+    },
+
+    onMutate: function (fn) {
+      if (typeof fn === 'function' && mutateListeners.indexOf(fn) === -1) {
+        mutateListeners.push(fn);
+      }
+    },
+
     init: function () {
       if (initialized) {
-        return Promise.resolve({ mode: usingFallback ? 'localStorage' : 'IndexedDB' });
+        return Promise.resolve({ mode: usingFallback ? 'localStorage' : 'IndexedDB', namespace: currentNamespace });
       }
       return openIndexedDB()
         .then(function (database) {
           db = database;
           usingFallback = false;
           initialized = true;
-          return { mode: 'IndexedDB' };
+          return { mode: 'IndexedDB', namespace: currentNamespace };
         })
         .catch(function () {
           usingFallback = true;
           initialized = true;
-          return { mode: 'localStorage' };
+          return { mode: 'localStorage', namespace: currentNamespace };
         });
     },
 
@@ -318,9 +376,13 @@
         var state = readFallbackState();
         state.subjects[item.id] = item;
         writeFallbackState(state);
+        notifyMutate('saveSubject');
         return Promise.resolve(clone(item));
       }
-      return idbPut('subjects', item);
+      return idbPut('subjects', item).then(function (saved) {
+        notifyMutate('saveSubject');
+        return saved;
+      });
     },
 
     deleteSubject: function (subjectId) {
@@ -332,10 +394,13 @@
           delete state.subjects[subjectId];
           qIds.forEach(function (id) { delete state.questions[id]; });
           writeFallbackState(state);
+          notifyMutate('deleteSubject');
           return;
         }
         return idbBulkDelete('questions', qIds).then(function () {
           return idbDelete('subjects', subjectId);
+        }).then(function () {
+          notifyMutate('deleteSubject');
         });
       });
     },
@@ -375,9 +440,13 @@
         var state = readFallbackState();
         state.questions[item.id] = item;
         writeFallbackState(state);
+        notifyMutate('saveQuestion');
         return Promise.resolve(clone(item));
       }
-      return idbPut('questions', item);
+      return idbPut('questions', item).then(function (saved) {
+        notifyMutate('saveQuestion');
+        return saved;
+      });
     },
 
     bulkSaveQuestions: function (questions) {
@@ -388,9 +457,13 @@
           state.questions[item.id] = item;
         });
         writeFallbackState(state);
+        notifyMutate('bulkSaveQuestions');
         return Promise.resolve(clone(items));
       }
-      return idbBulkPut('questions', items);
+      return idbBulkPut('questions', items).then(function (saved) {
+        notifyMutate('bulkSaveQuestions');
+        return saved;
+      });
     },
 
     deleteQuestion: function (id) {
@@ -398,9 +471,12 @@
         var state = readFallbackState();
         delete state.questions[id];
         writeFallbackState(state);
+        notifyMutate('deleteQuestion');
         return Promise.resolve();
       }
-      return idbDelete('questions', id);
+      return idbDelete('questions', id).then(function () {
+        notifyMutate('deleteQuestion');
+      });
     },
 
     bulkDeleteQuestions: function (ids) {
@@ -408,9 +484,12 @@
         var state = readFallbackState();
         (ids || []).forEach(function (id) { delete state.questions[id]; });
         writeFallbackState(state);
+        notifyMutate('bulkDeleteQuestions');
         return Promise.resolve();
       }
-      return idbBulkDelete('questions', ids);
+      return idbBulkDelete('questions', ids).then(function () {
+        notifyMutate('bulkDeleteQuestions');
+      });
     },
 
     getSessions: function () {
@@ -440,9 +519,13 @@
         var state = readFallbackState();
         state.sessions[item.id] = item;
         writeFallbackState(state);
+        notifyMutate('addSession');
         return Promise.resolve(clone(item));
       }
-      return idbPut('sessions', item);
+      return idbPut('sessions', item).then(function (saved) {
+        notifyMutate('addSession');
+        return saved;
+      });
     },
 
     getSettings: function () {
@@ -461,9 +544,61 @@
         var state = readFallbackState();
         state.settings.app_settings = merged;
         writeFallbackState(state);
+        notifyMutate('saveSettings');
         return Promise.resolve(clone(merged));
       }
-      return idbPut('settings', merged);
+      return idbPut('settings', merged).then(function (saved) {
+        notifyMutate('saveSettings');
+        return saved;
+      });
+    },
+
+    exportLegacyGuestBackup: function () {
+      function readFallbackGuest() {
+        var st = readFallbackState(BASE_LS_KEY);
+        return {
+          app: 'StudyQuiz',
+          version: 1,
+          subjects: Object.keys(st.subjects).map(function (k) { return clone(st.subjects[k]); }),
+          questions: Object.keys(st.questions).map(function (k) { return clone(st.questions[k]); }),
+          sessions: Object.keys(st.sessions).map(function (k) { return clone(st.sessions[k]); }),
+          settings: Object.assign(defaultSettings(), (st.settings && st.settings.app_settings) || {})
+        };
+      }
+      if (usingFallback || !root.indexedDB) {
+        return Promise.resolve(readFallbackGuest());
+      }
+      return openIndexedDB(BASE_DB_NAME)
+        .then(function (guestDb) {
+          function readStore(storeName) {
+            return new Promise(function (resolve, reject) {
+              var tx = guestDb.transaction(storeName, 'readonly');
+              var req = tx.objectStore(storeName).getAll();
+              req.onsuccess = function () { resolve(req.result || []); };
+              req.onerror = function () { reject(req.error); };
+            });
+          }
+          return Promise.all([
+            readStore('subjects'),
+            readStore('questions'),
+            readStore('sessions'),
+            readStore('settings')
+          ]).then(function (res) {
+            try { guestDb.close(); } catch (e) {}
+            var setItem = (res[3] || []).find(function (x) { return x && x.id === 'app_settings'; });
+            return {
+              app: 'StudyQuiz',
+              version: 1,
+              subjects: res[0] || [],
+              questions: res[1] || [],
+              sessions: res[2] || [],
+              settings: Object.assign(defaultSettings(), setItem || {})
+            };
+          });
+        })
+        .catch(function () {
+          return readFallbackGuest();
+        });
     },
 
     exportBackup: function () {
@@ -508,6 +643,7 @@
             state.settings.app_settings = Object.assign(defaultSettings(), data.settings, { id: 'app_settings', seeded: true });
           }
           writeFallbackState(state);
+          notifyMutate('importBackup');
           return { subjects: subjects.length, questions: questions.length, sessions: sessions.length };
         }
         return Promise.all([
@@ -518,6 +654,7 @@
             ? self.saveSettings(Object.assign({}, data.settings, { seeded: true }))
             : Promise.resolve()
         ]).then(function () {
+          notifyMutate('importBackup');
           return { subjects: subjects.length, questions: questions.length, sessions: sessions.length };
         });
       });
@@ -527,9 +664,12 @@
       if (usingFallback) {
         var state = createEmptyFallbackState();
         writeFallbackState(state);
+        notifyMutate('clearAll');
         return Promise.resolve();
       }
-      return Promise.all(STORES.map(idbClearStore)).then(function () {});
+      return Promise.all(STORES.map(idbClearStore)).then(function () {
+        notifyMutate('clearAll');
+      });
     }
   };
 
