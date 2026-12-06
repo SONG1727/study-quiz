@@ -3,17 +3,17 @@
   var StudyApp = (root.StudyApp = root.StudyApp || {});
   StudyApp.BuiltinPacks = StudyApp.BuiltinPacks || [];
   StudyApp.BuiltinPacks.push({
-  "id": "fintech_ch1_7_v1",
-  "label": "金融科技（第1-7章）",
+  "id": "fintech_ch1_8_v1",
+  "label": "金融科技（第1-8章）",
   "subjects": [
     {
       "id": "sub_fintech",
       "name": "金融科技",
-      "description": "金融科技第一章至第七章完整题库（支持按章节标签筛选抽题）",
+      "description": "金融科技第一章至第八章完整题库（支持按章节标签筛选抽题）",
       "color": "#06b6d4",
       "icon": "💳",
       "createdAt": 1796395102177,
-      "updatedAt": 1796395102177
+      "updatedAt": 1796395103400
     }
   ],
   "questions": [
@@ -19495,6 +19495,2725 @@
         "mastery": 0
       },
       "createdAt": 1796395102667
+    },
+    {
+      "id": "q_fintech_ch8_1",
+      "subjectId": "sub_fintech",
+      "type": "single",
+      "stem": "计算机病毒的生命期一般经历几个阶段?",
+      "options": [
+        {
+          "key": "A",
+          "text": "6 个"
+        },
+        {
+          "key": "B",
+          "text": "3 个"
+        },
+        {
+          "key": "C",
+          "text": "4 个"
+        },
+        {
+          "key": "D",
+          "text": "5 个"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": "计算机病毒的生命期一般经历四个阶段，分别是休眠期、传播期、触发期和执行期。",
+      "tags": [
+        "第八章"
+      ],
+      "starred": false,
+      "stats": {
+        "attempts": 0,
+        "correct": 0,
+        "wrong": 0,
+        "lastPracticedAt": null,
+        "mastery": 0
+      },
+      "createdAt": 1796395102677
+    },
+    {
+      "id": "q_fintech_ch8_2",
+      "subjectId": "sub_fintech",
+      "type": "single",
+      "stem": "以下哪个不是引起网络安全问题的主要原因?",
+      "options": [
+        {
+          "key": "A",
+          "text": "网络空间安全威胁"
+        },
+        {
+          "key": "B",
+          "text": "网络的开放性"
+        },
+        {
+          "key": "C",
+          "text": "操作系统与应用的不足"
+        },
+        {
+          "key": "D",
+          "text": "计算机病毒"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "引起安全问题的主要原因包括网络空间安全威胁、操作系统与应用的不足、计算机病毒等。",
+      "tags": [
+        "第八章"
+      ],
+      "starred": false,
+      "stats": {
+        "attempts": 0,
+        "correct": 0,
+        "wrong": 0,
+        "lastPracticedAt": null,
+        "mastery": 0
+      },
+      "createdAt": 1796395102687
+    },
+    {
+      "id": "q_fintech_ch8_3",
+      "subjectId": "sub_fintech",
+      "type": "single",
+      "stem": "拒绝服务攻击主要通过什么方式使合法用户应该获得的服务质量下降或受到拒绝。",
+      "options": [
+        {
+          "key": "A",
+          "text": "减弱网络系统的处理能力"
+        },
+        {
+          "key": "B",
+          "text": "破坏网络系统的连接"
+        },
+        {
+          "key": "C",
+          "text": "降低网络系统的安全性"
+        },
+        {
+          "key": "D",
+          "text": "消耗网络系统有限的、不可恢复的资源"
+        }
+      ],
+      "answer": [
+        "D"
+      ],
+      "explanation": "",
+      "tags": [
+        "第八章"
+      ],
+      "starred": false,
+      "stats": {
+        "attempts": 0,
+        "correct": 0,
+        "wrong": 0,
+        "lastPracticedAt": null,
+        "mastery": 0
+      },
+      "createdAt": 1796395102697
+    },
+    {
+      "id": "q_fintech_ch8_4",
+      "subjectId": "sub_fintech",
+      "type": "single",
+      "stem": "分布式拒绝服务攻击的主要特征之一是什么?",
+      "options": [
+        {
+          "key": "A",
+          "text": "制造大量无用信息"
+        },
+        {
+          "key": "B",
+          "text": "大量无用数据包造成网络拥塞"
+        },
+        {
+          "key": "C",
+          "text": "发送垃圾邮件"
+        },
+        {
+          "key": "D",
+          "text": "消耗路由器带宽资源"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "分布式拒绝服务攻击的特征之一是大量无用数据包造成网络拥塞。",
+      "tags": [
+        "第八章"
+      ],
+      "starred": false,
+      "stats": {
+        "attempts": 0,
+        "correct": 0,
+        "wrong": 0,
+        "lastPracticedAt": null,
+        "mastery": 0
+      },
+      "createdAt": 1796395102707
+    },
+    {
+      "id": "q_fintech_ch8_5",
+      "subjectId": "sub_fintech",
+      "type": "single",
+      "stem": "数据备份操作一般有( )种。",
+      "options": [
+        {
+          "key": "A",
+          "text": "4"
+        },
+        {
+          "key": "B",
+          "text": "5"
+        },
+        {
+          "key": "C",
+          "text": "2"
+        },
+        {
+          "key": "D",
+          "text": "3"
+        }
+      ],
+      "answer": [
+        "D"
+      ],
+      "explanation": "",
+      "tags": [
+        "第八章"
+      ],
+      "starred": false,
+      "stats": {
+        "attempts": 0,
+        "correct": 0,
+        "wrong": 0,
+        "lastPracticedAt": null,
+        "mastery": 0
+      },
+      "createdAt": 1796395102717
+    },
+    {
+      "id": "q_fintech_ch8_6",
+      "subjectId": "sub_fintech",
+      "type": "single",
+      "stem": "以下哪种技术可以通过监测和发现可能存在的攻击行为?",
+      "options": [
+        {
+          "key": "A",
+          "text": "防火墙技术"
+        },
+        {
+          "key": "B",
+          "text": "入侵检测系统"
+        },
+        {
+          "key": "C",
+          "text": "虚拟现实技术"
+        },
+        {
+          "key": "D",
+          "text": "数据加密技术"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "入侵检测系统(IDS)是对计算机和网络资源的恶意使用行为进行识别的系统。",
+      "tags": [
+        "第八章"
+      ],
+      "starred": false,
+      "stats": {
+        "attempts": 0,
+        "correct": 0,
+        "wrong": 0,
+        "lastPracticedAt": null,
+        "mastery": 0
+      },
+      "createdAt": 1796395102727
+    },
+    {
+      "id": "q_fintech_ch8_7",
+      "subjectId": "sub_fintech",
+      "type": "single",
+      "stem": "以下哪种不是传统安全技术?",
+      "options": [
+        {
+          "key": "A",
+          "text": "区块链技术"
+        },
+        {
+          "key": "B",
+          "text": "入侵检测系统"
+        },
+        {
+          "key": "C",
+          "text": "防火墙技术"
+        },
+        {
+          "key": "D",
+          "text": "病毒处理技术"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "传统安全技术包括入侵检测系统、病毒处理技术、防火墙技术和数据加密技术等，区块链技术属于智慧化时代的安全技术。",
+      "tags": [
+        "第八章"
+      ],
+      "starred": false,
+      "stats": {
+        "attempts": 0,
+        "correct": 0,
+        "wrong": 0,
+        "lastPracticedAt": null,
+        "mastery": 0
+      },
+      "createdAt": 1796395102737
+    },
+    {
+      "id": "q_fintech_ch8_8",
+      "subjectId": "sub_fintech",
+      "type": "single",
+      "stem": "金融科技 1.0 阶段的主要参与者是( )",
+      "options": [
+        {
+          "key": "A",
+          "text": "科技初创公司"
+        },
+        {
+          "key": "B",
+          "text": "金融科技公司"
+        },
+        {
+          "key": "C",
+          "text": "传统金融机构"
+        },
+        {
+          "key": "D",
+          "text": "互联网公司"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": "金融科技 1.0 阶段的主要参与者是传统金融机构。",
+      "tags": [
+        "第八章"
+      ],
+      "starred": false,
+      "stats": {
+        "attempts": 0,
+        "correct": 0,
+        "wrong": 0,
+        "lastPracticedAt": null,
+        "mastery": 0
+      },
+      "createdAt": 1796395102747
+    },
+    {
+      "id": "q_fintech_ch8_9",
+      "subjectId": "sub_fintech",
+      "type": "single",
+      "stem": "下列哪种技术不属于传统安全技术?",
+      "options": [
+        {
+          "key": "A",
+          "text": "入侵检测系统"
+        },
+        {
+          "key": "B",
+          "text": "生物识别技术"
+        },
+        {
+          "key": "C",
+          "text": "数据加密技术"
+        },
+        {
+          "key": "D",
+          "text": "防火墙技术"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "生物识别技术属于智慧化时代安全技术，不属于传统安全技术。",
+      "tags": [
+        "第八章"
+      ],
+      "starred": false,
+      "stats": {
+        "attempts": 0,
+        "correct": 0,
+        "wrong": 0,
+        "lastPracticedAt": null,
+        "mastery": 0
+      },
+      "createdAt": 1796395102757
+    },
+    {
+      "id": "q_fintech_ch8_10",
+      "subjectId": "sub_fintech",
+      "type": "single",
+      "stem": "分布式拒绝服务攻击的简称是什么?",
+      "options": [
+        {
+          "key": "A",
+          "text": "DDoS"
+        },
+        {
+          "key": "B",
+          "text": "DRS"
+        },
+        {
+          "key": "C",
+          "text": "DoS"
+        },
+        {
+          "key": "D",
+          "text": "IDS"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "分布式拒绝服务攻击的简称是 DDoS",
+      "tags": [
+        "第八章"
+      ],
+      "starred": false,
+      "stats": {
+        "attempts": 0,
+        "correct": 0,
+        "wrong": 0,
+        "lastPracticedAt": null,
+        "mastery": 0
+      },
+      "createdAt": 1796395102767
+    },
+    {
+      "id": "q_fintech_ch8_11",
+      "subjectId": "sub_fintech",
+      "type": "single",
+      "stem": "以下哪种不是主要的计算机病毒种类?",
+      "options": [
+        {
+          "key": "A",
+          "text": "隐形病毒"
+        },
+        {
+          "key": "B",
+          "text": "文件感染或寄生病毒"
+        },
+        {
+          "key": "C",
+          "text": "引导型病毒"
+        },
+        {
+          "key": "D",
+          "text": "重复性病毒"
+        }
+      ],
+      "answer": [
+        "D"
+      ],
+      "explanation": "主要计算机病毒的种类包括文件感染或寄生病毒、隐形病毒、引导型病毒和宏病毒。",
+      "tags": [
+        "第八章"
+      ],
+      "starred": false,
+      "stats": {
+        "attempts": 0,
+        "correct": 0,
+        "wrong": 0,
+        "lastPracticedAt": null,
+        "mastery": 0
+      },
+      "createdAt": 1796395102777
+    },
+    {
+      "id": "q_fintech_ch8_12",
+      "subjectId": "sub_fintech",
+      "type": "single",
+      "stem": "区块链保障记录数据不可随意篡改依靠的关键机制是（ ）",
+      "options": [
+        {
+          "key": "A",
+          "text": "防火墙访问控制"
+        },
+        {
+          "key": "B",
+          "text": "哈希值组成的密码学签名"
+        },
+        {
+          "key": "C",
+          "text": "病毒防护引擎"
+        },
+        {
+          "key": "D",
+          "text": "入侵检测系统"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "区块链依靠哈希值组成的密码学签名，任何人无权随意修改数据；防火墙、IDS 不属于区块链技术。",
+      "tags": [
+        "第八章"
+      ],
+      "starred": false,
+      "stats": {
+        "attempts": 0,
+        "correct": 0,
+        "wrong": 0,
+        "lastPracticedAt": null,
+        "mastery": 0
+      },
+      "createdAt": 1796395102787
+    },
+    {
+      "id": "q_fintech_ch8_13",
+      "subjectId": "sub_fintech",
+      "type": "single",
+      "stem": "下列关于计算机病毒正确的是( )。",
+      "options": [
+        {
+          "key": "A",
+          "text": "会干扰和妨碍甚至破坏正常的程序运行。"
+        },
+        {
+          "key": "B",
+          "text": "计算机病毒的生命期一般经历五个阶段。"
+        },
+        {
+          "key": "C",
+          "text": "计算机病毒是指无用的、无害的计算机程序。"
+        },
+        {
+          "key": "D",
+          "text": "引导型病毒不是主要计算机病毒的类型。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "知识点：8.2 金融科技安全问题",
+      "tags": [
+        "第八章"
+      ],
+      "starred": false,
+      "stats": {
+        "attempts": 0,
+        "correct": 0,
+        "wrong": 0,
+        "lastPracticedAt": null,
+        "mastery": 0
+      },
+      "createdAt": 1796395102797
+    },
+    {
+      "id": "q_fintech_ch8_14",
+      "subjectId": "sub_fintech",
+      "type": "single",
+      "stem": "计算机病毒的生命期不包括以下哪个阶段?",
+      "options": [
+        {
+          "key": "A",
+          "text": "传播期"
+        },
+        {
+          "key": "B",
+          "text": "感染期"
+        },
+        {
+          "key": "C",
+          "text": "触发期"
+        },
+        {
+          "key": "D",
+          "text": "休眠期"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "计算机病毒的生命期包括休眠期、传播期、触发期和执行期，不包括感染期。",
+      "tags": [
+        "第八章"
+      ],
+      "starred": false,
+      "stats": {
+        "attempts": 0,
+        "correct": 0,
+        "wrong": 0,
+        "lastPracticedAt": null,
+        "mastery": 0
+      },
+      "createdAt": 1796395102807
+    },
+    {
+      "id": "q_fintech_ch8_15",
+      "subjectId": "sub_fintech",
+      "type": "single",
+      "stem": "操作系统的缺陷不包括以下哪个方面?",
+      "options": [
+        {
+          "key": "A",
+          "text": "系统模型本身的缺陷"
+        },
+        {
+          "key": "B",
+          "text": "操作系统的使用年限过长"
+        },
+        {
+          "key": "C",
+          "text": "操作系统程序的配置不正确"
+        },
+        {
+          "key": "D",
+          "text": "操作系统程序的源代码存在 bug"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "操作系统的缺陷主要包括：操作系统程序的源代码存在 bug、操作系统程序的配置不正确、系统模型本身的缺陷。",
+      "tags": [
+        "第八章"
+      ],
+      "starred": false,
+      "stats": {
+        "attempts": 0,
+        "correct": 0,
+        "wrong": 0,
+        "lastPracticedAt": null,
+        "mastery": 0
+      },
+      "createdAt": 1796395102817
+    },
+    {
+      "id": "q_fintech_ch8_16",
+      "subjectId": "sub_fintech",
+      "type": "single",
+      "stem": "以下哪种不是传统安全技术?",
+      "options": [
+        {
+          "key": "A",
+          "text": "数据加密技术"
+        },
+        {
+          "key": "B",
+          "text": "入侵检测系统"
+        },
+        {
+          "key": "C",
+          "text": "数据备份"
+        },
+        {
+          "key": "D",
+          "text": "搭建授权平台"
+        }
+      ],
+      "answer": [
+        "D"
+      ],
+      "explanation": "传统安全技术包括入侵检测系统、病毒处理技术、防火墙技术和数据加密技术等，区块链技术属于智慧化时代的安全技术。",
+      "tags": [
+        "第八章"
+      ],
+      "starred": false,
+      "stats": {
+        "attempts": 0,
+        "correct": 0,
+        "wrong": 0,
+        "lastPracticedAt": null,
+        "mastery": 0
+      },
+      "createdAt": 1796395102827
+    },
+    {
+      "id": "q_fintech_ch8_17",
+      "subjectId": "sub_fintech",
+      "type": "single",
+      "stem": "以下哪种病毒基于 Word 和其他办公软件中的宏产生?",
+      "options": [
+        {
+          "key": "A",
+          "text": "宏病毒"
+        },
+        {
+          "key": "B",
+          "text": "隐形病毒"
+        },
+        {
+          "key": "C",
+          "text": "文件感染病毒"
+        },
+        {
+          "key": "D",
+          "text": "引导型病毒"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "宏病毒基于 Word 和其他办公软件中的宏产生。",
+      "tags": [
+        "第八章"
+      ],
+      "starred": false,
+      "stats": {
+        "attempts": 0,
+        "correct": 0,
+        "wrong": 0,
+        "lastPracticedAt": null,
+        "mastery": 0
+      },
+      "createdAt": 1796395102837
+    },
+    {
+      "id": "q_fintech_ch8_18",
+      "subjectId": "sub_fintech",
+      "type": "single",
+      "stem": "利用生物识别技术进行身份验证时，以下哪种特征最常用于移动支付?",
+      "options": [
+        {
+          "key": "A",
+          "text": "虹膜"
+        },
+        {
+          "key": "B",
+          "text": "笔迹"
+        },
+        {
+          "key": "C",
+          "text": "声纹"
+        },
+        {
+          "key": "D",
+          "text": "指纹"
+        }
+      ],
+      "answer": [
+        "D"
+      ],
+      "explanation": "在移动支付领域使用最广泛的是指纹识别。",
+      "tags": [
+        "第八章"
+      ],
+      "starred": false,
+      "stats": {
+        "attempts": 0,
+        "correct": 0,
+        "wrong": 0,
+        "lastPracticedAt": null,
+        "mastery": 0
+      },
+      "createdAt": 1796395102847
+    },
+    {
+      "id": "q_fintech_ch8_19",
+      "subjectId": "sub_fintech",
+      "type": "single",
+      "stem": "防火墙结构主要包括()个部分。",
+      "options": [
+        {
+          "key": "A",
+          "text": "7"
+        },
+        {
+          "key": "B",
+          "text": "5"
+        },
+        {
+          "key": "C",
+          "text": "3"
+        },
+        {
+          "key": "D",
+          "text": "4"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "防火墙结构主要包括安全操作系统、过滤器、网关、域名服务和 E-mail 处理 5 个部分",
+      "tags": [
+        "第八章"
+      ],
+      "starred": false,
+      "stats": {
+        "attempts": 0,
+        "correct": 0,
+        "wrong": 0,
+        "lastPracticedAt": null,
+        "mastery": 0
+      },
+      "createdAt": 1796395102857
+    },
+    {
+      "id": "q_fintech_ch8_20",
+      "subjectId": "sub_fintech",
+      "type": "single",
+      "stem": "以下哪种备份操作是“在线”的备份?",
+      "options": [
+        {
+          "key": "A",
+          "text": "热备份"
+        },
+        {
+          "key": "B",
+          "text": "全盘备份"
+        },
+        {
+          "key": "C",
+          "text": "冷备份"
+        },
+        {
+          "key": "D",
+          "text": "差分备份"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "热备份是“在线”的备份，下载备份的数据还在整个计算机系统和网络中。",
+      "tags": [
+        "第八章"
+      ],
+      "starred": false,
+      "stats": {
+        "attempts": 0,
+        "correct": 0,
+        "wrong": 0,
+        "lastPracticedAt": null,
+        "mastery": 0
+      },
+      "createdAt": 1796395102867
+    },
+    {
+      "id": "q_fintech_ch8_21",
+      "subjectId": "sub_fintech",
+      "type": "single",
+      "stem": "下列哪种不是计算机病毒的主要类型?",
+      "options": [
+        {
+          "key": "A",
+          "text": "隐形病毒"
+        },
+        {
+          "key": "B",
+          "text": "文件感染或寄生病毒"
+        },
+        {
+          "key": "C",
+          "text": "防火墙病毒"
+        },
+        {
+          "key": "D",
+          "text": "引导型病毒"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": "主要计算机病毒的种类包括文件感染或寄生病毒、隐形病毒、引导型病毒和宏病毒，防火墙病毒不是计算机病毒的类型。",
+      "tags": [
+        "第八章"
+      ],
+      "starred": false,
+      "stats": {
+        "attempts": 0,
+        "correct": 0,
+        "wrong": 0,
+        "lastPracticedAt": null,
+        "mastery": 0
+      },
+      "createdAt": 1796395102877
+    },
+    {
+      "id": "q_fintech_ch8_22",
+      "subjectId": "sub_fintech",
+      "type": "single",
+      "stem": "下列哪种备份操作属于“不在线”的备份?",
+      "options": [
+        {
+          "key": "A",
+          "text": "全盘备份"
+        },
+        {
+          "key": "B",
+          "text": "增量备份"
+        },
+        {
+          "key": "C",
+          "text": "冷备份"
+        },
+        {
+          "key": "D",
+          "text": "热备份"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": "冷备份是“不在线”的备份，下载的备份存放到安全的存储媒介中，而这种存储媒介与正在运行的整个计算机系统和网络没有直接联系。",
+      "tags": [
+        "第八章"
+      ],
+      "starred": false,
+      "stats": {
+        "attempts": 0,
+        "correct": 0,
+        "wrong": 0,
+        "lastPracticedAt": null,
+        "mastery": 0
+      },
+      "createdAt": 1796395102887
+    },
+    {
+      "id": "q_fintech_ch8_23",
+      "subjectId": "sub_fintech",
+      "type": "single",
+      "stem": "密码体制中，加密密钥与解密密钥相同或可互相推导，该体制是（ ）",
+      "options": [
+        {
+          "key": "A",
+          "text": "非对称密码体制"
+        },
+        {
+          "key": "B",
+          "text": "对称密码体制"
+        },
+        {
+          "key": "C",
+          "text": "区块链签名体制"
+        },
+        {
+          "key": "D",
+          "text": "哈希签名体制"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "对称密码：加密、解密密钥相同或可互相推导；非对称密码加密解密密钥分离，公钥公开，私钥保密。",
+      "tags": [
+        "第八章"
+      ],
+      "starred": false,
+      "stats": {
+        "attempts": 0,
+        "correct": 0,
+        "wrong": 0,
+        "lastPracticedAt": null,
+        "mastery": 0
+      },
+      "createdAt": 1796395102897
+    },
+    {
+      "id": "q_fintech_ch8_24",
+      "subjectId": "sub_fintech",
+      "type": "single",
+      "stem": "金融科技 3.0 阶段，核心是以( )为代表。",
+      "options": [
+        {
+          "key": "A",
+          "text": "传统金融机构与互联网的融合"
+        },
+        {
+          "key": "B",
+          "text": "金融服务的普惠化"
+        },
+        {
+          "key": "C",
+          "text": "办公自动化的实现"
+        },
+        {
+          "key": "D",
+          "text": "人工智能技术的广泛应用"
+        }
+      ],
+      "answer": [
+        "D"
+      ],
+      "explanation": "金融科技 3.0 的核心是以人工智能技术的广泛应用为代表，尝试重构金融业务体系、商业模式和风险防控体系。",
+      "tags": [
+        "第八章"
+      ],
+      "starred": false,
+      "stats": {
+        "attempts": 0,
+        "correct": 0,
+        "wrong": 0,
+        "lastPracticedAt": null,
+        "mastery": 0
+      },
+      "createdAt": 1796395102907
+    },
+    {
+      "id": "q_fintech_ch8_25",
+      "subjectId": "sub_fintech",
+      "type": "single",
+      "stem": "网络空间安全威胁主要包括哪些方面?",
+      "options": [
+        {
+          "key": "A",
+          "text": "对物理传输线路的攻击"
+        },
+        {
+          "key": "B",
+          "text": "对网络通信协议及应用的攻击"
+        },
+        {
+          "key": "C",
+          "text": "以上都是"
+        },
+        {
+          "key": "D",
+          "text": "对软件的攻击"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": "网络空间安全威胁包括对物理传输线路的攻击，对网络通信协议及应用的攻击，对软件的攻击，也可能是对硬件的攻击。",
+      "tags": [
+        "第八章"
+      ],
+      "starred": false,
+      "stats": {
+        "attempts": 0,
+        "correct": 0,
+        "wrong": 0,
+        "lastPracticedAt": null,
+        "mastery": 0
+      },
+      "createdAt": 1796395102917
+    },
+    {
+      "id": "q_fintech_ch8_26",
+      "subjectId": "sub_fintech",
+      "type": "single",
+      "stem": "金融科技安全问题的主要分类不包括以下哪项?",
+      "options": [
+        {
+          "key": "A",
+          "text": "人员安全"
+        },
+        {
+          "key": "B",
+          "text": "网络安全"
+        },
+        {
+          "key": "C",
+          "text": "业务安全"
+        },
+        {
+          "key": "D",
+          "text": "技术安全"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "金融科技安全问题的主要分类包括业务安全、网络安全、技术安全和数据安全。",
+      "tags": [
+        "第八章"
+      ],
+      "starred": false,
+      "stats": {
+        "attempts": 0,
+        "correct": 0,
+        "wrong": 0,
+        "lastPracticedAt": null,
+        "mastery": 0
+      },
+      "createdAt": 1796395102927
+    },
+    {
+      "id": "q_fintech_ch8_27",
+      "subjectId": "sub_fintech",
+      "type": "multiple",
+      "stem": "数据备份操作一般包括( )。",
+      "options": [
+        {
+          "key": "A",
+          "text": "差分备份"
+        },
+        {
+          "key": "B",
+          "text": "增量备份"
+        },
+        {
+          "key": "C",
+          "text": "全盘备份"
+        },
+        {
+          "key": "D",
+          "text": "热备份"
+        }
+      ],
+      "answer": [
+        "A",
+        "B",
+        "C"
+      ],
+      "explanation": "数据备份的操作一般有 3 种，即全盘备份、增量备份、差分备份。",
+      "tags": [
+        "第八章"
+      ],
+      "starred": false,
+      "stats": {
+        "attempts": 0,
+        "correct": 0,
+        "wrong": 0,
+        "lastPracticedAt": null,
+        "mastery": 0
+      },
+      "createdAt": 1796395102937
+    },
+    {
+      "id": "q_fintech_ch8_28",
+      "subjectId": "sub_fintech",
+      "type": "multiple",
+      "stem": "下列哪些因素属于金融科技安全问题的主要分类?",
+      "options": [
+        {
+          "key": "A",
+          "text": "业务安全"
+        },
+        {
+          "key": "B",
+          "text": "网络安全"
+        },
+        {
+          "key": "C",
+          "text": "数据安全"
+        },
+        {
+          "key": "D",
+          "text": "技术安全"
+        }
+      ],
+      "answer": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "explanation": "金融科技安全问题主要分类为业务安全、技术安全、网络安全和数据安全。",
+      "tags": [
+        "第八章"
+      ],
+      "starred": false,
+      "stats": {
+        "attempts": 0,
+        "correct": 0,
+        "wrong": 0,
+        "lastPracticedAt": null,
+        "mastery": 0
+      },
+      "createdAt": 1796395102947
+    },
+    {
+      "id": "q_fintech_ch8_29",
+      "subjectId": "sub_fintech",
+      "type": "multiple",
+      "stem": "以下哪些是常见的数据备份操作?",
+      "options": [
+        {
+          "key": "A",
+          "text": "差分备份"
+        },
+        {
+          "key": "B",
+          "text": "全盘备份"
+        },
+        {
+          "key": "C",
+          "text": "局部备份"
+        },
+        {
+          "key": "D",
+          "text": "增量备份"
+        }
+      ],
+      "answer": [
+        "A",
+        "B",
+        "D"
+      ],
+      "explanation": "常见的数据备份操作包括全盘备份、增量备份和差分备份。",
+      "tags": [
+        "第八章"
+      ],
+      "starred": false,
+      "stats": {
+        "attempts": 0,
+        "correct": 0,
+        "wrong": 0,
+        "lastPracticedAt": null,
+        "mastery": 0
+      },
+      "createdAt": 1796395102957
+    },
+    {
+      "id": "q_fintech_ch8_30",
+      "subjectId": "sub_fintech",
+      "type": "multiple",
+      "stem": "入侵检测系统(IDS)的目的包括哪些?",
+      "options": [
+        {
+          "key": "A",
+          "text": "采取相应的防护手段"
+        },
+        {
+          "key": "B",
+          "text": "监测和发现可能存在的攻击行为"
+        },
+        {
+          "key": "C",
+          "text": "识别来自系统外部的入侵行为"
+        },
+        {
+          "key": "D",
+          "text": "识别来自内部用户的非授权行为"
+        }
+      ],
+      "answer": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "explanation": "入侵检测系统(IDS)的目的是监测和发现可能存在的攻击行为，包括来自系统外部的入侵行为和来自内部用户的非授权行为，并采取相应的防护手段。",
+      "tags": [
+        "第八章"
+      ],
+      "starred": false,
+      "stats": {
+        "attempts": 0,
+        "correct": 0,
+        "wrong": 0,
+        "lastPracticedAt": null,
+        "mastery": 0
+      },
+      "createdAt": 1796395102967
+    },
+    {
+      "id": "q_fintech_ch8_31",
+      "subjectId": "sub_fintech",
+      "type": "multiple",
+      "stem": "非对称加密技术与对称密钥加密技术相比，其优势包括哪些?",
+      "options": [
+        {
+          "key": "A",
+          "text": "不需要共享通用的密钥"
+        },
+        {
+          "key": "B",
+          "text": "加密与解密的速度比较快"
+        },
+        {
+          "key": "C",
+          "text": "公钥被截获对入侵者没有太大意义"
+        },
+        {
+          "key": "D",
+          "text": "用于解密的私钥不需要发往任何地方"
+        }
+      ],
+      "answer": [
+        "A",
+        "C",
+        "D"
+      ],
+      "explanation": "非对称加密技术的优势包括不需要共享通用的密钥，私钥不需要发往任何地方，公钥被截获对入侵者没有太大意义。公钥加密技术主要缺点是加密与解密的速度比较慢。",
+      "tags": [
+        "第八章"
+      ],
+      "starred": false,
+      "stats": {
+        "attempts": 0,
+        "correct": 0,
+        "wrong": 0,
+        "lastPracticedAt": null,
+        "mastery": 0
+      },
+      "createdAt": 1796395102977
+    },
+    {
+      "id": "q_fintech_ch8_32",
+      "subjectId": "sub_fintech",
+      "type": "multiple",
+      "stem": "人为因素影响安全问题中，人员是指（ ）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "参与金融科技市场投资的大众"
+        },
+        {
+          "key": "B",
+          "text": "一些金融科技系统攻击者和破坏者。"
+        },
+        {
+          "key": "C",
+          "text": "证券市场分析师"
+        },
+        {
+          "key": "D",
+          "text": "企业工作人员"
+        }
+      ],
+      "answer": [
+        "A",
+        "B",
+        "D"
+      ],
+      "explanation": "",
+      "tags": [
+        "第八章"
+      ],
+      "starred": false,
+      "stats": {
+        "attempts": 0,
+        "correct": 0,
+        "wrong": 0,
+        "lastPracticedAt": null,
+        "mastery": 0
+      },
+      "createdAt": 1796395102987
+    },
+    {
+      "id": "q_fintech_ch8_33",
+      "subjectId": "sub_fintech",
+      "type": "multiple",
+      "stem": "智慧化时代安全技术包括哪些?",
+      "options": [
+        {
+          "key": "A",
+          "text": "区块链技术"
+        },
+        {
+          "key": "B",
+          "text": "数据加密技术"
+        },
+        {
+          "key": "C",
+          "text": "大数据技术"
+        },
+        {
+          "key": "D",
+          "text": "人工智能技术"
+        }
+      ],
+      "answer": [
+        "A",
+        "C",
+        "D"
+      ],
+      "explanation": "智慧化时代安全技术包括大数据技术、人工智能技术、区块链技术。",
+      "tags": [
+        "第八章"
+      ],
+      "starred": false,
+      "stats": {
+        "attempts": 0,
+        "correct": 0,
+        "wrong": 0,
+        "lastPracticedAt": null,
+        "mastery": 0
+      },
+      "createdAt": 1796395102997
+    },
+    {
+      "id": "q_fintech_ch8_34",
+      "subjectId": "sub_fintech",
+      "type": "multiple",
+      "stem": "防火墙的功能有哪些?",
+      "options": [
+        {
+          "key": "A",
+          "text": "检查所有从外部网络进入内部网络的数据包"
+        },
+        {
+          "key": "B",
+          "text": "具有防攻击能力"
+        },
+        {
+          "key": "C",
+          "text": "具有清除病毒能力"
+        },
+        {
+          "key": "D",
+          "text": "限制所有不符合安全策略要求的数据包通过"
+        }
+      ],
+      "answer": [
+        "A",
+        "B",
+        "D"
+      ],
+      "explanation": "",
+      "tags": [
+        "第八章"
+      ],
+      "starred": false,
+      "stats": {
+        "attempts": 0,
+        "correct": 0,
+        "wrong": 0,
+        "lastPracticedAt": null,
+        "mastery": 0
+      },
+      "createdAt": 1796395103007
+    },
+    {
+      "id": "q_fintech_ch8_35",
+      "subjectId": "sub_fintech",
+      "type": "multiple",
+      "stem": "入侵检测技术可划分为下列哪些内容()。",
+      "options": [
+        {
+          "key": "A",
+          "text": "异常检测"
+        },
+        {
+          "key": "B",
+          "text": "病毒清理"
+        },
+        {
+          "key": "C",
+          "text": "抢先阻塞"
+        },
+        {
+          "key": "D",
+          "text": "数据加密"
+        }
+      ],
+      "answer": [
+        "A",
+        "C"
+      ],
+      "explanation": "防治病毒技术可以分为病毒预防技术、病毒检测技术以及病毒清理技术。",
+      "tags": [
+        "第八章"
+      ],
+      "starred": false,
+      "stats": {
+        "attempts": 0,
+        "correct": 0,
+        "wrong": 0,
+        "lastPracticedAt": null,
+        "mastery": 0
+      },
+      "createdAt": 1796395103017
+    },
+    {
+      "id": "q_fintech_ch8_36",
+      "subjectId": "sub_fintech",
+      "type": "multiple",
+      "stem": "计算机病毒处理技术包括哪些?",
+      "options": [
+        {
+          "key": "A",
+          "text": "病毒预防技术"
+        },
+        {
+          "key": "B",
+          "text": "病毒清理技术"
+        },
+        {
+          "key": "C",
+          "text": "病毒检测技术"
+        },
+        {
+          "key": "D",
+          "text": "病毒传播技术"
+        }
+      ],
+      "answer": [
+        "A",
+        "B",
+        "C"
+      ],
+      "explanation": "计算机病毒处理技术包括病毒清理技术、病毒预防技术和病毒检测技术。",
+      "tags": [
+        "第八章"
+      ],
+      "starred": false,
+      "stats": {
+        "attempts": 0,
+        "correct": 0,
+        "wrong": 0,
+        "lastPracticedAt": null,
+        "mastery": 0
+      },
+      "createdAt": 1796395103027
+    },
+    {
+      "id": "q_fintech_ch8_37",
+      "subjectId": "sub_fintech",
+      "type": "multiple",
+      "stem": "以下哪些是计算机病毒的主要种类?",
+      "options": [
+        {
+          "key": "A",
+          "text": "宏病毒"
+        },
+        {
+          "key": "B",
+          "text": "隐形病毒"
+        },
+        {
+          "key": "C",
+          "text": "文件感染病毒"
+        },
+        {
+          "key": "D",
+          "text": "引导型病毒"
+        }
+      ],
+      "answer": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "explanation": "计算机病毒的主要种类包括文件感染病毒、隐形病毒、引导型病毒和宏病毒。",
+      "tags": [
+        "第八章"
+      ],
+      "starred": false,
+      "stats": {
+        "attempts": 0,
+        "correct": 0,
+        "wrong": 0,
+        "lastPracticedAt": null,
+        "mastery": 0
+      },
+      "createdAt": 1796395103037
+    },
+    {
+      "id": "q_fintech_ch8_38",
+      "subjectId": "sub_fintech",
+      "type": "multiple",
+      "stem": "引起网络安全问题的主要原因有哪些?",
+      "options": [
+        {
+          "key": "A",
+          "text": "网络空间安全威胁"
+        },
+        {
+          "key": "B",
+          "text": "计算机病毒"
+        },
+        {
+          "key": "C",
+          "text": "防火墙配置不当"
+        },
+        {
+          "key": "D",
+          "text": "操作系统与应用的不足"
+        }
+      ],
+      "answer": [
+        "A",
+        "B",
+        "D"
+      ],
+      "explanation": "引起网络安全问题的主要原因包括网络空间安全威胁、操作系统与应用的不足、计算机病毒。",
+      "tags": [
+        "第八章"
+      ],
+      "starred": false,
+      "stats": {
+        "attempts": 0,
+        "correct": 0,
+        "wrong": 0,
+        "lastPracticedAt": null,
+        "mastery": 0
+      },
+      "createdAt": 1796395103047
+    },
+    {
+      "id": "q_fintech_ch8_39",
+      "subjectId": "sub_fintech",
+      "type": "multiple",
+      "stem": "以下哪些属于智慧化时代的安全技术?",
+      "options": [
+        {
+          "key": "A",
+          "text": "人工智能技术"
+        },
+        {
+          "key": "B",
+          "text": "大数据技术"
+        },
+        {
+          "key": "C",
+          "text": "VR/AR 技术"
+        },
+        {
+          "key": "D",
+          "text": "区块链技术"
+        }
+      ],
+      "answer": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "explanation": "智慧化时代的安全技术包括利用大数据技术、人工智能技术、区块链技术以及 VR/AR 技术等。",
+      "tags": [
+        "第八章"
+      ],
+      "starred": false,
+      "stats": {
+        "attempts": 0,
+        "correct": 0,
+        "wrong": 0,
+        "lastPracticedAt": null,
+        "mastery": 0
+      },
+      "createdAt": 1796395103057
+    },
+    {
+      "id": "q_fintech_ch8_40",
+      "subjectId": "sub_fintech",
+      "type": "multiple",
+      "stem": "搭建客户数据授权平台需要落实的要求有（ ）",
+      "options": [
+        {
+          "key": "A",
+          "text": "强制无条件把客户全部数据共享给合作机构"
+        },
+        {
+          "key": "B",
+          "text": "数据共享前，客户自主选择是否授权第三方使用数据"
+        },
+        {
+          "key": "C",
+          "text": "数据共享过程流程透明，客户可以查看跟进共享状态"
+        },
+        {
+          "key": "D",
+          "text": "建立数据泄露紧急补救措施和追责制度"
+        }
+      ],
+      "answer": [
+        "B",
+        "C",
+        "D"
+      ],
+      "explanation": "",
+      "tags": [
+        "第八章"
+      ],
+      "starred": false,
+      "stats": {
+        "attempts": 0,
+        "correct": 0,
+        "wrong": 0,
+        "lastPracticedAt": null,
+        "mastery": 0
+      },
+      "createdAt": 1796395103067
+    },
+    {
+      "id": "q_fintech_ch8_41",
+      "subjectId": "sub_fintech",
+      "type": "multiple",
+      "stem": "下列关于防火墙的叙述正确的是( )",
+      "options": [
+        {
+          "key": "A",
+          "text": "由软件和硬件组合而成的一个或一组系统"
+        },
+        {
+          "key": "B",
+          "text": "在外部网和内部网之间的界面构筑一个安全屏障"
+        },
+        {
+          "key": "C",
+          "text": "提供接入控制和审查跟踪"
+        },
+        {
+          "key": "D",
+          "text": "控制网络内外的信息交流"
+        }
+      ],
+      "answer": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "explanation": "防火墙是由软件和硬件组合而成的一个或一组系统，处于企业或网络群体计算机与外界通道之间，用来加强互联网与内部网之间的安全防范。防火墙控制网络内外的信息交流，提供接入控制和审查跟踪，在外部网和内部网之间的界面构筑一个安全屏障。",
+      "tags": [
+        "第八章"
+      ],
+      "starred": false,
+      "stats": {
+        "attempts": 0,
+        "correct": 0,
+        "wrong": 0,
+        "lastPracticedAt": null,
+        "mastery": 0
+      },
+      "createdAt": 1796395103077
+    },
+    {
+      "id": "q_fintech_ch8_42",
+      "subjectId": "sub_fintech",
+      "type": "multiple",
+      "stem": "下面属于 DDoS 攻击特征的是()",
+      "options": [
+        {
+          "key": "A",
+          "text": "被攻击主机无法正常回复合法用户的服务请求。"
+        },
+        {
+          "key": "B",
+          "text": "被攻击主机上有大量等待的 TCP 连接。"
+        },
+        {
+          "key": "C",
+          "text": "大量无用数据包造成网络拥塞，使被攻击的主机无法正常地与外界通信。"
+        },
+        {
+          "key": "D",
+          "text": "网络中充斥着大量的无用数据包，并且数据包的源地址是伪造的。"
+        }
+      ],
+      "answer": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "explanation": "",
+      "tags": [
+        "第八章"
+      ],
+      "starred": false,
+      "stats": {
+        "attempts": 0,
+        "correct": 0,
+        "wrong": 0,
+        "lastPracticedAt": null,
+        "mastery": 0
+      },
+      "createdAt": 1796395103087
+    },
+    {
+      "id": "q_fintech_ch8_43",
+      "subjectId": "sub_fintech",
+      "type": "multiple",
+      "stem": "资源消耗型 DoS 攻击常见的方法有哪些?",
+      "options": [
+        {
+          "key": "A",
+          "text": "制造大量电子邮件"
+        },
+        {
+          "key": "B",
+          "text": "制造大量无用信息"
+        },
+        {
+          "key": "C",
+          "text": "修改操作系统源代码"
+        },
+        {
+          "key": "D",
+          "text": "制造大量错误日志信息"
+        }
+      ],
+      "answer": [
+        "A",
+        "B",
+        "D"
+      ],
+      "explanation": "资源消耗型 DoS 攻击常见方法包括制造大量电子邮件、传输大量文件、制造大量无用信息。",
+      "tags": [
+        "第八章"
+      ],
+      "starred": false,
+      "stats": {
+        "attempts": 0,
+        "correct": 0,
+        "wrong": 0,
+        "lastPracticedAt": null,
+        "mastery": 0
+      },
+      "createdAt": 1796395103097
+    },
+    {
+      "id": "q_fintech_ch8_44",
+      "subjectId": "sub_fintech",
+      "type": "multiple",
+      "stem": "计算机病毒的种类包括哪些?",
+      "options": [
+        {
+          "key": "A",
+          "text": "宏病毒"
+        },
+        {
+          "key": "B",
+          "text": "文件感染病毒"
+        },
+        {
+          "key": "C",
+          "text": "隐形病毒"
+        },
+        {
+          "key": "D",
+          "text": "引导型病毒"
+        }
+      ],
+      "answer": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "explanation": "计算机病毒的种类包括文件感染病毒、引导型病毒、宏病毒和隐形病毒。",
+      "tags": [
+        "第八章"
+      ],
+      "starred": false,
+      "stats": {
+        "attempts": 0,
+        "correct": 0,
+        "wrong": 0,
+        "lastPracticedAt": null,
+        "mastery": 0
+      },
+      "createdAt": 1796395103107
+    },
+    {
+      "id": "q_fintech_ch8_45",
+      "subjectId": "sub_fintech",
+      "type": "multiple",
+      "stem": "以下哪些属于资源消耗型 DoS 攻击的常见方法?",
+      "options": [
+        {
+          "key": "A",
+          "text": "制造大量无用信息"
+        },
+        {
+          "key": "B",
+          "text": "制造错误日志信息"
+        },
+        {
+          "key": "C",
+          "text": "制造大量广播包"
+        },
+        {
+          "key": "D",
+          "text": "制造大量电子邮件"
+        }
+      ],
+      "answer": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "explanation": "资源消耗型 DoS 攻击常见的方法包括制造大量广播包、电子邮件、无用信息和错误日志信息等。",
+      "tags": [
+        "第八章"
+      ],
+      "starred": false,
+      "stats": {
+        "attempts": 0,
+        "correct": 0,
+        "wrong": 0,
+        "lastPracticedAt": null,
+        "mastery": 0
+      },
+      "createdAt": 1796395103117
+    },
+    {
+      "id": "q_fintech_ch8_46",
+      "subjectId": "sub_fintech",
+      "type": "multiple",
+      "stem": "区块链技术在金融科技安全中的应用优势包括哪些?",
+      "options": [
+        {
+          "key": "A",
+          "text": "任何人都无权修改相关数据信息"
+        },
+        {
+          "key": "B",
+          "text": "使用分布式存储有利于数据完整性"
+        },
+        {
+          "key": "C",
+          "text": "使用共识机制确保信息真实性"
+        },
+        {
+          "key": "D",
+          "text": "中心化管理提高数据安全性"
+        }
+      ],
+      "answer": [
+        "A",
+        "B",
+        "C"
+      ],
+      "explanation": "区块链技术在金融科技安全中的应用优势包括：使用共识机制确保信息真实性，任何人都无权修改相关数据信息，使用分布式存储保证数据完整性等。",
+      "tags": [
+        "第八章"
+      ],
+      "starred": false,
+      "stats": {
+        "attempts": 0,
+        "correct": 0,
+        "wrong": 0,
+        "lastPracticedAt": null,
+        "mastery": 0
+      },
+      "createdAt": 1796395103127
+    },
+    {
+      "id": "q_fintech_ch8_47",
+      "subjectId": "sub_fintech",
+      "type": "boolean",
+      "stem": "生物识别技术在移动支付领域使用最广泛的是虹膜识别。",
+      "options": [
+        {
+          "key": "A",
+          "text": "正确"
+        },
+        {
+          "key": "B",
+          "text": "错误"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "根据知识库内容，在移动支付领域使用最广泛的是指纹识别，指纹识别速度最快，误判率和拒真率低。",
+      "tags": [
+        "第八章"
+      ],
+      "starred": false,
+      "stats": {
+        "attempts": 0,
+        "correct": 0,
+        "wrong": 0,
+        "lastPracticedAt": null,
+        "mastery": 0
+      },
+      "createdAt": 1796395103137
+    },
+    {
+      "id": "q_fintech_ch8_48",
+      "subjectId": "sub_fintech",
+      "type": "boolean",
+      "stem": "非对称密码体制下，加密过程和解密过程是相同的。",
+      "options": [
+        {
+          "key": "A",
+          "text": "正确"
+        },
+        {
+          "key": "B",
+          "text": "错误"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "非对称密码体制下，加密过程和解密过程被设计成不同的途径。",
+      "tags": [
+        "第八章"
+      ],
+      "starred": false,
+      "stats": {
+        "attempts": 0,
+        "correct": 0,
+        "wrong": 0,
+        "lastPracticedAt": null,
+        "mastery": 0
+      },
+      "createdAt": 1796395103147
+    },
+    {
+      "id": "q_fintech_ch8_49",
+      "subjectId": "sub_fintech",
+      "type": "boolean",
+      "stem": "引导型计算机病毒主要感染主引导记录或其他引导记录，当系统从已感染这类病毒的磁盘启动时，这类病毒就开始传播病毒。（ ）",
+      "options": [
+        {
+          "key": "A",
+          "text": "正确"
+        },
+        {
+          "key": "B",
+          "text": "错误"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "引导型病毒感染主引导记录或引导记录，中毒磁盘启动触发病毒传播。",
+      "tags": [
+        "第八章"
+      ],
+      "starred": false,
+      "stats": {
+        "attempts": 0,
+        "correct": 0,
+        "wrong": 0,
+        "lastPracticedAt": null,
+        "mastery": 0
+      },
+      "createdAt": 1796395103157
+    },
+    {
+      "id": "q_fintech_ch8_50",
+      "subjectId": "sub_fintech",
+      "type": "boolean",
+      "stem": "防火墙可以通过检查所有数据包来保证网络安全",
+      "options": [
+        {
+          "key": "A",
+          "text": "正确"
+        },
+        {
+          "key": "B",
+          "text": "错误"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "防火墙通过检查所有数据包来执行安全策略，限制不符合安全策略的数据包通过，从而保证网络安全。",
+      "tags": [
+        "第八章"
+      ],
+      "starred": false,
+      "stats": {
+        "attempts": 0,
+        "correct": 0,
+        "wrong": 0,
+        "lastPracticedAt": null,
+        "mastery": 0
+      },
+      "createdAt": 1796395103167
+    },
+    {
+      "id": "q_fintech_ch8_51",
+      "subjectId": "sub_fintech",
+      "type": "boolean",
+      "stem": "金融科技 2.0 阶段的主要技术是区块链技术。",
+      "options": [
+        {
+          "key": "A",
+          "text": "正确"
+        },
+        {
+          "key": "B",
+          "text": "错误"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "金融科技 2.0 阶段主要利用互联网技术和信息通信技术。",
+      "tags": [
+        "第八章"
+      ],
+      "starred": false,
+      "stats": {
+        "attempts": 0,
+        "correct": 0,
+        "wrong": 0,
+        "lastPracticedAt": null,
+        "mastery": 0
+      },
+      "createdAt": 1796395103177
+    },
+    {
+      "id": "q_fintech_ch8_52",
+      "subjectId": "sub_fintech",
+      "type": "boolean",
+      "stem": "DDoS 攻击导致被攻击主机无法正常回复合法用户的服务请求。",
+      "options": [
+        {
+          "key": "A",
+          "text": "正确"
+        },
+        {
+          "key": "B",
+          "text": "错误"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "DDoS 攻击会导致被攻击主机无法正常回复合法用户的服务请求。",
+      "tags": [
+        "第八章"
+      ],
+      "starred": false,
+      "stats": {
+        "attempts": 0,
+        "correct": 0,
+        "wrong": 0,
+        "lastPracticedAt": null,
+        "mastery": 0
+      },
+      "createdAt": 1796395103187
+    },
+    {
+      "id": "q_fintech_ch8_53",
+      "subjectId": "sub_fintech",
+      "type": "boolean",
+      "stem": "金融科技 3.0 阶段，传统金融机构与互联网逐渐走向深度融合，从而大大提升金融服务效率和推动普惠金融发展。",
+      "options": [
+        {
+          "key": "A",
+          "text": "正确"
+        },
+        {
+          "key": "B",
+          "text": "错误"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "金融科技 3.0——金融智能化阶段，传统金融机构与金融科技公司间逐渐走向深度融合，从而大大提升金融服务效率和推动普惠金融发展。",
+      "tags": [
+        "第八章"
+      ],
+      "starred": false,
+      "stats": {
+        "attempts": 0,
+        "correct": 0,
+        "wrong": 0,
+        "lastPracticedAt": null,
+        "mastery": 0
+      },
+      "createdAt": 1796395103197
+    },
+    {
+      "id": "q_fintech_ch8_54",
+      "subjectId": "sub_fintech",
+      "type": "boolean",
+      "stem": "许多操作系统的默认配置一般安全性较高。",
+      "options": [
+        {
+          "key": "A",
+          "text": "正确"
+        },
+        {
+          "key": "B",
+          "text": "错误"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "",
+      "tags": [
+        "第八章"
+      ],
+      "starred": false,
+      "stats": {
+        "attempts": 0,
+        "correct": 0,
+        "wrong": 0,
+        "lastPracticedAt": null,
+        "mastery": 0
+      },
+      "createdAt": 1796395103207
+    },
+    {
+      "id": "q_fintech_ch8_55",
+      "subjectId": "sub_fintech",
+      "type": "boolean",
+      "stem": "虚拟现实和增强现实技术可以降低移动支付的欺诈率。",
+      "options": [
+        {
+          "key": "A",
+          "text": "正确"
+        },
+        {
+          "key": "B",
+          "text": "错误"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "虚拟现实和增强现实技术能够有效降低移动支付的欺诈率。",
+      "tags": [
+        "第八章"
+      ],
+      "starred": false,
+      "stats": {
+        "attempts": 0,
+        "correct": 0,
+        "wrong": 0,
+        "lastPracticedAt": null,
+        "mastery": 0
+      },
+      "createdAt": 1796395103217
+    },
+    {
+      "id": "q_fintech_ch8_56",
+      "subjectId": "sub_fintech",
+      "type": "boolean",
+      "stem": "对称密码体制下，加密密钥与解密密钥是不同的，无法通过加密密钥推导出来。",
+      "options": [
+        {
+          "key": "A",
+          "text": "正确"
+        },
+        {
+          "key": "B",
+          "text": "错误"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "",
+      "tags": [
+        "第八章"
+      ],
+      "starred": false,
+      "stats": {
+        "attempts": 0,
+        "correct": 0,
+        "wrong": 0,
+        "lastPracticedAt": null,
+        "mastery": 0
+      },
+      "createdAt": 1796395103227
+    },
+    {
+      "id": "q_fintech_ch8_57",
+      "subjectId": "sub_fintech",
+      "type": "boolean",
+      "stem": "网络建立初期没有考虑总体安全构想。",
+      "options": [
+        {
+          "key": "A",
+          "text": "正确"
+        },
+        {
+          "key": "B",
+          "text": "错误"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "网络建立初期只考虑方便性、开放性，并没有考虑总体安全构想。",
+      "tags": [
+        "第八章"
+      ],
+      "starred": false,
+      "stats": {
+        "attempts": 0,
+        "correct": 0,
+        "wrong": 0,
+        "lastPracticedAt": null,
+        "mastery": 0
+      },
+      "createdAt": 1796395103237
+    },
+    {
+      "id": "q_fintech_ch8_58",
+      "subjectId": "sub_fintech",
+      "type": "boolean",
+      "stem": "差分备份指的是只备份上次备份之后被修改过的文件。（ ）",
+      "options": [
+        {
+          "key": "A",
+          "text": "正确"
+        },
+        {
+          "key": "B",
+          "text": "错误"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "增量备份：只备份上次备份后修改文件；差分备份：备份上次全盘备份之后修改过的全部文件。",
+      "tags": [
+        "第八章"
+      ],
+      "starred": false,
+      "stats": {
+        "attempts": 0,
+        "correct": 0,
+        "wrong": 0,
+        "lastPracticedAt": null,
+        "mastery": 0
+      },
+      "createdAt": 1796395103247
+    },
+    {
+      "id": "q_fintech_ch8_59",
+      "subjectId": "sub_fintech",
+      "type": "boolean",
+      "stem": "分布式拒绝服务攻击仅会导致网络拥塞。",
+      "options": [
+        {
+          "key": "A",
+          "text": "正确"
+        },
+        {
+          "key": "B",
+          "text": "错误"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "分布式拒绝服务攻击还会导致主机系统瘫痪，无法正常回复合法用户的服务请求等。",
+      "tags": [
+        "第八章"
+      ],
+      "starred": false,
+      "stats": {
+        "attempts": 0,
+        "correct": 0,
+        "wrong": 0,
+        "lastPracticedAt": null,
+        "mastery": 0
+      },
+      "createdAt": 1796395103257
+    },
+    {
+      "id": "q_fintech_ch8_60",
+      "subjectId": "sub_fintech",
+      "type": "boolean",
+      "stem": "计算机病毒只能通过文件感染传播。",
+      "options": [
+        {
+          "key": "A",
+          "text": "正确"
+        },
+        {
+          "key": "B",
+          "text": "错误"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "计算机病毒可以通过多种方式传播，包括文件感染、引导型感染、宏感染等。",
+      "tags": [
+        "第八章"
+      ],
+      "starred": false,
+      "stats": {
+        "attempts": 0,
+        "correct": 0,
+        "wrong": 0,
+        "lastPracticedAt": null,
+        "mastery": 0
+      },
+      "createdAt": 1796395103267
+    },
+    {
+      "id": "q_fintech_ch8_61",
+      "subjectId": "sub_fintech",
+      "type": "boolean",
+      "stem": "DDoS 攻击采用了一种比较特殊的体系结构，攻击者利用单一主机攻击一个目标。",
+      "options": [
+        {
+          "key": "A",
+          "text": "正确"
+        },
+        {
+          "key": "B",
+          "text": "错误"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "DDoS 攻击采用了一种比较特殊的体系结构，攻击者利用多台分布在不同位置的攻击代理主机，同时攻击一个目标。",
+      "tags": [
+        "第八章"
+      ],
+      "starred": false,
+      "stats": {
+        "attempts": 0,
+        "correct": 0,
+        "wrong": 0,
+        "lastPracticedAt": null,
+        "mastery": 0
+      },
+      "createdAt": 1796395103277
+    },
+    {
+      "id": "q_fintech_ch8_62",
+      "subjectId": "sub_fintech",
+      "type": "boolean",
+      "stem": "DoS 攻击是在分布式拒绝服务攻击基础上产生的一类攻击形式。",
+      "options": [
+        {
+          "key": "A",
+          "text": "正确"
+        },
+        {
+          "key": "B",
+          "text": "错误"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "分布式拒绝服务攻击是在 DoS 攻击基础上产生的一类攻击形式。",
+      "tags": [
+        "第八章"
+      ],
+      "starred": false,
+      "stats": {
+        "attempts": 0,
+        "correct": 0,
+        "wrong": 0,
+        "lastPracticedAt": null,
+        "mastery": 0
+      },
+      "createdAt": 1796395103287
+    },
+    {
+      "id": "q_fintech_ch8_63",
+      "subjectId": "sub_fintech",
+      "type": "boolean",
+      "stem": "虚拟现实技术可以降低移动支付的欺诈率。",
+      "options": [
+        {
+          "key": "A",
+          "text": "正确"
+        },
+        {
+          "key": "B",
+          "text": "错误"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "虚拟现实(VR)和增强现实(AR)技术都能降低移动支付的欺诈率。",
+      "tags": [
+        "第八章"
+      ],
+      "starred": false,
+      "stats": {
+        "attempts": 0,
+        "correct": 0,
+        "wrong": 0,
+        "lastPracticedAt": null,
+        "mastery": 0
+      },
+      "createdAt": 1796395103297
+    },
+    {
+      "id": "q_fintech_ch8_64",
+      "subjectId": "sub_fintech",
+      "type": "boolean",
+      "stem": "大数据技术不能用于解决互联网金融数据问题。",
+      "options": [
+        {
+          "key": "A",
+          "text": "正确"
+        },
+        {
+          "key": "B",
+          "text": "错误"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "可以通过大数据技术对互联网金融威胁进行挖掘分析，把潜在的威胁识破。",
+      "tags": [
+        "第八章"
+      ],
+      "starred": false,
+      "stats": {
+        "attempts": 0,
+        "correct": 0,
+        "wrong": 0,
+        "lastPracticedAt": null,
+        "mastery": 0
+      },
+      "createdAt": 1796395103307
+    },
+    {
+      "id": "q_fintech_ch8_65",
+      "subjectId": "sub_fintech",
+      "type": "boolean",
+      "stem": "拒绝服务攻击 DoS，是通过窃取账号密码登录系统实现破坏。（ ）",
+      "options": [
+        {
+          "key": "A",
+          "text": "正确"
+        },
+        {
+          "key": "B",
+          "text": "错误"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "DoS 攻击核心是消耗目标系统带宽、CPU、内存、磁盘等资源，拒绝合法用户服务，不是窃取账号密码。",
+      "tags": [
+        "第八章"
+      ],
+      "starred": false,
+      "stats": {
+        "attempts": 0,
+        "correct": 0,
+        "wrong": 0,
+        "lastPracticedAt": null,
+        "mastery": 0
+      },
+      "createdAt": 1796395103317
+    },
+    {
+      "id": "q_fintech_ch8_66",
+      "subjectId": "sub_fintech",
+      "type": "boolean",
+      "stem": "数据加密技术只需要秘密保存解密密钥。",
+      "options": [
+        {
+          "key": "A",
+          "text": "正确"
+        },
+        {
+          "key": "B",
+          "text": "错误"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "非对称密码体制下，解密密钥需要被秘密保存。",
+      "tags": [
+        "第八章"
+      ],
+      "starred": false,
+      "stats": {
+        "attempts": 0,
+        "correct": 0,
+        "wrong": 0,
+        "lastPracticedAt": null,
+        "mastery": 0
+      },
+      "createdAt": 1796395103327
+    },
+    {
+      "id": "q_fintech_ch8_67",
+      "subjectId": "sub_fintech",
+      "type": "boolean",
+      "stem": "区块链有哈希值组成的密码学签名，这里保证了数据的真实性。",
+      "options": [
+        {
+          "key": "A",
+          "text": "正确"
+        },
+        {
+          "key": "B",
+          "text": "错误"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "",
+      "tags": [
+        "第八章"
+      ],
+      "starred": false,
+      "stats": {
+        "attempts": 0,
+        "correct": 0,
+        "wrong": 0,
+        "lastPracticedAt": null,
+        "mastery": 0
+      },
+      "createdAt": 1796395103337
+    },
+    {
+      "id": "q_fintech_ch8_68",
+      "subjectId": "sub_fintech",
+      "type": "boolean",
+      "stem": "网络建立初期就充分考虑了总体安全构想。",
+      "options": [
+        {
+          "key": "A",
+          "text": "正确"
+        },
+        {
+          "key": "B",
+          "text": "错误"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "根据知识库内容，网络建立初期只考虑方便性、开放性，并没有考虑总体安全构想。",
+      "tags": [
+        "第八章"
+      ],
+      "starred": false,
+      "stats": {
+        "attempts": 0,
+        "correct": 0,
+        "wrong": 0,
+        "lastPracticedAt": null,
+        "mastery": 0
+      },
+      "createdAt": 1796395103347
+    },
+    {
+      "id": "q_fintech_ch8_69",
+      "subjectId": "sub_fintech",
+      "type": "boolean",
+      "stem": "IDS 入侵检测系统，只能识别外部网络入侵，无法识别来自企业内部用户的非授权行为。（ ）",
+      "options": [
+        {
+          "key": "A",
+          "text": "正确"
+        },
+        {
+          "key": "B",
+          "text": "错误"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "入侵检测系统识别恶意行为，包含来自系统外部入侵和内部用户非授权行为。",
+      "tags": [
+        "第八章"
+      ],
+      "starred": false,
+      "stats": {
+        "attempts": 0,
+        "correct": 0,
+        "wrong": 0,
+        "lastPracticedAt": null,
+        "mastery": 0
+      },
+      "createdAt": 1796395103357
+    },
+    {
+      "id": "q_fintech_ch8_70",
+      "subjectId": "sub_fintech",
+      "type": "boolean",
+      "stem": "金融科技 2.0 是金融电子化阶段。",
+      "options": [
+        {
+          "key": "A",
+          "text": "正确"
+        },
+        {
+          "key": "B",
+          "text": "错误"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "金融科技 2.0 是金融互联网阶段，而金融科技 1.0 才是金融电子化阶段。",
+      "tags": [
+        "第八章"
+      ],
+      "starred": false,
+      "stats": {
+        "attempts": 0,
+        "correct": 0,
+        "wrong": 0,
+        "lastPracticedAt": null,
+        "mastery": 0
+      },
+      "createdAt": 1796395103367
+    },
+    {
+      "id": "q_fintech_ch8_71",
+      "subjectId": "sub_fintech",
+      "type": "boolean",
+      "stem": "计算机病毒是指有用的、有益的计算机程序。",
+      "options": [
+        {
+          "key": "A",
+          "text": "正确"
+        },
+        {
+          "key": "B",
+          "text": "错误"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "计算机病毒是指无用的、有害的计算机程序。",
+      "tags": [
+        "第八章"
+      ],
+      "starred": false,
+      "stats": {
+        "attempts": 0,
+        "correct": 0,
+        "wrong": 0,
+        "lastPracticedAt": null,
+        "mastery": 0
+      },
+      "createdAt": 1796395103377
+    },
+    {
+      "id": "q_fintech_ch8_72",
+      "subjectId": "sub_fintech",
+      "type": "boolean",
+      "stem": "操作系统的源代码不会有 bug。",
+      "options": [
+        {
+          "key": "A",
+          "text": "正确"
+        },
+        {
+          "key": "B",
+          "text": "错误"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "任何程序都会有 bug",
+      "tags": [
+        "第八章"
+      ],
+      "starred": false,
+      "stats": {
+        "attempts": 0,
+        "correct": 0,
+        "wrong": 0,
+        "lastPracticedAt": null,
+        "mastery": 0
+      },
+      "createdAt": 1796395103387
     }
   ]
 });
