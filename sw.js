@@ -1,4 +1,4 @@
-const CACHE_NAME = 'study-quiz-cache-v9';
+const CACHE_NAME = 'study-quiz-cache-v10';
 
 const PRECACHE_ASSETS = [
   './',
@@ -12,6 +12,7 @@ const PRECACHE_ASSETS = [
   './js/fintech-data.js',
   './js/frm-data.js',
   './js/econometrics-data.js',
+  './js/finmarket-data.js',
   './js/parser.js',
   './js/practice.js',
   './js/cloud-sync.js',

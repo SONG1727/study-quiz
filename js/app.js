@@ -2776,7 +2776,7 @@
     };
 
     $('syncBuiltinPacksBtn').onclick = function () {
-      confirmDialog('重新同步内置题库', '将合并同步全部内置题库（金融科技、金融风险管理、计量经济学），自动匹配已有同名科目并跳过重复题目，不会删除你已有的自建数据。', '确认同步', false)
+      confirmDialog('重新同步内置题库', '将合并同步全部内置题库（金融科技、金融风险管理、计量经济学、金融市场学），自动匹配已有同名科目并跳过重复题目，不会删除你已有的自建数据。', '确认同步', false)
         .then(function (ok) {
           if (!ok) return;
           syncBuiltinPacksIfNeeded(true).then(function (count) {
