@@ -11973,11 +11973,818 @@
       "mastery": 0
     },
     "createdAt": 1796436925153
+  },
+  {
+    "id": "q_econ_291",
+    "subjectId": "sub_econometrics",
+    "type": "single",
+    "stem": "用一组有 20 个观测值的样本估计模型 Yₜ = β₀ + β₁Xₜ + uₜ，在 0.1 的显著性水平下对 β₁ 的显著性作 t 检验，则 β₁ 显著地不等于零的条件是其统计量 |t| 大于（ ）。",
+    "options": [
+      {
+        "key": "A",
+        "text": "t₀.₁(20)"
+      },
+      {
+        "key": "B",
+        "text": "t₀.₀₅(20)"
+      },
+      {
+        "key": "C",
+        "text": "t₀.₁(18)"
+      },
+      {
+        "key": "D",
+        "text": "t₀.₀₅(18)"
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "explanation": "",
+    "tags": [
+      "第二章 一元线性回归"
+    ],
+    "starred": false,
+    "stats": {
+      "attempts": 0,
+      "correct": 0,
+      "wrong": 0,
+      "lastPracticedAt": null,
+      "mastery": 0
+    },
+    "createdAt": 1796646638725
+  },
+  {
+    "id": "q_econ_292",
+    "subjectId": "sub_econometrics",
+    "type": "single",
+    "stem": "对于总体平方和 TSS、回归平方和 ESS 和残差平方和 RSS 的相互关系，正确的是（ ）。",
+    "options": [
+      {
+        "key": "A",
+        "text": "TSS > RSS + ESS"
+      },
+      {
+        "key": "B",
+        "text": "TSS = RSS + ESS"
+      },
+      {
+        "key": "C",
+        "text": "TSS < RSS + ESS"
+      },
+      {
+        "key": "D",
+        "text": "TSS² = RSS² + ESS²"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "explanation": "",
+    "tags": [
+      "第二章 一元线性回归"
+    ],
+    "starred": false,
+    "stats": {
+      "attempts": 0,
+      "correct": 0,
+      "wrong": 0,
+      "lastPracticedAt": null,
+      "mastery": 0
+    },
+    "createdAt": 1796646638735
+  },
+  {
+    "id": "q_econ_293",
+    "subjectId": "sub_econometrics",
+    "type": "single",
+    "stem": "普通最小二乘法要求模型误差项 uᵢ 满足某些基本假定，下列结论中错误的是（ ）。",
+    "options": [
+      {
+        "key": "A",
+        "text": "E(uᵢ) = 0"
+      },
+      {
+        "key": "B",
+        "text": "E(uᵢ²) = σᵢ²"
+      },
+      {
+        "key": "C",
+        "text": "E(uᵢuⱼ) = 0 (i ≠ j)"
+      },
+      {
+        "key": "D",
+        "text": "uᵢ ~ N(0, σ²)"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "explanation": "",
+    "tags": [
+      "第二章 一元线性回归"
+    ],
+    "starred": false,
+    "stats": {
+      "attempts": 0,
+      "correct": 0,
+      "wrong": 0,
+      "lastPracticedAt": null,
+      "mastery": 0
+    },
+    "createdAt": 1796646638745
+  },
+  {
+    "id": "q_econ_294",
+    "subjectId": "sub_econometrics",
+    "type": "single",
+    "stem": "以 X 为解释变量，Y 为被解释变量，将 X、Y 的观测值分别取对数，如果这些对数值描成的散点图近似形成为一条直线，则适宜配合下面哪一模型形式？（ ）",
+    "options": [
+      {
+        "key": "A",
+        "text": "Yᵢ = β₀ + β₁Xᵢ + uᵢ"
+      },
+      {
+        "key": "B",
+        "text": "ln Yᵢ = β₀ + β₁Xᵢ + uᵢ"
+      },
+      {
+        "key": "C",
+        "text": "Yᵢ = β₀ + β₁ ln Xᵢ + uᵢ"
+      },
+      {
+        "key": "D",
+        "text": "ln Yᵢ = β₀ + β₁ ln Xᵢ + uᵢ"
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "explanation": "",
+    "tags": [
+      "第二章 一元线性回归"
+    ],
+    "starred": false,
+    "stats": {
+      "attempts": 0,
+      "correct": 0,
+      "wrong": 0,
+      "lastPracticedAt": null,
+      "mastery": 0
+    },
+    "createdAt": 1796646638755
+  },
+  {
+    "id": "q_econ_295",
+    "subjectId": "sub_econometrics",
+    "type": "single",
+    "stem": "用一元线性回归模型进行区间预测时，干扰项 μ 方差的无偏估计量应为（ ）。",
+    "options": [
+      {
+        "key": "A",
+        "text": "σ̂μ² = ∑e² / (n - 1)"
+      },
+      {
+        "key": "B",
+        "text": "σ̂μ² = ∑e² / (n - 2)"
+      },
+      {
+        "key": "C",
+        "text": "σ̂μ² = ∑e² / n"
+      },
+      {
+        "key": "D",
+        "text": "σ̂μ² = ∑e² / (n - 3)"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "explanation": "",
+    "tags": [
+      "第二章 一元线性回归"
+    ],
+    "starred": false,
+    "stats": {
+      "attempts": 0,
+      "correct": 0,
+      "wrong": 0,
+      "lastPracticedAt": null,
+      "mastery": 0
+    },
+    "createdAt": 1796646638765
+  },
+  {
+    "id": "q_econ_296",
+    "subjectId": "sub_econometrics",
+    "type": "multiple",
+    "stem": "一元线性回归模型 Yᵢ = β₁ + β₂Xᵢ + uᵢ 的经典假设包括（ ）。",
+    "options": [
+      {
+        "key": "A",
+        "text": "E(uᵢ) = 0"
+      },
+      {
+        "key": "B",
+        "text": "Var(uᵢ) = σ²（常数）"
+      },
+      {
+        "key": "C",
+        "text": "cov(uᵢ, uⱼ) = 0 (i ≠ j)"
+      },
+      {
+        "key": "D",
+        "text": "uᵢ ~ N(0, 1)"
+      },
+      {
+        "key": "E",
+        "text": "X 为非随机变量，且 cov(Xᵢ, uᵢ) = 0"
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "C",
+      "E"
+    ],
+    "explanation": "注意 D 项为 uᵢ ~ N(0, 1) 而非 N(0, σ²)，故不选 D。",
+    "tags": [
+      "第二章 一元线性回归"
+    ],
+    "starred": false,
+    "stats": {
+      "attempts": 0,
+      "correct": 0,
+      "wrong": 0,
+      "lastPracticedAt": null,
+      "mastery": 0
+    },
+    "createdAt": 1796646638775
+  },
+  {
+    "id": "q_econ_297",
+    "subjectId": "sub_econometrics",
+    "type": "single",
+    "stem": "已知三元线性回归模型估计的残差平方和为 ∑eₜ² = 800，估计用样本容量为 n = 24，则随机误差项 uₜ 的方差估计量 σ̂² 为（ ）。",
+    "options": [
+      {
+        "key": "A",
+        "text": "33.33"
+      },
+      {
+        "key": "B",
+        "text": "40"
+      },
+      {
+        "key": "C",
+        "text": "38.09"
+      },
+      {
+        "key": "D",
+        "text": "36.36"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "explanation": "三元线性回归模型含截距项共 4 个待估参数，自由度为 n - 4 = 20，故 σ̂² = 800 / 20 = 40。",
+    "tags": [
+      "第三章 多元线性回归"
+    ],
+    "starred": false,
+    "stats": {
+      "attempts": 0,
+      "correct": 0,
+      "wrong": 0,
+      "lastPracticedAt": null,
+      "mastery": 0
+    },
+    "createdAt": 1796646638785
+  },
+  {
+    "id": "q_econ_298",
+    "subjectId": "sub_econometrics",
+    "type": "single",
+    "stem": "关于可决系数 R²，以下说法中错误的是（ ）。",
+    "options": [
+      {
+        "key": "A",
+        "text": "可决系数 R² 的定义为被回归方程已经解释的变差与总变差之比；"
+      },
+      {
+        "key": "B",
+        "text": "R² ∈ [0, 1]；"
+      },
+      {
+        "key": "C",
+        "text": "可决系数 R² 反映了样本回归线对样本观测值拟合优劣程度的一种描述；"
+      },
+      {
+        "key": "D",
+        "text": "可决系数 R² 的大小不受到回归模型中所包含的解释变量个数的影响。"
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "explanation": "",
+    "tags": [
+      "第三章 多元线性回归"
+    ],
+    "starred": false,
+    "stats": {
+      "attempts": 0,
+      "correct": 0,
+      "wrong": 0,
+      "lastPracticedAt": null,
+      "mastery": 0
+    },
+    "createdAt": 1796646638795
+  },
+  {
+    "id": "q_econ_299",
+    "subjectId": "sub_econometrics",
+    "type": "single",
+    "stem": "调整的判定系数 R̄² 与多重判定系数 R² 之间有如下关系（ ）。",
+    "options": [
+      {
+        "key": "A",
+        "text": "R̄² = R² · (n - 1)/(n - k)"
+      },
+      {
+        "key": "B",
+        "text": "R̄² = 1 - R² · (n - 1)/(n - k)"
+      },
+      {
+        "key": "C",
+        "text": "R̄² = 1 - (1 + R²) · (n - 1)/(n - k)"
+      },
+      {
+        "key": "D",
+        "text": "R̄² = 1 - (1 - R²) · (n - 1)/(n - k)"
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "explanation": "本题中 k 表示回归模型待估参数个数（含截距项）；若 k 表示解释变量个数，则分母为 n - k - 1。",
+    "tags": [
+      "第三章 多元线性回归"
+    ],
+    "starred": false,
+    "stats": {
+      "attempts": 0,
+      "correct": 0,
+      "wrong": 0,
+      "lastPracticedAt": null,
+      "mastery": 0
+    },
+    "createdAt": 1796646638805
+  },
+  {
+    "id": "q_econ_300",
+    "subjectId": "sub_econometrics",
+    "type": "single",
+    "stem": "在多元回归中，调整后的判定系数 R̄² 与判定系数 R² 的关系有（ ）。",
+    "options": [
+      {
+        "key": "A",
+        "text": "R² < R̄²"
+      },
+      {
+        "key": "B",
+        "text": "R² > R̄²"
+      },
+      {
+        "key": "C",
+        "text": "R² = R̄²"
+      },
+      {
+        "key": "D",
+        "text": "R² 与 R̄² 的关系不能确定"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "explanation": "",
+    "tags": [
+      "第三章 多元线性回归"
+    ],
+    "starred": false,
+    "stats": {
+      "attempts": 0,
+      "correct": 0,
+      "wrong": 0,
+      "lastPracticedAt": null,
+      "mastery": 0
+    },
+    "createdAt": 1796646638815
+  },
+  {
+    "id": "q_econ_301",
+    "subjectId": "sub_econometrics",
+    "type": "single",
+    "stem": "对多元线性回归方程的显著性检验，所用的 F 统计量可表示为（ ）。",
+    "options": [
+      {
+        "key": "A",
+        "text": "[ESS/(n - k)] / [RSS/(k - 1)]"
+      },
+      {
+        "key": "B",
+        "text": "[ESS/(k - 1)] / [RSS/(n - k)]"
+      },
+      {
+        "key": "C",
+        "text": "[R²/(n - k)] / [(1 - R²)/(k - 1)]"
+      },
+      {
+        "key": "D",
+        "text": "ESS / [RSS/(n - k)]"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "explanation": "",
+    "tags": [
+      "第三章 多元线性回归"
+    ],
+    "starred": false,
+    "stats": {
+      "attempts": 0,
+      "correct": 0,
+      "wrong": 0,
+      "lastPracticedAt": null,
+      "mastery": 0
+    },
+    "createdAt": 1796646638825
+  },
+  {
+    "id": "q_econ_302",
+    "subjectId": "sub_econometrics",
+    "type": "single",
+    "stem": "对于二元线性回归模型的总体显著性检验的 F 统计量，正确的是（ ）。",
+    "options": [
+      {
+        "key": "A",
+        "text": "F = (ESS/2) / [RSS/(n - 2)]"
+      },
+      {
+        "key": "B",
+        "text": "F = (RSS/1) / [TSS/(n - 2)]"
+      },
+      {
+        "key": "C",
+        "text": "F = (ESS/2) / [RSS/(n - 3)]"
+      },
+      {
+        "key": "D",
+        "text": "F = (RSS/2) / [TSS/(n - 2)]"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "explanation": "",
+    "tags": [
+      "第三章 多元线性回归"
+    ],
+    "starred": false,
+    "stats": {
+      "attempts": 0,
+      "correct": 0,
+      "wrong": 0,
+      "lastPracticedAt": null,
+      "mastery": 0
+    },
+    "createdAt": 1796646638835
+  },
+  {
+    "id": "q_econ_303",
+    "subjectId": "sub_econometrics",
+    "type": "single",
+    "stem": "对于 Yᵢ = β̂₁ + β̂₂X₂ᵢ + β̂₃X₃ᵢ + … + β̂ₖXₖᵢ + eᵢ，统计量 [∑(Ŷᵢ - Ȳ)²/(k - 1)] / [∑(Yᵢ - Ŷᵢ)²/(n - k)] 服从（ ）。",
+    "options": [
+      {
+        "key": "A",
+        "text": "t(n - k)"
+      },
+      {
+        "key": "B",
+        "text": "t(n - k - 1)"
+      },
+      {
+        "key": "C",
+        "text": "F(k - 1, n - k)"
+      },
+      {
+        "key": "D",
+        "text": "F(k, n - k - 1)"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "explanation": "",
+    "tags": [
+      "第三章 多元线性回归"
+    ],
+    "starred": false,
+    "stats": {
+      "attempts": 0,
+      "correct": 0,
+      "wrong": 0,
+      "lastPracticedAt": null,
+      "mastery": 0
+    },
+    "createdAt": 1796646638845
+  },
+  {
+    "id": "q_econ_304",
+    "subjectId": "sub_econometrics",
+    "type": "single",
+    "stem": "在模型 Yₜ = β₁ + β₂X₂ₜ + β₃X₃ₜ + uₜ 的回归分析结果报告中，有 F = 263489.23，F 的 p 值 = 0.000000，则表明（ ）。",
+    "options": [
+      {
+        "key": "A",
+        "text": "解释变量 X₂ₜ 对 Yₜ 的影响是显著的"
+      },
+      {
+        "key": "B",
+        "text": "解释变量 X₃ₜ 对 Yₜ 的影响是显著的"
+      },
+      {
+        "key": "C",
+        "text": "解释变量 X₂ₜ 和 X₃ₜ 对 Yₜ 的联合影响是显著的"
+      },
+      {
+        "key": "D",
+        "text": "解释变量 X₂ₜ 和 X₃ₜ 对 Yₜ 的影响是均不显著"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "explanation": "",
+    "tags": [
+      "第三章 多元线性回归"
+    ],
+    "starred": false,
+    "stats": {
+      "attempts": 0,
+      "correct": 0,
+      "wrong": 0,
+      "lastPracticedAt": null,
+      "mastery": 0
+    },
+    "createdAt": 1796646638855
+  },
+  {
+    "id": "q_econ_305",
+    "subjectId": "sub_econometrics",
+    "type": "single",
+    "stem": "所谓不完全多重共线性是指存在不全为零的数 λ₁, λ₂, …, λₖ，有（ ）。（式中 v 是随机误差项）",
+    "options": [
+      {
+        "key": "A",
+        "text": "λ₁x₁ + λ₂x₂ + … + λₖxₖ + v = 0"
+      },
+      {
+        "key": "B",
+        "text": "λ₁x₁ + λ₂x₂ + … + λₖxₖ = 0"
+      },
+      {
+        "key": "C",
+        "text": "λ₁x₁ + λ₂x₂ + … + λₖxₖ + v = e^(∑x)"
+      },
+      {
+        "key": "D",
+        "text": "λ₁x₁ + λ₂x₂ + … + λₖxₖ + v = e^(∫x₁…xₖ)"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "explanation": "",
+    "tags": [
+      "第四章 多重共线性"
+    ],
+    "starred": false,
+    "stats": {
+      "attempts": 0,
+      "correct": 0,
+      "wrong": 0,
+      "lastPracticedAt": null,
+      "mastery": 0
+    },
+    "createdAt": 1796646638865
+  },
+  {
+    "id": "q_econ_306",
+    "subjectId": "sub_econometrics",
+    "type": "single",
+    "stem": "设 x₁, x₂ 为全部的解释变量，则完全多重共线性是（ ）。",
+    "options": [
+      {
+        "key": "A",
+        "text": "x₁ + (1/2)x₂ = 0"
+      },
+      {
+        "key": "B",
+        "text": "x₁e^(x₂) = 0"
+      },
+      {
+        "key": "C",
+        "text": "x₁ + (1/2)x₂ + v = 0（v 为随机误差项）"
+      },
+      {
+        "key": "D",
+        "text": "x₁ + e^(x₂) = 0"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "explanation": "",
+    "tags": [
+      "第四章 多重共线性"
+    ],
+    "starred": false,
+    "stats": {
+      "attempts": 0,
+      "correct": 0,
+      "wrong": 0,
+      "lastPracticedAt": null,
+      "mastery": 0
+    },
+    "createdAt": 1796646638875
+  },
+  {
+    "id": "q_econ_307",
+    "subjectId": "sub_econometrics",
+    "type": "single",
+    "stem": "线性模型 Yᵢ = β₀ + β₁X₁ᵢ + β₂X₂ᵢ + uᵢ 不满足哪一假定称为异方差现象？（ ）",
+    "options": [
+      {
+        "key": "A",
+        "text": "Cov(uᵢ, uⱼ) = 0"
+      },
+      {
+        "key": "B",
+        "text": "Var(uᵢ) = σ²"
+      },
+      {
+        "key": "C",
+        "text": "Cov(Xᵢ, uᵢ) = 0"
+      },
+      {
+        "key": "D",
+        "text": "Cov(X₁ᵢ, X₂ᵢ) = 0"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "explanation": "",
+    "tags": [
+      "第五章 异方差"
+    ],
+    "starred": false,
+    "stats": {
+      "attempts": 0,
+      "correct": 0,
+      "wrong": 0,
+      "lastPracticedAt": null,
+      "mastery": 0
+    },
+    "createdAt": 1796646638885
+  },
+  {
+    "id": "q_econ_308",
+    "subjectId": "sub_econometrics",
+    "type": "single",
+    "stem": "以 σ₁² 表示包含较小解释变量的子样本方差，σ₂² 表示包含较大解释变量的子样本方差，则检验异方差的戈德菲尔德—匡特检验法的零假设是（ ）。",
+    "options": [
+      {
+        "key": "A",
+        "text": "σ₁² = 0"
+      },
+      {
+        "key": "B",
+        "text": "σ₂² = 0"
+      },
+      {
+        "key": "C",
+        "text": "σ₁² ≠ σ₂² = 0"
+      },
+      {
+        "key": "D",
+        "text": "σ₁² = σ₂²"
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "explanation": "",
+    "tags": [
+      "第五章 异方差"
+    ],
+    "starred": false,
+    "stats": {
+      "attempts": 0,
+      "correct": 0,
+      "wrong": 0,
+      "lastPracticedAt": null,
+      "mastery": 0
+    },
+    "createdAt": 1796646638895
+  },
+  {
+    "id": "q_econ_309",
+    "subjectId": "sub_econometrics",
+    "type": "single",
+    "stem": "假设回归模型为 Yᵢ = α + βXᵢ + uᵢ，其中 var(uᵢ) = σ²Xᵢ²，则使用加权最小二乘法估计模型时，应将模型变换为（ ）。",
+    "options": [
+      {
+        "key": "A",
+        "text": "Y/√X = α/√X + β√X + u/√X"
+      },
+      {
+        "key": "B",
+        "text": "y/√X = α/√X + β + u/√X"
+      },
+      {
+        "key": "C",
+        "text": "Y/X = α/X + β + u/X"
+      },
+      {
+        "key": "D",
+        "text": "y/X² = α/X² + β/X + u/X²"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "explanation": "",
+    "tags": [
+      "第五章 异方差"
+    ],
+    "starred": false,
+    "stats": {
+      "attempts": 0,
+      "correct": 0,
+      "wrong": 0,
+      "lastPracticedAt": null,
+      "mastery": 0
+    },
+    "createdAt": 1796646638905
+  },
+  {
+    "id": "q_econ_310",
+    "subjectId": "sub_econometrics",
+    "type": "single",
+    "stem": "根据样本资料建立某消费函数如下：Ĉₜ = 100.50 + 55.35D + 0.45Xₜ，其中 C 为消费，X 为收入，虚拟变量 D = 1（城镇家庭）或 0（农村家庭），所有参数均检验显著，则城镇家庭的消费函数为（ ）。",
+    "options": [
+      {
+        "key": "A",
+        "text": "Ĉₜ = 155.85 + 0.45Xₜ"
+      },
+      {
+        "key": "B",
+        "text": "Ĉₜ = 100.50 + 0.45Xₜ"
+      },
+      {
+        "key": "C",
+        "text": "Ĉₜ = 100.50 + 55.35Xₜ"
+      },
+      {
+        "key": "D",
+        "text": "Ĉₜ = 100.95 + 55.35Xₜ"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "explanation": "城镇家庭取 D = 1，截距项为 100.50 + 55.35 = 155.85，故 Ĉₜ = 155.85 + 0.45Xₜ。",
+    "tags": [
+      "第八章 虚拟变量"
+    ],
+    "starred": false,
+    "stats": {
+      "attempts": 0,
+      "correct": 0,
+      "wrong": 0,
+      "lastPracticedAt": null,
+      "mastery": 0
+    },
+    "createdAt": 1796646638915
   }
 ];
 
   StudyApp.BuiltinPacks.push({
-    id: 'econometrics_v1',
+    id: 'econometrics_v2',
     label: '计量经济学（全套单选/多选/判断）',
     subjects: [
       {
