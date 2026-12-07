@@ -3,7 +3,7 @@
   var StudyApp = (root.StudyApp = root.StudyApp || {});
   StudyApp.BuiltinPacks = StudyApp.BuiltinPacks || [];
   StudyApp.BuiltinPacks.push({
-  "id": "frm_merged_v1",
+  "id": "frm_merged_v2",
   "label": "金融风险管理（两套题库合集）",
   "subjects": [
     {
@@ -13,7 +13,7 @@
       "color": "#8b5cf6",
       "icon": "🛡️",
       "createdAt": 1796396174571,
-      "updatedAt": 1796396174571
+      "updatedAt": 1796645547039
     }
   ],
   "questions": [
@@ -370,7 +370,7 @@
         },
         {
           "key": "C",
-          "text": "财产所有权与使经营权分离"
+          "text": "财产所有权与经营权分离"
         },
         {
           "key": "D",
@@ -4715,6 +4715,246 @@
       "createdAt": 1796396173821
     },
     {
+      "id": "q_frm_229",
+      "subjectId": "sub_frm",
+      "type": "single",
+      "stem": "下列哪个案例存在重新定价风险（ ）",
+      "options": [
+        {
+          "key": "A",
+          "text": "美国储贷协会危机"
+        },
+        {
+          "key": "B",
+          "text": "97年东南亚金融危机"
+        },
+        {
+          "key": "C",
+          "text": "2007年次贷危机"
+        },
+        {
+          "key": "D",
+          "text": "巴林银行倒闭"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "",
+      "tags": [
+        "第三章"
+      ],
+      "starred": false,
+      "stats": {
+        "attempts": 0,
+        "correct": 0,
+        "wrong": 0,
+        "lastPracticedAt": null,
+        "mastery": 0
+      },
+      "createdAt": 1796396174981
+    },
+    {
+      "id": "q_frm_230",
+      "subjectId": "sub_frm",
+      "type": "single",
+      "stem": "以防范（ ）风险为目标的利率定价机制存在的缺陷会形成利率风险",
+      "options": [
+        {
+          "key": "A",
+          "text": "利率风险"
+        },
+        {
+          "key": "B",
+          "text": "信用风险"
+        },
+        {
+          "key": "C",
+          "text": "市场风险"
+        },
+        {
+          "key": "D",
+          "text": "价格风险"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "",
+      "tags": [
+        "第三章"
+      ],
+      "starred": false,
+      "stats": {
+        "attempts": 0,
+        "correct": 0,
+        "wrong": 0,
+        "lastPracticedAt": null,
+        "mastery": 0
+      },
+      "createdAt": 1796396174991
+    },
+    {
+      "id": "q_frm_231",
+      "subjectId": "sub_frm",
+      "type": "single",
+      "stem": "给定收益率和到期期限，息票率越低，债券（ ）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "久期不变"
+        },
+        {
+          "key": "B",
+          "text": "价格越大"
+        },
+        {
+          "key": "C",
+          "text": "凸度越小"
+        },
+        {
+          "key": "D",
+          "text": "凸度越大"
+        }
+      ],
+      "answer": [
+        "D"
+      ],
+      "explanation": "",
+      "tags": [
+        "第三章"
+      ],
+      "starred": false,
+      "stats": {
+        "attempts": 0,
+        "correct": 0,
+        "wrong": 0,
+        "lastPracticedAt": null,
+        "mastery": 0
+      },
+      "createdAt": 1796396175001
+    },
+    {
+      "id": "q_frm_232",
+      "subjectId": "sub_frm",
+      "type": "single",
+      "stem": "当到期收益率为零时，麦考莱久期（ ）",
+      "options": [
+        {
+          "key": "A",
+          "text": "等于到期期限"
+        },
+        {
+          "key": "B",
+          "text": "小于平均到期期限"
+        },
+        {
+          "key": "C",
+          "text": "小于到期期限"
+        },
+        {
+          "key": "D",
+          "text": "等于平均到期期限"
+        }
+      ],
+      "answer": [
+        "D"
+      ],
+      "explanation": "",
+      "tags": [
+        "第三章"
+      ],
+      "starred": false,
+      "stats": {
+        "attempts": 0,
+        "correct": 0,
+        "wrong": 0,
+        "lastPracticedAt": null,
+        "mastery": 0
+      },
+      "createdAt": 1796396175011
+    },
+    {
+      "id": "q_frm_233",
+      "subjectId": "sub_frm",
+      "type": "single",
+      "stem": "当只有未来一次付款，即到期一次还本付息时，就是（ ）",
+      "options": [
+        {
+          "key": "A",
+          "text": "小于到期期限"
+        },
+        {
+          "key": "B",
+          "text": "等于到期期限"
+        },
+        {
+          "key": "C",
+          "text": "小于平均到期期限"
+        },
+        {
+          "key": "D",
+          "text": "等于平均到期期限"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "",
+      "tags": [
+        "第三章"
+      ],
+      "starred": false,
+      "stats": {
+        "attempts": 0,
+        "correct": 0,
+        "wrong": 0,
+        "lastPracticedAt": null,
+        "mastery": 0
+      },
+      "createdAt": 1796396175021
+    },
+    {
+      "id": "q_frm_234",
+      "subjectId": "sub_frm",
+      "type": "single",
+      "stem": "预期利率下降，商业银行为获得更多收益，将（ ）",
+      "options": [
+        {
+          "key": "A",
+          "text": "通过增加敏感性资产或减少敏感性负债"
+        },
+        {
+          "key": "B",
+          "text": "将利率敏感性缺口调整为正值"
+        },
+        {
+          "key": "C",
+          "text": "将利率敏感性缺口调整为负值"
+        },
+        {
+          "key": "D",
+          "text": "通过减少敏感性资产或减少敏感性负债"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": "",
+      "tags": [
+        "第三章"
+      ],
+      "starred": false,
+      "stats": {
+        "attempts": 0,
+        "correct": 0,
+        "wrong": 0,
+        "lastPracticedAt": null,
+        "mastery": 0
+      },
+      "createdAt": 1796396175031
+    },
+    {
       "id": "q_frm_115",
       "subjectId": "sub_frm",
       "type": "single",
@@ -6027,7 +6267,7 @@
       "id": "q_frm_147",
       "subjectId": "sub_frm",
       "type": "single",
-      "stem": "（）时，多头盈利，空头损失；",
+      "stem": "S表示基础资产的市场价格，F表示合约价格，当（）时，多头盈利，空头损失；",
       "options": [
         {
           "key": "A",
@@ -7154,7 +7394,6 @@
       "answer": [
         "A",
         "B",
-        "C",
         "D"
       ],
       "explanation": "",
@@ -7540,7 +7779,7 @@
       "id": "q_frm_184",
       "subjectId": "sub_frm",
       "type": "single",
-      "stem": "流动性缺口是指）。",
+      "stem": "流动性缺口是指（ ）。",
       "options": [
         {
           "key": "A",
@@ -7818,6 +8057,166 @@
         "mastery": 0
       },
       "createdAt": 1796396174581
+    },
+    {
+      "id": "q_frm_235",
+      "subjectId": "sub_frm",
+      "type": "single",
+      "stem": "下列哪个是流动性风险的特有特征（ ）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "客观性"
+        },
+        {
+          "key": "B",
+          "text": "确定性"
+        },
+        {
+          "key": "C",
+          "text": "扩散性"
+        },
+        {
+          "key": "D",
+          "text": "加速性"
+        }
+      ],
+      "answer": [
+        "D"
+      ],
+      "explanation": "",
+      "tags": [
+        "第七章"
+      ],
+      "starred": false,
+      "stats": {
+        "attempts": 0,
+        "correct": 0,
+        "wrong": 0,
+        "lastPracticedAt": null,
+        "mastery": 0
+      },
+      "createdAt": 1796396175041
+    },
+    {
+      "id": "q_frm_236",
+      "subjectId": "sub_frm",
+      "type": "single",
+      "stem": "小银行主要不是通过资产，而是通过（ ）获取为满足流动性所需要的资金。",
+      "options": [
+        {
+          "key": "A",
+          "text": "短期资产"
+        },
+        {
+          "key": "B",
+          "text": "负债"
+        },
+        {
+          "key": "C",
+          "text": "长期资产"
+        },
+        {
+          "key": "D",
+          "text": "表内业务"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "",
+      "tags": [
+        "第七章"
+      ],
+      "starred": false,
+      "stats": {
+        "attempts": 0,
+        "correct": 0,
+        "wrong": 0,
+        "lastPracticedAt": null,
+        "mastery": 0
+      },
+      "createdAt": 1796396175051
+    },
+    {
+      "id": "q_frm_237",
+      "subjectId": "sub_frm",
+      "type": "single",
+      "stem": "根据历史数据研究，剩余资本金额与总资产之比小于（ ）时，对商业银行的流动性风险是一个预警。",
+      "options": [
+        {
+          "key": "A",
+          "text": "1%～3%"
+        },
+        {
+          "key": "B",
+          "text": "3%～5%"
+        },
+        {
+          "key": "C",
+          "text": "5%～8%"
+        },
+        {
+          "key": "D",
+          "text": "8%～10%"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "",
+      "tags": [
+        "第七章"
+      ],
+      "starred": false,
+      "stats": {
+        "attempts": 0,
+        "correct": 0,
+        "wrong": 0,
+        "lastPracticedAt": null,
+        "mastery": 0
+      },
+      "createdAt": 1796396175061
+    },
+    {
+      "id": "q_frm_238",
+      "subjectId": "sub_frm",
+      "type": "single",
+      "stem": "下列关于现金流分析的说法，不正确的是（ ）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "现金流分析有助于真实、准确地反映商业银行在未来短期内的流动性状况"
+        },
+        {
+          "key": "B",
+          "text": "根据历史数据研究，流动性剩余额与总资产之比小于3%～5%时，对商业银行的流动性风险是一个预警"
+        },
+        {
+          "key": "C",
+          "text": "商业银行的规模越大，业务越复杂，现金流分析的可信赖越强"
+        },
+        {
+          "key": "D",
+          "text": "应当将商业银行的流动性“剩余”或“赤字”与融资需求在不同的时间段内进行比较，以合理预估商业银行的流动性需求"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": "",
+      "tags": [
+        "第七章"
+      ],
+      "starred": false,
+      "stats": {
+        "attempts": 0,
+        "correct": 0,
+        "wrong": 0,
+        "lastPracticedAt": null,
+        "mastery": 0
+      },
+      "createdAt": 1796396175071
     },
     {
       "id": "q_frm_191",

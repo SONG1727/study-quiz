@@ -300,10 +300,10 @@
       });
       if (!pending.length) return 0;
 
-      var existingIdSet = {};
+      var existingById = {};
       var existingKeyBySubject = {};
       existingQuestions.forEach(function (q) {
-        existingIdSet[q.id] = true;
+        existingById[q.id] = q;
         if (!existingKeyBySubject[q.subjectId]) existingKeyBySubject[q.subjectId] = {};
         existingKeyBySubject[q.subjectId][buildQuestionDedupKey(q)] = true;
       });
@@ -350,16 +350,43 @@
           });
 
           var toSave = [];
+          var addedCount = 0;
           (pack.questions || []).forEach(function (q) {
             var targetSubId = subjectIdMap[q.subjectId] || q.subjectId;
             if (!existingKeyBySubject[targetSubId]) existingKeyBySubject[targetSubId] = {};
             var dedupKey = buildQuestionDedupKey(q);
-            if (existingIdSet[q.id] || existingKeyBySubject[targetSubId][dedupKey]) {
+            var existingQ = existingById[q.id];
+            if (existingQ) {
+              var changed =
+                existingQ.type !== q.type ||
+                existingQ.stem !== q.stem ||
+                JSON.stringify(existingQ.options || []) !== JSON.stringify(q.options || []) ||
+                JSON.stringify(existingQ.answer) !== JSON.stringify(q.answer) ||
+                JSON.stringify(existingQ.tags || []) !== JSON.stringify(q.tags || []) ||
+                (q.explanation && String(existingQ.explanation || '') !== String(q.explanation || ''));
+              if (changed) {
+                var updated = Object.assign({}, existingQ, {
+                  type: q.type,
+                  stem: q.stem,
+                  options: q.options,
+                  answer: q.answer,
+                  tags: q.tags,
+                  explanation: q.explanation ? q.explanation : (existingQ.explanation || '')
+                });
+                existingById[q.id] = updated;
+                existingKeyBySubject[targetSubId][dedupKey] = true;
+                toSave.push(updated);
+              }
               return;
             }
-            existingIdSet[q.id] = true;
+            if (existingKeyBySubject[targetSubId][dedupKey]) {
+              return;
+            }
+            var created = Object.assign({}, q, { subjectId: targetSubId });
+            existingById[q.id] = created;
             existingKeyBySubject[targetSubId][dedupKey] = true;
-            toSave.push(Object.assign({}, q, { subjectId: targetSubId }));
+            toSave.push(created);
+            addedCount += 1;
           });
 
           return Promise.all(newSubjects.map(function (s) { return Storage.saveSubject(s); }))
@@ -368,7 +395,7 @@
             })
             .then(function () {
               importedMap[pack.id] = true;
-              return accCount + toSave.length;
+              return accCount + addedCount;
             });
         });
       });
