@@ -3,7 +3,7 @@
     "name": "金融风险管理",
     "description": "金融风险管理完整题库（整合两份PDF，覆盖第1-5、7-8章，已自动去重）"
   },
-  "exportedAt": "2026-12-07T12:12:27.039Z",
+  "exportedAt": "2026-12-10T05:31:19.902Z",
   "questions": [
     {
       "type": "multiple",
@@ -5560,7 +5560,7 @@
       "answer": [
         "A",
         "B",
-        "C"
+        "D"
       ],
       "explanation": "",
       "tags": [
@@ -6000,6 +6000,43 @@
       ],
       "answer": [
         "C"
+      ],
+      "explanation": "",
+      "tags": [
+        "第七章"
+      ]
+    },
+    {
+      "type": "multiple",
+      "stem": "商业银行进行资产负债综合管理应遵循（ ）原则。",
+      "options": [
+        {
+          "key": "A",
+          "text": "规模对称原则"
+        },
+        {
+          "key": "B",
+          "text": "结构对称原则"
+        },
+        {
+          "key": "C",
+          "text": "资产分散原则"
+        },
+        {
+          "key": "D",
+          "text": "目标互补原则"
+        },
+        {
+          "key": "E",
+          "text": "速度对称原则"
+        }
+      ],
+      "answer": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
       ],
       "explanation": "",
       "tags": [

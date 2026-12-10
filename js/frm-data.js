@@ -3,7 +3,7 @@
   var StudyApp = (root.StudyApp = root.StudyApp || {});
   StudyApp.BuiltinPacks = StudyApp.BuiltinPacks || [];
   StudyApp.BuiltinPacks.push({
-  "id": "frm_merged_v2",
+  "id": "frm_merged_v3",
   "label": "金融风险管理（两套题库合集）",
   "subjects": [
     {
@@ -13,7 +13,7 @@
       "color": "#8b5cf6",
       "icon": "🛡️",
       "createdAt": 1796396174571,
-      "updatedAt": 1796645547039
+      "updatedAt": 1796880679902
     }
   ],
   "questions": [
@@ -7598,7 +7598,7 @@
       "answer": [
         "A",
         "B",
-        "C"
+        "D"
       ],
       "explanation": "",
       "tags": [
@@ -8217,6 +8217,54 @@
         "mastery": 0
       },
       "createdAt": 1796396175071
+    },
+    {
+      "id": "q_frm_239",
+      "subjectId": "sub_frm",
+      "type": "multiple",
+      "stem": "商业银行进行资产负债综合管理应遵循（ ）原则。",
+      "options": [
+        {
+          "key": "A",
+          "text": "规模对称原则"
+        },
+        {
+          "key": "B",
+          "text": "结构对称原则"
+        },
+        {
+          "key": "C",
+          "text": "资产分散原则"
+        },
+        {
+          "key": "D",
+          "text": "目标互补原则"
+        },
+        {
+          "key": "E",
+          "text": "速度对称原则"
+        }
+      ],
+      "answer": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "explanation": "",
+      "tags": [
+        "第七章"
+      ],
+      "starred": false,
+      "stats": {
+        "attempts": 0,
+        "correct": 0,
+        "wrong": 0,
+        "lastPracticedAt": null,
+        "mastery": 0
+      },
+      "createdAt": 1796396175081
     },
     {
       "id": "q_frm_191",
