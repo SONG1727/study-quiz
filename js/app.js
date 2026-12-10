@@ -30,6 +30,7 @@
     bankSelectedIds: {},
     bankStudyMode: false,
     bankRevealedIds: {},
+    bankExpandedIds: {},
     // Practice view state
     practicePhase: 'setup', // 'setup' | 'running' | 'summary'
     practiceFontSize: 'md', // 'sm' | 'md' | 'lg'
@@ -50,6 +51,7 @@
     practiceSession: null,
     practiceTimerId: null,
     summaryFilter: 'all', // 'all' | 'wrong'
+    summaryExpandedIds: {},
     // Import view state
     importTab: 'text', // 'text' | 'csv' | 'json'
     importTargetSubjectId: '',
@@ -58,7 +60,8 @@
     importPreview: null, // { valid: [], errors: [] }
     // Mistakes view state
     mistakesTab: 'wrong', // 'wrong' | 'starred'
-    mistakesSubjectId: 'all'
+    mistakesSubjectId: 'all',
+    mistakesExpandedIds: {}
   };
 
   var modalConfirmHandler = null;
@@ -1765,6 +1768,7 @@
       .then(function () {
         STATE.practicePhase = 'summary';
         STATE.summaryFilter = 'all';
+        STATE.summaryExpandedIds = {};
         renderCurrentView();
         var CloudSync = StudyApp.CloudSync;
         if (CloudSync && CloudSync.isAutoSyncEnabled()) {
@@ -1781,6 +1785,164 @@
       });
   }
 
+  function renderSummaryOptionsHtml(item) {
+    var q = item.question;
+    var parts = [];
+    if (q.type === 'short') {
+      var userText = item.userText ? escapeHtml(item.userText) : '（未作答）';
+      var refText = escapeHtml(typeof q.answer === 'string' ? q.answer : formatAnswerDisplay(q));
+      parts.push(
+        '<div class="review-short-block">' +
+        '  <div class="review-short-label">你的作答</div>' +
+        '  <div class="review-short-text">' + userText + '</div>' +
+        '</div>' +
+        '<div class="review-short-block is-answer">' +
+        '  <div class="review-short-label">参考答案</div>' +
+        '  <div class="review-short-text">' + refText + '</div>' +
+        '</div>'
+      );
+    } else {
+      var opts = Array.isArray(item.displayOptions) && item.displayOptions.length
+        ? item.displayOptions
+        : (q.options || []).map(function (o) {
+          return { displayKey: o.key, originalKey: o.key, text: o.text };
+        });
+      var correctKeys = Array.isArray(item.correctDisplayKeys) ? item.correctDisplayKeys : [];
+      var userPicked = Array.isArray(item.userSelected) ? item.userSelected : [];
+      parts.push('<div class="review-options-list">');
+      opts.forEach(function (opt) {
+        var key = opt.displayKey;
+        var isCorrectOpt = correctKeys.indexOf(key) !== -1;
+        var isUserPicked = userPicked.indexOf(key) !== -1;
+        var cls = '';
+        var tagHtml = '';
+        if (isCorrectOpt && isUserPicked) {
+          cls = ' is-correct';
+          tagHtml = '<span class="review-opt-tag">已选 · 正确</span>';
+        } else if (isCorrectOpt && !isUserPicked) {
+          cls = ' is-correct-missed';
+          tagHtml = '<span class="review-opt-tag">' + (userPicked.length ? '正确答案 · 漏选' : '正确答案') + '</span>';
+        } else if (!isCorrectOpt && isUserPicked) {
+          cls = ' is-wrong-picked';
+          tagHtml = '<span class="review-opt-tag">你的选择 · 错误</span>';
+        }
+        parts.push(
+          '<div class="review-opt-item' + cls + '">' +
+          '  <span class="review-opt-key">' + escapeHtml(key) + '</span>' +
+          '  <span class="review-opt-text">' + escapeHtml(opt.text) + '</span>' +
+          tagHtml +
+          '</div>'
+        );
+      });
+      parts.push('</div>');
+    }
+    if (q.explanation) {
+      parts.push('<div class="review-explanation-box"><strong>解析：</strong>' + escapeHtml(q.explanation) + '</div>');
+    }
+    return parts.join('');
+  }
+
+  function renderQuestionDetailHtml(q) {
+    var parts = [];
+    if (q.type === 'short') {
+      var refText = escapeHtml(typeof q.answer === 'string' ? q.answer : formatAnswerDisplay(q));
+      parts.push(
+        '<div class="review-short-block is-answer">' +
+        '  <div class="review-short-label">参考答案</div>' +
+        '  <div class="review-short-text">' + refText + '</div>' +
+        '</div>'
+      );
+    } else if (Array.isArray(q.options) && q.options.length > 0) {
+      var ansArr = Array.isArray(q.answer) ? q.answer : [String(q.answer || '')];
+      parts.push('<div class="review-options-list">');
+      q.options.forEach(function (o) {
+        var isHit = ansArr.indexOf(o.key) !== -1;
+        parts.push(
+          '<div class="review-opt-item' + (isHit ? ' is-correct' : '') + '">' +
+          '  <span class="review-opt-key">' + escapeHtml(o.key) + '</span>' +
+          '  <span class="review-opt-text">' + escapeHtml(o.text) + '</span>' +
+          (isHit ? '<span class="review-opt-tag">正确答案</span>' : '') +
+          '</div>'
+        );
+      });
+      parts.push('</div>');
+    }
+    if (q.explanation) {
+      parts.push('<div class="review-explanation-box"><strong>解析：</strong>' + escapeHtml(q.explanation) + '</div>');
+    }
+    if (q.stats && q.stats.attempts > 0) {
+      var st = q.stats;
+      var mastery = typeof st.mastery === 'number' ? st.mastery : 0;
+      parts.push(
+        '<div class="review-meta-stats">已练习 ' + st.attempts + ' 次 · 答对 ' + (st.correct || 0) + ' 次 · 答错 ' + (st.wrong || 0) + ' 次 · 掌握度 ' + mastery + '%</div>'
+      );
+    }
+    return parts.join('');
+  }
+
+  function bindExpandableRowToggle(container, stateMap, toggleAllBtnId, rowSelector) {
+    var rows = container.querySelectorAll(rowSelector);
+    var toggleAllBtn = toggleAllBtnId ? $(toggleAllBtnId) : null;
+
+    function updateToggleAllBtnText() {
+      if (!toggleAllBtn || !rows.length) return;
+      var allExpanded = true;
+      rows.forEach(function (row) {
+        var qid = row.getAttribute('data-expand-id');
+        if (!stateMap[qid]) allExpanded = false;
+      });
+      toggleAllBtn.textContent = allExpanded ? '收起全部选项' : '展开全部选项';
+    }
+
+    function setRowExpanded(row, expanded) {
+      var qid = row.getAttribute('data-expand-id');
+      if (expanded) {
+        stateMap[qid] = true;
+        row.classList.add('is-expanded');
+      } else {
+        delete stateMap[qid];
+        row.classList.remove('is-expanded');
+      }
+      var btn = row.querySelector('.row-expand-toggle');
+      if (btn) {
+        btn.textContent = expanded ? '收起选项 ▴' : '查看选项 ▾';
+        btn.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+      }
+    }
+
+    rows.forEach(function (row) {
+      row.onclick = function (e) {
+        var target = e && e.target;
+        if (target && typeof target.closest === 'function') {
+          if (target.closest('button:not(.row-expand-toggle), input, a, label, textarea, select')) {
+            return;
+          }
+          if (!target.closest('.question-row-main') && !target.closest('.row-expand-toggle')) {
+            return;
+          }
+        }
+        var qid = row.getAttribute('data-expand-id');
+        setRowExpanded(row, !stateMap[qid]);
+        updateToggleAllBtnText();
+      };
+    });
+
+    if (toggleAllBtn) {
+      updateToggleAllBtnText();
+      toggleAllBtn.onclick = function () {
+        var allExpanded = rows.length > 0;
+        rows.forEach(function (row) {
+          if (!stateMap[row.getAttribute('data-expand-id')]) allExpanded = false;
+        });
+        var nextState = !allExpanded;
+        rows.forEach(function (row) {
+          setRowExpanded(row, nextState);
+        });
+        updateToggleAllBtnText();
+      };
+    }
+  }
+
   function renderPracticeSummary(container) {
     var ses = STATE.practiceSession;
     var total = ses.items.length;
@@ -1791,6 +1953,9 @@
     var ringColor = accuracy >= 80 ? 'var(--success)' : accuracy >= 60 ? 'var(--primary)' : 'var(--danger)';
 
     var reviewList = STATE.summaryFilter === 'wrong' ? wrongItems : ses.items;
+    var allSummaryExpanded = reviewList.length > 0 && reviewList.every(function (it) {
+      return Boolean(STATE.summaryExpandedIds[it.questionId]);
+    });
     var reviewHtml = '';
     if (reviewList.length === 0) {
       reviewHtml = '<div class="empty-state" style="padding:26px;"><h3>本轮零失误，全部答对！</h3></div>';
@@ -1799,8 +1964,9 @@
         var q = it.question;
         var userAns = q.type === 'short' ? (it.userText || '（未作答）') : (it.userSelected.length ? it.userSelected.join(', ') : '（未作答）');
         var rightAns = q.type === 'short' ? String(q.answer) : it.correctDisplayKeys.join(', ');
+        var isExpanded = Boolean(STATE.summaryExpandedIds[it.questionId]);
         reviewHtml +=
-          '<div class="question-row">' +
+          '<div class="question-row is-expandable' + (isExpanded ? ' is-expanded' : '') + '" data-expand-id="' + escapeHtml(it.questionId) + '">' +
           '  <div class="question-row-main">' +
           '    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">' +
           '      <span class="badge ' + (it.isCorrect ? 'badge-success' : 'badge-danger') + '">' + (it.isCorrect ? '正确' : '错误') + '</span>' +
@@ -1809,7 +1975,11 @@
           '    </div>' +
           '    <div class="question-row-stem">' + (idx + 1) + '. ' + escapeHtml(q.stem) + '</div>' +
           '    <div class="question-row-answer">你的答案：<strong>' + escapeHtml(userAns) + '</strong> ｜ 参考答案：<strong style="color:var(--success)">' + escapeHtml(rightAns) + '</strong></div>' +
-          (q.explanation ? '<div style="font-size:13px;color:var(--text-secondary);margin-top:6px;">解析：' + escapeHtml(q.explanation) + '</div>' : '') +
+          '    <div class="question-detail-drawer">' + renderSummaryOptionsHtml(it) + '</div>' +
+          '  </div>' +
+          '  <div class="question-row-actions">' +
+          '    <button type="button" class="icon-btn summary-star-btn ' + (q.starred ? 'starred' : '') + '" data-qid="' + escapeHtml(it.questionId) + '" title="收藏">' + (q.starred ? '★' : '☆') + '</button>' +
+          '    <button type="button" class="btn btn-outline btn-sm row-expand-toggle" aria-expanded="' + (isExpanded ? 'true' : 'false') + '">' + (isExpanded ? '收起选项 ▴' : '查看选项 ▾') + '</button>' +
           '  </div>' +
           '</div>';
       });
@@ -1840,9 +2010,12 @@
       '    </div>' +
       '  </div>' +
       '  <div class="card">' +
-      '    <div class="tabs" style="margin-bottom:14px;">' +
-      '      <button type="button" class="tab-btn ' + (STATE.summaryFilter === 'all' ? 'active' : '') + '" data-sum-filter="all">全部复盘 (' + total + ')</button>' +
-      '      <button type="button" class="tab-btn ' + (STATE.summaryFilter === 'wrong' ? 'active' : '') + '" data-sum-filter="wrong">仅看错题 (' + wrongItems.length + ')</button>' +
+      '    <div class="summary-review-toolbar">' +
+      '      <div class="tabs" style="margin-bottom:0;border-bottom:none;">' +
+      '        <button type="button" class="tab-btn ' + (STATE.summaryFilter === 'all' ? 'active' : '') + '" data-sum-filter="all">全部复盘 (' + total + ')</button>' +
+      '        <button type="button" class="tab-btn ' + (STATE.summaryFilter === 'wrong' ? 'active' : '') + '" data-sum-filter="wrong">仅看错题 (' + wrongItems.length + ')</button>' +
+      '      </div>' +
+      (reviewList.length > 0 ? '<button type="button" class="btn btn-outline btn-sm" id="summaryToggleAllBtn">' + (allSummaryExpanded ? '收起全部选项' : '展开全部选项') + '</button>' : '') +
       '    </div>' +
       '    <div class="question-list">' + reviewHtml + '</div>' +
       '  </div>' +
@@ -1869,6 +2042,12 @@
         renderPracticeSummary(container);
       };
     });
+    container.querySelectorAll('.summary-star-btn').forEach(function (btn) {
+      btn.onclick = function () {
+        toggleQuestionStar(btn.getAttribute('data-qid'));
+      };
+    });
+    bindExpandableRowToggle(container, STATE.summaryExpandedIds, 'summaryToggleAllBtn', '.question-row.is-expandable');
   }
 
   function toggleQuestionStar(questionId) {
@@ -1931,6 +2110,9 @@
     var filtered = getFilteredBankQuestions();
     var selectedCount = Object.keys(STATE.bankSelectedIds).filter(function (id) { return STATE.bankSelectedIds[id]; }).length;
     var activeSub = STATE.bankSubjectId !== 'all' ? getSubjectById(STATE.bankSubjectId) : null;
+    var allBankExpanded = !STATE.bankStudyMode && filtered.length > 0 && filtered.every(function (q) {
+      return Boolean(STATE.bankExpandedIds[q.id]);
+    });
 
     var listHtml = '';
     if (filtered.length === 0) {
@@ -1949,6 +2131,7 @@
         var checked = Boolean(STATE.bankSelectedIds[q.id]);
         var mastery = (q.stats && q.stats.mastery) || 0;
         var isRevealed = !STATE.bankStudyMode || Boolean(STATE.bankRevealedIds[q.id]);
+        var isExpanded = !STATE.bankStudyMode && Boolean(STATE.bankExpandedIds[q.id]);
 
         var optsPreviewHtml = '';
         if (STATE.bankStudyMode && Array.isArray(q.options) && q.options.length > 0) {
@@ -1960,6 +2143,7 @@
         }
 
         var answerBlockHtml = '';
+        var detailDrawerHtml = '';
         if (STATE.bankStudyMode) {
           if (!isRevealed) {
             answerBlockHtml =
@@ -1975,11 +2159,12 @@
         } else {
           answerBlockHtml =
             '<div class="question-row-answer">答案：<strong>' + escapeHtml(formatAnswerDisplay(q)) + '</strong>' +
-            (q.explanation ? ' | 解析：' + escapeHtml(q.explanation) : '') + '</div>';
+            (q.explanation ? ' ｜ 含解析' : '') + '</div>';
+          detailDrawerHtml = '<div class="question-detail-drawer">' + renderQuestionDetailHtml(q) + '</div>';
         }
 
         listHtml +=
-          '<div class="question-row">' +
+          '<div class="question-row' + (!STATE.bankStudyMode ? ' is-expandable' + (isExpanded ? ' is-expanded' : '') : '') + '" data-expand-id="' + escapeHtml(q.id) + '">' +
           '  <input type="checkbox" class="bank-row-cb" data-qid="' + escapeHtml(q.id) + '" style="margin-top:5px;"' + (checked ? ' checked' : '') + '>' +
           '  <div class="question-row-main">' +
           '    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">' +
@@ -1991,8 +2176,10 @@
           '    <div class="question-row-stem">' + escapeHtml(q.stem) + '</div>' +
           optsPreviewHtml +
           answerBlockHtml +
+          detailDrawerHtml +
           '  </div>' +
           '  <div class="question-row-actions">' +
+          (!STATE.bankStudyMode ? '<button type="button" class="btn btn-outline btn-sm row-expand-toggle" aria-expanded="' + (isExpanded ? 'true' : 'false') + '">' + (isExpanded ? '收起选项 ▴' : '查看选项 ▾') + '</button>' : '') +
           '    <button type="button" class="icon-btn bank-star-btn ' + (q.starred ? 'starred' : '') + '" data-qid="' + escapeHtml(q.id) + '" title="收藏">' + (q.starred ? '★' : '☆') + '</button>' +
           '    <button type="button" class="btn btn-outline btn-sm bank-edit-btn" data-qid="' + escapeHtml(q.id) + '">编辑</button>' +
           '    <button type="button" class="btn btn-danger btn-sm bank-del-btn" data-qid="' + escapeHtml(q.id) + '">删除</button>' +
@@ -2039,7 +2226,8 @@
           '<button type="button" class="btn btn-danger btn-sm" id="bankDelSubBtn">删除该科目</button>'
         : '') +
       '    </div>' +
-      '    <div style="display:flex;align-items:center;gap:8px;">' +
+      '    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">' +
+      (!STATE.bankStudyMode && filtered.length > 0 ? '<button type="button" class="btn btn-outline btn-sm" id="bankToggleAllBtn">' + (allBankExpanded ? '收起全部选项' : '展开全部选项') + '</button>' : '') +
       (filtered.length > 0 ? '<button type="button" class="btn btn-outline btn-sm" id="bankSelectAllBtn">全选/反选</button>' : '') +
       (selectedCount > 0 ? '<button type="button" class="btn btn-danger btn-sm" id="bankBulkDelBtn">批量删除 (' + selectedCount + ')</button>' : '') +
       '    </div>' +
@@ -2051,19 +2239,23 @@
       STATE.bankSubjectId = e.target.value;
       STATE.bankTag = 'all';
       STATE.bankSelectedIds = {};
+      STATE.bankExpandedIds = {};
       renderBank(container);
     };
     $('bankTagSelect').onchange = function (e) {
       STATE.bankTag = e.target.value;
       STATE.bankSelectedIds = {};
+      STATE.bankExpandedIds = {};
       renderBank(container);
     };
     $('bankTypeSelect').onchange = function (e) {
       STATE.bankType = e.target.value;
+      STATE.bankExpandedIds = {};
       renderBank(container);
     };
     $('bankMasterySelect').onchange = function (e) {
       STATE.bankMastery = e.target.value;
+      STATE.bankExpandedIds = {};
       renderBank(container);
     };
     $('bankSearchInput').oninput = function (e) {
@@ -2077,6 +2269,7 @@
       studyModeBtn.onclick = function () {
         STATE.bankStudyMode = !STATE.bankStudyMode;
         STATE.bankRevealedIds = {};
+        STATE.bankExpandedIds = {};
         renderBank(container);
       };
     }
@@ -2182,6 +2375,10 @@
         });
       };
     });
+
+    if (!STATE.bankStudyMode) {
+      bindExpandableRowToggle(container, STATE.bankExpandedIds, 'bankToggleAllBtn', '.question-row.is-expandable');
+    }
   }
 
   function openSubjectModal(existing) {
@@ -2892,6 +3089,9 @@
       list.sort(function (a, b) { return (b.stats.wrong || 0) - (a.stats.wrong || 0); });
     }
 
+    var allMistakesExpanded = list.length > 0 && list.every(function (q) {
+      return Boolean(STATE.mistakesExpandedIds[q.id]);
+    });
     var cardsHtml = '';
     if (list.length === 0) {
       cardsHtml =
@@ -2902,8 +3102,9 @@
     } else {
       cardsHtml = '<div class="question-list">';
       list.forEach(function (q) {
+        var isExpanded = Boolean(STATE.mistakesExpandedIds[q.id]);
         cardsHtml +=
-          '<div class="question-row">' +
+          '<div class="question-row is-expandable' + (isExpanded ? ' is-expanded' : '') + '" data-expand-id="' + escapeHtml(q.id) + '">' +
           '  <div class="question-row-main">' +
           '    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">' +
           '      <span class="badge badge-info">' + escapeHtml(Parser.TYPE_LABELS[q.type] || q.type) + '</span>' +
@@ -2912,9 +3113,11 @@
           '    </div>' +
           '    <div class="question-row-stem">' + escapeHtml(q.stem) + '</div>' +
           '    <div class="question-row-answer">参考答案：<strong style="color:var(--success)">' + escapeHtml(formatAnswerDisplay(q)) + '</strong>' +
-          (q.explanation ? ' ｜ 解析：' + escapeHtml(q.explanation) : '') + '</div>' +
+          (q.explanation ? ' ｜ 含解析' : '') + '</div>' +
+          '    <div class="question-detail-drawer">' + renderQuestionDetailHtml(q) + '</div>' +
           '  </div>' +
           '  <div class="question-row-actions">' +
+          '    <button type="button" class="btn btn-outline btn-sm row-expand-toggle" aria-expanded="' + (isExpanded ? 'true' : 'false') + '">' + (isExpanded ? '收起选项 ▴' : '查看选项 ▾') + '</button>' +
           (STATE.mistakesTab === 'wrong'
             ? '<button type="button" class="btn btn-outline btn-sm clear-wrong-btn" data-qid="' + escapeHtml(q.id) + '">移出错题本</button>'
             : '<button type="button" class="btn btn-outline btn-sm unstar-btn" data-qid="' + escapeHtml(q.id) + '">取消收藏</button>') +
@@ -2939,7 +3142,10 @@
       '      <button type="button" class="tab-btn ' + (STATE.mistakesTab === 'wrong' ? 'active' : '') + '" data-mk-tab="wrong">错题本</button>' +
       '      <button type="button" class="tab-btn ' + (STATE.mistakesTab === 'starred' ? 'active' : '') + '" data-mk-tab="starred">我的收藏</button>' +
       '    </div>' +
-      '    <select class="select" id="mistakesSubSelect" style="width:auto;min-width:180px;">' + subOpts + '</select>' +
+      '    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">' +
+      (list.length > 0 ? '<button type="button" class="btn btn-outline btn-sm" id="mistakesToggleAllBtn">' + (allMistakesExpanded ? '收起全部选项' : '展开全部选项') + '</button>' : '') +
+      '      <select class="select" id="mistakesSubSelect" style="width:auto;min-width:180px;">' + subOpts + '</select>' +
+      '    </div>' +
       '  </div>' +
       '</div>' +
       cardsHtml;
@@ -2947,11 +3153,13 @@
     container.querySelectorAll('[data-mk-tab]').forEach(function (btn) {
       btn.onclick = function () {
         STATE.mistakesTab = btn.getAttribute('data-mk-tab');
+        STATE.mistakesExpandedIds = {};
         renderMistakes(container);
       };
     });
     $('mistakesSubSelect').onchange = function (e) {
       STATE.mistakesSubjectId = e.target.value;
+      STATE.mistakesExpandedIds = {};
       renderMistakes(container);
     };
     $('startMistakeQuizBtn').onclick = function () {
@@ -2977,6 +3185,8 @@
         toggleQuestionStar(btn.getAttribute('data-qid'));
       };
     });
+
+    bindExpandableRowToggle(container, STATE.mistakesExpandedIds, 'mistakesToggleAllBtn', '.question-row.is-expandable');
   }
 
   // =========================================================================
@@ -3221,6 +3431,9 @@
     STATE.practiceMapOpen = false;
     STATE.bankSelectedIds = {};
     STATE.bankRevealedIds = {};
+    STATE.bankExpandedIds = {};
+    STATE.summaryExpandedIds = {};
+    STATE.mistakesExpandedIds = {};
     STATE.importTargetSubjectId = '';
     STATE.bankSubjectId = 'all';
     STATE.bankTag = 'all';
