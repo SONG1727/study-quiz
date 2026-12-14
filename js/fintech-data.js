@@ -3,17 +3,17 @@
   var StudyApp = (root.StudyApp = root.StudyApp || {});
   StudyApp.BuiltinPacks = StudyApp.BuiltinPacks || [];
   StudyApp.BuiltinPacks.push({
-  "id": "fintech_ch1_8_v1",
-  "label": "金融科技（第1-8章）",
+  "id": "fintech_ch1_9_v1",
+  "label": "金融科技（第1-9章）",
   "subjects": [
     {
       "id": "sub_fintech",
       "name": "金融科技",
-      "description": "金融科技第一章至第八章完整题库（支持按章节标签筛选抽题）",
+      "description": "金融科技第一章至第九章完整题库（支持按章节标签筛选抽题）",
       "color": "#06b6d4",
       "icon": "💳",
       "createdAt": 1796395102177,
-      "updatedAt": 1796395103400
+      "updatedAt": 1797250354778
     }
   ],
   "questions": [
@@ -22214,6 +22214,2176 @@
         "mastery": 0
       },
       "createdAt": 1796395103387
+    },
+    {
+      "id": "q_fintech_ch9_1",
+      "subjectId": "sub_fintech",
+      "type": "single",
+      "stem": "金融科技风险成因中，（ ）理论指出互联性达到阈值后系统难以自我调整。",
+      "options": [
+        {
+          "key": "A",
+          "text": "正反馈理论"
+        },
+        {
+          "key": "B",
+          "text": "羊群效应"
+        },
+        {
+          "key": "C",
+          "text": "长尾效应"
+        },
+        {
+          "key": "D",
+          "text": "过度互联理论"
+        }
+      ],
+      "answer": [
+        "D"
+      ],
+      "explanation": "过度互联理论：后工业化时代网络和互联性的运作机制使得当互联性达到一定阈值时，系统就难以进行自我调整；正反馈是单向加强放大刺激。",
+      "tags": [
+        "第九章"
+      ],
+      "starred": false,
+      "stats": {
+        "attempts": 0,
+        "correct": 0,
+        "wrong": 0,
+        "lastPracticedAt": null,
+        "mastery": 0
+      },
+      "createdAt": 1797250354788
+    },
+    {
+      "id": "q_fintech_ch9_2",
+      "subjectId": "sub_fintech",
+      "type": "single",
+      "stem": "将科技运用于金融领域所产生的风险成因不包括（ ）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "网络效应"
+        },
+        {
+          "key": "B",
+          "text": "长尾效应"
+        },
+        {
+          "key": "C",
+          "text": "过度效应"
+        },
+        {
+          "key": "D",
+          "text": "羊群效应"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": "",
+      "tags": [
+        "第九章"
+      ],
+      "starred": false,
+      "stats": {
+        "attempts": 0,
+        "correct": 0,
+        "wrong": 0,
+        "lastPracticedAt": null,
+        "mastery": 0
+      },
+      "createdAt": 1797250354798
+    },
+    {
+      "id": "q_fintech_ch9_3",
+      "subjectId": "sub_fintech",
+      "type": "single",
+      "stem": "网上银行的战略风险主要包括哪些方面？",
+      "options": [
+        {
+          "key": "A",
+          "text": "战略竞争风险和战略应用风险"
+        },
+        {
+          "key": "B",
+          "text": "战略竞争风险和战略调整风险"
+        },
+        {
+          "key": "C",
+          "text": "战略调整风险和战略完成风险"
+        },
+        {
+          "key": "D",
+          "text": "战略调整风险和战略应用风险"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "网上银行的战略风险主要包括战略竞争风险和战略调整风险，分别指银行错误估计互联网对竞争的影响和错误估计互联网银行服务替代传统服务的程度。",
+      "tags": [
+        "第九章"
+      ],
+      "starred": false,
+      "stats": {
+        "attempts": 0,
+        "correct": 0,
+        "wrong": 0,
+        "lastPracticedAt": null,
+        "mastery": 0
+      },
+      "createdAt": 1797250354808
+    },
+    {
+      "id": "q_fintech_ch9_4",
+      "subjectId": "sub_fintech",
+      "type": "single",
+      "stem": "金融内部自循环（传统金融风险）的必要条件是（ ）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "内部人控制"
+        },
+        {
+          "key": "B",
+          "text": "“经济人”假设"
+        },
+        {
+          "key": "C",
+          "text": "经济环境的不确定性"
+        },
+        {
+          "key": "D",
+          "text": "社会分工与交易多元化"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": "",
+      "tags": [
+        "第九章"
+      ],
+      "starred": false,
+      "stats": {
+        "attempts": 0,
+        "correct": 0,
+        "wrong": 0,
+        "lastPracticedAt": null,
+        "mastery": 0
+      },
+      "createdAt": 1797250354818
+    },
+    {
+      "id": "q_fintech_ch9_5",
+      "subjectId": "sub_fintech",
+      "type": "single",
+      "stem": "金融内部自循环（传统金融风险）的产生基础是（ ）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "经济环境的不确定性"
+        },
+        {
+          "key": "B",
+          "text": "社会分工与交易多元化"
+        },
+        {
+          "key": "C",
+          "text": "“经济人”假设"
+        },
+        {
+          "key": "D",
+          "text": "内部人控制"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "",
+      "tags": [
+        "第九章"
+      ],
+      "starred": false,
+      "stats": {
+        "attempts": 0,
+        "correct": 0,
+        "wrong": 0,
+        "lastPracticedAt": null,
+        "mastery": 0
+      },
+      "createdAt": 1797250354828
+    },
+    {
+      "id": "q_fintech_ch9_6",
+      "subjectId": "sub_fintech",
+      "type": "single",
+      "stem": "以下哪项不属于传统金融风险？",
+      "options": [
+        {
+          "key": "A",
+          "text": "市场风险"
+        },
+        {
+          "key": "B",
+          "text": "声誉风险"
+        },
+        {
+          "key": "C",
+          "text": "网络效应风险"
+        },
+        {
+          "key": "D",
+          "text": "法律风险"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": "传统金融风险包括声誉风险、市场风险、法律风险、流动性风险、信用风险和操作风险。网络效应风险属于科技应用风险。",
+      "tags": [
+        "第九章"
+      ],
+      "starred": false,
+      "stats": {
+        "attempts": 0,
+        "correct": 0,
+        "wrong": 0,
+        "lastPracticedAt": null,
+        "mastery": 0
+      },
+      "createdAt": 1797250354838
+    },
+    {
+      "id": "q_fintech_ch9_7",
+      "subjectId": "sub_fintech",
+      "type": "single",
+      "stem": "下列关于市场风险的定义正确的是（ ）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "市场价格波动导致损失的风险"
+        },
+        {
+          "key": "B",
+          "text": "客户错误操作导致的风险"
+        },
+        {
+          "key": "C",
+          "text": "不能通过正常渠道迅速融资的风险"
+        },
+        {
+          "key": "D",
+          "text": "违反国家法律、法规的风险"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "市场风险指可能因为市场价格波动导致银行资产负债表内和表外头寸出现亏损的风险。",
+      "tags": [
+        "第九章"
+      ],
+      "starred": false,
+      "stats": {
+        "attempts": 0,
+        "correct": 0,
+        "wrong": 0,
+        "lastPracticedAt": null,
+        "mastery": 0
+      },
+      "createdAt": 1797250354848
+    },
+    {
+      "id": "q_fintech_ch9_8",
+      "subjectId": "sub_fintech",
+      "type": "single",
+      "stem": "金融科技风险的表述，正确的是（ ）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "没有改变传统金融风险，但是让风险更隐蔽复杂"
+        },
+        {
+          "key": "B",
+          "text": "传统风险全部消失，只有技术风险"
+        },
+        {
+          "key": "C",
+          "text": "完全颠覆传统金融风险类型"
+        },
+        {
+          "key": "D",
+          "text": "只会产生全新的科技类风险，不存在传统风险"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "金融科技并没有改变传统金融风险，而是使其更复杂、更隐蔽。",
+      "tags": [
+        "第九章"
+      ],
+      "starred": false,
+      "stats": {
+        "attempts": 0,
+        "correct": 0,
+        "wrong": 0,
+        "lastPracticedAt": null,
+        "mastery": 0
+      },
+      "createdAt": 1797250354858
+    },
+    {
+      "id": "q_fintech_ch9_9",
+      "subjectId": "sub_fintech",
+      "type": "single",
+      "stem": "以下哪项不是金融科技风险的特点？",
+      "options": [
+        {
+          "key": "A",
+          "text": "金融科技企业的业务模式更加简单"
+        },
+        {
+          "key": "B",
+          "text": "潜在的系统性风险更加复杂"
+        },
+        {
+          "key": "C",
+          "text": "金融科技提高资源配置效率、降低风险集中度"
+        },
+        {
+          "key": "D",
+          "text": "金融科技并没有改变金融业务的风险属性"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "金融科技风险的特点包括：仍存在传统风险、提高效率和风险管理能力、潜在系统性风险更复杂。金融科技企业的业务模式并非更加简单。",
+      "tags": [
+        "第九章"
+      ],
+      "starred": false,
+      "stats": {
+        "attempts": 0,
+        "correct": 0,
+        "wrong": 0,
+        "lastPracticedAt": null,
+        "mastery": 0
+      },
+      "createdAt": 1797250354868
+    },
+    {
+      "id": "q_fintech_ch9_10",
+      "subjectId": "sub_fintech",
+      "type": "single",
+      "stem": "金融内部自循环（传统金融风险）的产生前提是（ ）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "经济环境的不确定性"
+        },
+        {
+          "key": "B",
+          "text": "内部人控制"
+        },
+        {
+          "key": "C",
+          "text": "社会分工与交易多元化"
+        },
+        {
+          "key": "D",
+          "text": "“经济人”假设"
+        }
+      ],
+      "answer": [
+        "D"
+      ],
+      "explanation": "",
+      "tags": [
+        "第九章"
+      ],
+      "starred": false,
+      "stats": {
+        "attempts": 0,
+        "correct": 0,
+        "wrong": 0,
+        "lastPracticedAt": null,
+        "mastery": 0
+      },
+      "createdAt": 1797250354878
+    },
+    {
+      "id": "q_fintech_ch9_11",
+      "subjectId": "sub_fintech",
+      "type": "single",
+      "stem": "下列关于金融科技风险的定义正确的是（ ）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "金融科技在发展过程中由风险因素引起的风险事故导致了风险损失的可能性。"
+        },
+        {
+          "key": "B",
+          "text": "新兴金融业务的风险与新技术结合产生的特有风险。"
+        },
+        {
+          "key": "C",
+          "text": "金融科技提高资源配置效率带来的风险。"
+        },
+        {
+          "key": "D",
+          "text": "金融科技企业面临的系统性风险。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "金融科技风险指金融科技在发展过程中由风险因素引起的风险事故导致了风险损失，产生了损失的可能性。",
+      "tags": [
+        "第九章"
+      ],
+      "starred": false,
+      "stats": {
+        "attempts": 0,
+        "correct": 0,
+        "wrong": 0,
+        "lastPracticedAt": null,
+        "mastery": 0
+      },
+      "createdAt": 1797250354888
+    },
+    {
+      "id": "q_fintech_ch9_12",
+      "subjectId": "sub_fintech",
+      "type": "single",
+      "stem": "关于操作风险描述错误的是（ ）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "顺周期性"
+        },
+        {
+          "key": "B",
+          "text": "难以度量"
+        },
+        {
+          "key": "C",
+          "text": "覆盖范围广"
+        },
+        {
+          "key": "D",
+          "text": "以内生性风险为主"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "顺周期性属于流动性风险特点；操作风险特点：难以度量、覆盖范围广、以内生性风险为主。",
+      "tags": [
+        "第九章"
+      ],
+      "starred": false,
+      "stats": {
+        "attempts": 0,
+        "correct": 0,
+        "wrong": 0,
+        "lastPracticedAt": null,
+        "mastery": 0
+      },
+      "createdAt": 1797250354898
+    },
+    {
+      "id": "q_fintech_ch9_13",
+      "subjectId": "sub_fintech",
+      "type": "single",
+      "stem": "下列属于金融科技背景下网上银行的声誉风险直接表现是什么？",
+      "options": [
+        {
+          "key": "A",
+          "text": "客户流失"
+        },
+        {
+          "key": "B",
+          "text": "产品劣势"
+        },
+        {
+          "key": "C",
+          "text": "法律制裁"
+        },
+        {
+          "key": "D",
+          "text": "利率和汇率变化"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "声誉风险的直接表现是：外界对银行的未经证实的负面消息导致客户流失、收入减少或被拖入费用高昂的诉讼。",
+      "tags": [
+        "第九章"
+      ],
+      "starred": false,
+      "stats": {
+        "attempts": 0,
+        "correct": 0,
+        "wrong": 0,
+        "lastPracticedAt": null,
+        "mastery": 0
+      },
+      "createdAt": 1797250354908
+    },
+    {
+      "id": "q_fintech_ch9_14",
+      "subjectId": "sub_fintech",
+      "type": "single",
+      "stem": "金融内部自循环（传统金融风险）的直接条件是（ ）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "社会分工与交易多元化"
+        },
+        {
+          "key": "B",
+          "text": "内部人控制"
+        },
+        {
+          "key": "C",
+          "text": "经济环境的不确定性"
+        },
+        {
+          "key": "D",
+          "text": "“经济人”假设"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "",
+      "tags": [
+        "第九章"
+      ],
+      "starred": false,
+      "stats": {
+        "attempts": 0,
+        "correct": 0,
+        "wrong": 0,
+        "lastPracticedAt": null,
+        "mastery": 0
+      },
+      "createdAt": 1797250354918
+    },
+    {
+      "id": "q_fintech_ch9_15",
+      "subjectId": "sub_fintech",
+      "type": "single",
+      "stem": "网上银行风险中最突出的操作风险是什么？",
+      "options": [
+        {
+          "key": "A",
+          "text": "法律风险"
+        },
+        {
+          "key": "B",
+          "text": "安全性风险"
+        },
+        {
+          "key": "C",
+          "text": "外部攻击"
+        },
+        {
+          "key": "D",
+          "text": "客户错误操作"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "所有的产品和服务都存在操作风险。操作风险受内部控制、信息系统、雇员忠诚度和运行程序的影响。技术应用能够以多种方式产生操作风险。其中，安全性风险是最突出的，因为银行的系统或产品可能会受到外部或内部的攻击。",
+      "tags": [
+        "第九章"
+      ],
+      "starred": false,
+      "stats": {
+        "attempts": 0,
+        "correct": 0,
+        "wrong": 0,
+        "lastPracticedAt": null,
+        "mastery": 0
+      },
+      "createdAt": 1797250354928
+    },
+    {
+      "id": "q_fintech_ch9_16",
+      "subjectId": "sub_fintech",
+      "type": "single",
+      "stem": "关于声誉风险描述错误的是（ ）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "具有顺周期性"
+        },
+        {
+          "key": "B",
+          "text": "监管机构和媒体起到重要作用"
+        },
+        {
+          "key": "C",
+          "text": "其他各类风险极易转化为声誉风险"
+        },
+        {
+          "key": "D",
+          "text": "难以事先防控"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "顺周期性是流动性风险特点；声誉风险：难以事先防控，其他风险极易转化，监管与媒体作用大。",
+      "tags": [
+        "第九章"
+      ],
+      "starred": false,
+      "stats": {
+        "attempts": 0,
+        "correct": 0,
+        "wrong": 0,
+        "lastPracticedAt": null,
+        "mastery": 0
+      },
+      "createdAt": 1797250354938
+    },
+    {
+      "id": "q_fintech_ch9_17",
+      "subjectId": "sub_fintech",
+      "type": "single",
+      "stem": "关于信用风险描述错误的是（ ）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "以内生性风险为主"
+        },
+        {
+          "key": "B",
+          "text": "风险敞口不确定"
+        },
+        {
+          "key": "C",
+          "text": "信用悖论现象"
+        },
+        {
+          "key": "D",
+          "text": "数据获取困难"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "“以内生性风险为主”属于操作风险特点；信用风险特点：信用风险数据获取困难、信用悖论现象、风险敞口的不确定性。",
+      "tags": [
+        "第九章"
+      ],
+      "starred": false,
+      "stats": {
+        "attempts": 0,
+        "correct": 0,
+        "wrong": 0,
+        "lastPracticedAt": null,
+        "mastery": 0
+      },
+      "createdAt": 1797250354948
+    },
+    {
+      "id": "q_fintech_ch9_18",
+      "subjectId": "sub_fintech",
+      "type": "single",
+      "stem": "下列不属于第三方支付机构的业务操作风险的是（ ）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "网络病毒入侵风险"
+        },
+        {
+          "key": "B",
+          "text": "资金的非法转移风险"
+        },
+        {
+          "key": "C",
+          "text": "资金的非法提取风险"
+        },
+        {
+          "key": "D",
+          "text": "沉淀资金的非法使用风险"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": "第三方支付机构的业务操作风险具体是指洗钱情况，可以分为如下几类：一是资金的非法转移风险；二是资金的恶意套现风险；三是沉淀资金的非法使用风险；四是资金的跨境支付风险；五是网络病毒入侵风险。",
+      "tags": [
+        "第九章"
+      ],
+      "starred": false,
+      "stats": {
+        "attempts": 0,
+        "correct": 0,
+        "wrong": 0,
+        "lastPracticedAt": null,
+        "mastery": 0
+      },
+      "createdAt": 1797250354958
+    },
+    {
+      "id": "q_fintech_ch9_19",
+      "subjectId": "sub_fintech",
+      "type": "single",
+      "stem": "金融科技风险成因中的“长尾效应”指的是什么？",
+      "options": [
+        {
+          "key": "A",
+          "text": "金融科技的服务群体有大量长尾用户，他们风险承受能力差，导致风险的扩散。"
+        },
+        {
+          "key": "B",
+          "text": "金融科技的服务群体有大量长尾用户，他们风险承受能力差，增加了风险的传染性。"
+        },
+        {
+          "key": "C",
+          "text": "金融科技的服务群体有大量长尾用户，他们风险承受能力差，面临网络风险更为严峻。"
+        },
+        {
+          "key": "D",
+          "text": "金融科技的服务群体有大量长尾用户，他们风险承受能力差，易引起系统性风险。"
+        }
+      ],
+      "answer": [
+        "D"
+      ],
+      "explanation": "长尾效应指金融科技的服务群体有大量长尾用户，他们风险承受能力差，没有风险缓冲，易引起系统性风险。",
+      "tags": [
+        "第九章"
+      ],
+      "starred": false,
+      "stats": {
+        "attempts": 0,
+        "correct": 0,
+        "wrong": 0,
+        "lastPracticedAt": null,
+        "mastery": 0
+      },
+      "createdAt": 1797250354968
+    },
+    {
+      "id": "q_fintech_ch9_20",
+      "subjectId": "sub_fintech",
+      "type": "single",
+      "stem": "（ ）会增加风险的传染性。",
+      "options": [
+        {
+          "key": "A",
+          "text": "长尾效应"
+        },
+        {
+          "key": "B",
+          "text": "声誉效应"
+        },
+        {
+          "key": "C",
+          "text": "羊群效应"
+        },
+        {
+          "key": "D",
+          "text": "网络效应"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": "",
+      "tags": [
+        "第九章"
+      ],
+      "starred": false,
+      "stats": {
+        "attempts": 0,
+        "correct": 0,
+        "wrong": 0,
+        "lastPracticedAt": null,
+        "mastery": 0
+      },
+      "createdAt": 1797250354978
+    },
+    {
+      "id": "q_fintech_ch9_21",
+      "subjectId": "sub_fintech",
+      "type": "single",
+      "stem": "关于流动性风险描述错误的是（ ）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "扩散性"
+        },
+        {
+          "key": "B",
+          "text": "顺周期性"
+        },
+        {
+          "key": "C",
+          "text": "以内生性风险为主"
+        },
+        {
+          "key": "D",
+          "text": "可控性"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "explanation": "流动性风险特点：可控性、顺周期性、扩散性。",
+      "tags": [
+        "第九章"
+      ],
+      "starred": false,
+      "stats": {
+        "attempts": 0,
+        "correct": 0,
+        "wrong": 0,
+        "lastPracticedAt": null,
+        "mastery": 0
+      },
+      "createdAt": 1797250354988
+    },
+    {
+      "id": "q_fintech_ch9_22",
+      "subjectId": "sub_fintech",
+      "type": "single",
+      "stem": "以下哪项不是网上银行操作风险防范的措施？",
+      "options": [
+        {
+          "key": "A",
+          "text": "增加银行资本金"
+        },
+        {
+          "key": "B",
+          "text": "加强信息系统管理工作"
+        },
+        {
+          "key": "C",
+          "text": "对技术外包进行评估和监控"
+        },
+        {
+          "key": "D",
+          "text": "制定业务规章制度和措施"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "网上银行操作风险防范的主要措施包括制定业务规章制度、加强信息系统管理、对技术外包进行评估和监控等，增加银行资本金不是直接的操作风险防范措施。",
+      "tags": [
+        "第九章"
+      ],
+      "starred": false,
+      "stats": {
+        "attempts": 0,
+        "correct": 0,
+        "wrong": 0,
+        "lastPracticedAt": null,
+        "mastery": 0
+      },
+      "createdAt": 1797250354998
+    },
+    {
+      "id": "q_fintech_ch9_23",
+      "subjectId": "sub_fintech",
+      "type": "single",
+      "stem": "从技术风险角度，（ ）会导致手机银行存风险。",
+      "options": [
+        {
+          "key": "A",
+          "text": "客户操作失误"
+        },
+        {
+          "key": "B",
+          "text": "病毒的入侵"
+        },
+        {
+          "key": "C",
+          "text": "银行声誉受损"
+        },
+        {
+          "key": "D",
+          "text": "内部人员管理不当"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "手机银行的技术风险主要体现在设备运营和网络故障上，容易产生更多的技术故障，如病毒入侵、网络业务崩塌、信息数据修改与盗取等。",
+      "tags": [
+        "第九章"
+      ],
+      "starred": false,
+      "stats": {
+        "attempts": 0,
+        "correct": 0,
+        "wrong": 0,
+        "lastPracticedAt": null,
+        "mastery": 0
+      },
+      "createdAt": 1797250355008
+    },
+    {
+      "id": "q_fintech_ch9_24",
+      "subjectId": "sub_fintech",
+      "type": "single",
+      "stem": "开放银行风险敞口增大的内容不包括以下哪项？",
+      "options": [
+        {
+          "key": "A",
+          "text": "信息和系统安全风险敞口"
+        },
+        {
+          "key": "B",
+          "text": "客户流失风险"
+        },
+        {
+          "key": "C",
+          "text": "洗钱和欺诈风险敞口"
+        },
+        {
+          "key": "D",
+          "text": "行业风险"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "开放银行面临的主要风险包括信息和系统安全风险敞口、洗钱和欺诈风险敞口以及行业风险。客户流失风险不是开放银行特有的主要风险。",
+      "tags": [
+        "第九章"
+      ],
+      "starred": false,
+      "stats": {
+        "attempts": 0,
+        "correct": 0,
+        "wrong": 0,
+        "lastPracticedAt": null,
+        "mastery": 0
+      },
+      "createdAt": 1797250355018
+    },
+    {
+      "id": "q_fintech_ch9_25",
+      "subjectId": "sub_fintech",
+      "type": "multiple",
+      "stem": "经济环境不确定指金融机构在经济活动中面临的宏观现实状况的不确定性，具体表现为（ ）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "资源的稀缺性"
+        },
+        {
+          "key": "B",
+          "text": "科技发展的先进性和难以预期性。"
+        },
+        {
+          "key": "C",
+          "text": "金融科技风险的益突出"
+        },
+        {
+          "key": "D",
+          "text": "金融领域与实体经济领域的分离"
+        }
+      ],
+      "answer": [
+        "A",
+        "B",
+        "D"
+      ],
+      "explanation": "经济环境不确定指金融机构在经济活动中面临的宏观现实状况的不确定性，具体表现为：资源的稀缺性、金融领域与实体经济领域的分离、科技发展的先进性和无法预期性。",
+      "tags": [
+        "第九章"
+      ],
+      "starred": false,
+      "stats": {
+        "attempts": 0,
+        "correct": 0,
+        "wrong": 0,
+        "lastPracticedAt": null,
+        "mastery": 0
+      },
+      "createdAt": 1797250355028
+    },
+    {
+      "id": "q_fintech_ch9_26",
+      "subjectId": "sub_fintech",
+      "type": "multiple",
+      "stem": "下列关于网上银行定义及理解正确的是（ ）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "是银行服务的内涵"
+        },
+        {
+          "key": "B",
+          "text": "是银行服务的场所"
+        },
+        {
+          "key": "C",
+          "text": "是银行提供服务的载体"
+        },
+        {
+          "key": "D",
+          "text": "是借助因特网作为传输渠道向客户提供银行服务的方式。"
+        }
+      ],
+      "answer": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "explanation": "",
+      "tags": [
+        "第九章"
+      ],
+      "starred": false,
+      "stats": {
+        "attempts": 0,
+        "correct": 0,
+        "wrong": 0,
+        "lastPracticedAt": null,
+        "mastery": 0
+      },
+      "createdAt": 1797250355038
+    },
+    {
+      "id": "q_fintech_ch9_27",
+      "subjectId": "sub_fintech",
+      "type": "multiple",
+      "stem": "网上银行的法律风险来源有哪些？",
+      "options": [
+        {
+          "key": "A",
+          "text": "当把技术应用于自动贷款决策时，程序未经充分的检测"
+        },
+        {
+          "key": "B",
+          "text": "银行向外方披露了本应保密的信息。"
+        },
+        {
+          "key": "C",
+          "text": "银行未按要求披露信息"
+        },
+        {
+          "key": "D",
+          "text": "当把技术应用于自动贷款决策时，数据质量未经验证"
+        }
+      ],
+      "answer": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "explanation": "",
+      "tags": [
+        "第九章"
+      ],
+      "starred": false,
+      "stats": {
+        "attempts": 0,
+        "correct": 0,
+        "wrong": 0,
+        "lastPracticedAt": null,
+        "mastery": 0
+      },
+      "createdAt": 1797250355048
+    },
+    {
+      "id": "q_fintech_ch9_28",
+      "subjectId": "sub_fintech",
+      "type": "multiple",
+      "stem": "开放银行数据共享风险的表现包括哪些？",
+      "options": [
+        {
+          "key": "A",
+          "text": "客户信息泄露风险增加"
+        },
+        {
+          "key": "B",
+          "text": "数据割裂现象严重"
+        },
+        {
+          "key": "C",
+          "text": "商业银行逐步“后台化”"
+        },
+        {
+          "key": "D",
+          "text": "银行开放互联"
+        }
+      ],
+      "answer": [
+        "B",
+        "C"
+      ],
+      "explanation": "开放银行数据共享风险主要表现在：数据割裂现象严重，商业银行逐步“后台化”等。",
+      "tags": [
+        "第九章"
+      ],
+      "starred": false,
+      "stats": {
+        "attempts": 0,
+        "correct": 0,
+        "wrong": 0,
+        "lastPracticedAt": null,
+        "mastery": 0
+      },
+      "createdAt": 1797250355058
+    },
+    {
+      "id": "q_fintech_ch9_29",
+      "subjectId": "sub_fintech",
+      "type": "multiple",
+      "stem": "开放银行面临的风险敞口增大包括（ ）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "洗钱和欺诈风险敞口增大"
+        },
+        {
+          "key": "B",
+          "text": "信用风险敞口增大"
+        },
+        {
+          "key": "C",
+          "text": "信息和系统安全风险敞口增大"
+        },
+        {
+          "key": "D",
+          "text": "市场风险敞口增大"
+        }
+      ],
+      "answer": [
+        "A",
+        "C"
+      ],
+      "explanation": "开放银行面临的风险敞口包括信息和系统安全风险、洗钱和欺诈风险以及行业风险。",
+      "tags": [
+        "第九章"
+      ],
+      "starred": false,
+      "stats": {
+        "attempts": 0,
+        "correct": 0,
+        "wrong": 0,
+        "lastPracticedAt": null,
+        "mastery": 0
+      },
+      "createdAt": 1797250355068
+    },
+    {
+      "id": "q_fintech_ch9_30",
+      "subjectId": "sub_fintech",
+      "type": "multiple",
+      "stem": "下列属于第三方支付平台面临的主要风险的是（ ）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "资金沉淀风险"
+        },
+        {
+          "key": "B",
+          "text": "技术风险"
+        },
+        {
+          "key": "C",
+          "text": "信用风险"
+        },
+        {
+          "key": "D",
+          "text": "信息安全风险"
+        }
+      ],
+      "answer": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "explanation": "第三方支付平台面临的主要风险包括信用风险、信息安全风险、资金沉淀风险、技术风险和业务操作风险。",
+      "tags": [
+        "第九章"
+      ],
+      "starred": false,
+      "stats": {
+        "attempts": 0,
+        "correct": 0,
+        "wrong": 0,
+        "lastPracticedAt": null,
+        "mastery": 0
+      },
+      "createdAt": 1797250355078
+    },
+    {
+      "id": "q_fintech_ch9_31",
+      "subjectId": "sub_fintech",
+      "type": "multiple",
+      "stem": "手机银行操作风险形成的来源（ ）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "内部工作人员对系统掌握不足"
+        },
+        {
+          "key": "B",
+          "text": "内部安全维护管理缺位"
+        },
+        {
+          "key": "C",
+          "text": "普通用户安全防护意识不足"
+        },
+        {
+          "key": "D",
+          "text": "外部病毒入侵破坏网络"
+        }
+      ],
+      "answer": [
+        "A",
+        "B",
+        "C"
+      ],
+      "explanation": "病毒入侵属于技术风险。",
+      "tags": [
+        "第九章"
+      ],
+      "starred": false,
+      "stats": {
+        "attempts": 0,
+        "correct": 0,
+        "wrong": 0,
+        "lastPracticedAt": null,
+        "mastery": 0
+      },
+      "createdAt": 1797250355088
+    },
+    {
+      "id": "q_fintech_ch9_32",
+      "subjectId": "sub_fintech",
+      "type": "multiple",
+      "stem": "开放银行数据共享风险的防范措施包括哪些？",
+      "options": [
+        {
+          "key": "A",
+          "text": "推动形成数据共享的技术应用标准"
+        },
+        {
+          "key": "B",
+          "text": "通过沙盒测试支持价值创造"
+        },
+        {
+          "key": "C",
+          "text": "明确金融数据的监管机构"
+        },
+        {
+          "key": "D",
+          "text": "限制银行与第三方机构的合作"
+        }
+      ],
+      "answer": [
+        "A",
+        "B",
+        "C"
+      ],
+      "explanation": "开放银行数据共享风险的防范措施包括明确金融数据的监管机构、通过沙盒测试支持价值创造、推动形成数据共享的技术应用标准。",
+      "tags": [
+        "第九章"
+      ],
+      "starred": false,
+      "stats": {
+        "attempts": 0,
+        "correct": 0,
+        "wrong": 0,
+        "lastPracticedAt": null,
+        "mastery": 0
+      },
+      "createdAt": 1797250355098
+    },
+    {
+      "id": "q_fintech_ch9_33",
+      "subjectId": "sub_fintech",
+      "type": "multiple",
+      "stem": "金融科技风险成因包括哪些方面？",
+      "options": [
+        {
+          "key": "A",
+          "text": "非系统性风险"
+        },
+        {
+          "key": "B",
+          "text": "金融内部自循环"
+        },
+        {
+          "key": "C",
+          "text": "系统性风险"
+        },
+        {
+          "key": "D",
+          "text": "科技应用风险"
+        }
+      ],
+      "answer": [
+        "B",
+        "C",
+        "D"
+      ],
+      "explanation": "",
+      "tags": [
+        "第九章"
+      ],
+      "starred": false,
+      "stats": {
+        "attempts": 0,
+        "correct": 0,
+        "wrong": 0,
+        "lastPracticedAt": null,
+        "mastery": 0
+      },
+      "createdAt": 1797250355108
+    },
+    {
+      "id": "q_fintech_ch9_34",
+      "subjectId": "sub_fintech",
+      "type": "multiple",
+      "stem": "网上银行的法律风险防范措施包括哪些？",
+      "options": [
+        {
+          "key": "A",
+          "text": "加强反洗钱工作"
+        },
+        {
+          "key": "B",
+          "text": "制定业务应急计划"
+        },
+        {
+          "key": "C",
+          "text": "严格遵守经营地的金融法规"
+        },
+        {
+          "key": "D",
+          "text": "严格界定权利义务关系"
+        }
+      ],
+      "answer": [
+        "A",
+        "C",
+        "D"
+      ],
+      "explanation": "网上银行的法律风险防范措施包括：遵守经营地的金融法规，严格界定权利义务关系，加强反洗钱工作。制定业务应急计划主要是针对操作风险的防范措施。",
+      "tags": [
+        "第九章"
+      ],
+      "starred": false,
+      "stats": {
+        "attempts": 0,
+        "correct": 0,
+        "wrong": 0,
+        "lastPracticedAt": null,
+        "mastery": 0
+      },
+      "createdAt": 1797250355118
+    },
+    {
+      "id": "q_fintech_ch9_35",
+      "subjectId": "sub_fintech",
+      "type": "multiple",
+      "stem": "导致手机银行存在风险的原因有哪些？",
+      "options": [
+        {
+          "key": "A",
+          "text": "网络业务崩塌"
+        },
+        {
+          "key": "B",
+          "text": "病毒入侵"
+        },
+        {
+          "key": "C",
+          "text": "信息数据修改与盗取"
+        },
+        {
+          "key": "D",
+          "text": "资金的沉淀"
+        }
+      ],
+      "answer": [
+        "A",
+        "B",
+        "C"
+      ],
+      "explanation": "病毒的入侵、手机银行网络业务的崩塌、信息数据的修改与盗取都会导致手机银行存在风险。",
+      "tags": [
+        "第九章"
+      ],
+      "starred": false,
+      "stats": {
+        "attempts": 0,
+        "correct": 0,
+        "wrong": 0,
+        "lastPracticedAt": null,
+        "mastery": 0
+      },
+      "createdAt": 1797250355128
+    },
+    {
+      "id": "q_fintech_ch9_36",
+      "subjectId": "sub_fintech",
+      "type": "multiple",
+      "stem": "传统金融风险包括哪些？",
+      "options": [
+        {
+          "key": "A",
+          "text": "声誉风险"
+        },
+        {
+          "key": "B",
+          "text": "流动性风险"
+        },
+        {
+          "key": "C",
+          "text": "法律风险"
+        },
+        {
+          "key": "D",
+          "text": "市场风险"
+        }
+      ],
+      "answer": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "explanation": "传统金融风险包括声誉风险、市场风险、法律风险、流动性风险，以及信用风险和操作风险等。",
+      "tags": [
+        "第九章"
+      ],
+      "starred": false,
+      "stats": {
+        "attempts": 0,
+        "correct": 0,
+        "wrong": 0,
+        "lastPracticedAt": null,
+        "mastery": 0
+      },
+      "createdAt": 1797250355138
+    },
+    {
+      "id": "q_fintech_ch9_37",
+      "subjectId": "sub_fintech",
+      "type": "boolean",
+      "stem": "“长尾效应”会增加金融科技风险的传染性；“羊群效应”带来大量低风险承受长尾用户，易触发系统性风险。",
+      "options": [
+        {
+          "key": "A",
+          "text": "正确"
+        },
+        {
+          "key": "B",
+          "text": "错误"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "概念颠倒：长尾效应：大量长尾用户风险承受差；羊群效应：增加风险传染性。",
+      "tags": [
+        "第九章"
+      ],
+      "starred": false,
+      "stats": {
+        "attempts": 0,
+        "correct": 0,
+        "wrong": 0,
+        "lastPracticedAt": null,
+        "mastery": 0
+      },
+      "createdAt": 1797250355148
+    },
+    {
+      "id": "q_fintech_ch9_38",
+      "subjectId": "sub_fintech",
+      "type": "boolean",
+      "stem": "金融科技风险仅来源于传统金融业务的风险与新技术和金融结合产生的特有风险。",
+      "options": [
+        {
+          "key": "A",
+          "text": "正确"
+        },
+        {
+          "key": "B",
+          "text": "错误"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "金融科技风险主要来源于传统金融业务的风险与新技术和金融结合产生的特有风险，而不仅仅是后者。",
+      "tags": [
+        "第九章"
+      ],
+      "starred": false,
+      "stats": {
+        "attempts": 0,
+        "correct": 0,
+        "wrong": 0,
+        "lastPracticedAt": null,
+        "mastery": 0
+      },
+      "createdAt": 1797250355158
+    },
+    {
+      "id": "q_fintech_ch9_39",
+      "subjectId": "sub_fintech",
+      "type": "boolean",
+      "stem": "风险损失指故意、预期、计划内发生，可以用货币衡量的利益减少。",
+      "options": [
+        {
+          "key": "A",
+          "text": "正确"
+        },
+        {
+          "key": "B",
+          "text": "错误"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "风险损失定义：非故意、非预期、非计划的利益减少，且可以货币计量。",
+      "tags": [
+        "第九章"
+      ],
+      "starred": false,
+      "stats": {
+        "attempts": 0,
+        "correct": 0,
+        "wrong": 0,
+        "lastPracticedAt": null,
+        "mastery": 0
+      },
+      "createdAt": 1797250355168
+    },
+    {
+      "id": "q_fintech_ch9_40",
+      "subjectId": "sub_fintech",
+      "type": "boolean",
+      "stem": "金融科技改变了金融业务的风险属性。",
+      "options": [
+        {
+          "key": "A",
+          "text": "正确"
+        },
+        {
+          "key": "B",
+          "text": "错误"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "",
+      "tags": [
+        "第九章"
+      ],
+      "starred": false,
+      "stats": {
+        "attempts": 0,
+        "correct": 0,
+        "wrong": 0,
+        "lastPracticedAt": null,
+        "mastery": 0
+      },
+      "createdAt": 1797250355178
+    },
+    {
+      "id": "q_fintech_ch9_41",
+      "subjectId": "sub_fintech",
+      "type": "boolean",
+      "stem": "金融智能化时代，技术成为决定业务模式的关键要素。",
+      "options": [
+        {
+          "key": "A",
+          "text": "正确"
+        },
+        {
+          "key": "B",
+          "text": "错误"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "",
+      "tags": [
+        "第九章"
+      ],
+      "starred": false,
+      "stats": {
+        "attempts": 0,
+        "correct": 0,
+        "wrong": 0,
+        "lastPracticedAt": null,
+        "mastery": 0
+      },
+      "createdAt": 1797250355188
+    },
+    {
+      "id": "q_fintech_ch9_42",
+      "subjectId": "sub_fintech",
+      "type": "boolean",
+      "stem": "金融科技风险主要来源于传统金融业务的风险与新技术和金融结合产生的特有风险。",
+      "options": [
+        {
+          "key": "A",
+          "text": "正确"
+        },
+        {
+          "key": "B",
+          "text": "错误"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "",
+      "tags": [
+        "第九章"
+      ],
+      "starred": false,
+      "stats": {
+        "attempts": 0,
+        "correct": 0,
+        "wrong": 0,
+        "lastPracticedAt": null,
+        "mastery": 0
+      },
+      "createdAt": 1797250355198
+    },
+    {
+      "id": "q_fintech_ch9_43",
+      "subjectId": "sub_fintech",
+      "type": "boolean",
+      "stem": "监管沙盒测试是防范开放银行数据共享风险的措施之一。",
+      "options": [
+        {
+          "key": "A",
+          "text": "正确"
+        },
+        {
+          "key": "B",
+          "text": "错误"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "防范措施第二条，可由银行和金融科技企业联合申请监管沙盒测试。",
+      "tags": [
+        "第九章"
+      ],
+      "starred": false,
+      "stats": {
+        "attempts": 0,
+        "correct": 0,
+        "wrong": 0,
+        "lastPracticedAt": null,
+        "mastery": 0
+      },
+      "createdAt": 1797250355208
+    },
+    {
+      "id": "q_fintech_ch9_44",
+      "subjectId": "sub_fintech",
+      "type": "boolean",
+      "stem": "网上银行的声誉风险主要表现为外界对银行的未经证实的负面消息导致客户流失、收入减少或被拖入费用高昂的诉讼。",
+      "options": [
+        {
+          "key": "A",
+          "text": "正确"
+        },
+        {
+          "key": "B",
+          "text": "错误"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "",
+      "tags": [
+        "第九章"
+      ],
+      "starred": false,
+      "stats": {
+        "attempts": 0,
+        "correct": 0,
+        "wrong": 0,
+        "lastPracticedAt": null,
+        "mastery": 0
+      },
+      "createdAt": 1797250355218
+    },
+    {
+      "id": "q_fintech_ch9_45",
+      "subjectId": "sub_fintech",
+      "type": "boolean",
+      "stem": "金融科技的服务群体有大量长尾用户，他们风险承受能力强。",
+      "options": [
+        {
+          "key": "A",
+          "text": "正确"
+        },
+        {
+          "key": "B",
+          "text": "错误"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "",
+      "tags": [
+        "第九章"
+      ],
+      "starred": false,
+      "stats": {
+        "attempts": 0,
+        "correct": 0,
+        "wrong": 0,
+        "lastPracticedAt": null,
+        "mastery": 0
+      },
+      "createdAt": 1797250355228
+    },
+    {
+      "id": "q_fintech_ch9_46",
+      "subjectId": "sub_fintech",
+      "type": "boolean",
+      "stem": "金融科技会使风险的传染性更强、影响面更广且传播速度更快。",
+      "options": [
+        {
+          "key": "A",
+          "text": "正确"
+        },
+        {
+          "key": "B",
+          "text": "错误"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "金融科技在提供金融服务时往往涉及不同的市场、地区和产品，这会使风险的传染性更强、影响面更广且传播速度更快。",
+      "tags": [
+        "第九章"
+      ],
+      "starred": false,
+      "stats": {
+        "attempts": 0,
+        "correct": 0,
+        "wrong": 0,
+        "lastPracticedAt": null,
+        "mastery": 0
+      },
+      "createdAt": 1797250355238
+    },
+    {
+      "id": "q_fintech_ch9_47",
+      "subjectId": "sub_fintech",
+      "type": "boolean",
+      "stem": "开放银行模式下，商业银行与客户的直接联系被加强。",
+      "options": [
+        {
+          "key": "A",
+          "text": "正确"
+        },
+        {
+          "key": "B",
+          "text": "错误"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "在 API 开放银行的模式中，外部场景扮演了平台角色，商业银行与客户的直接联系被割裂，使商业银行逐步“后台化”。",
+      "tags": [
+        "第九章"
+      ],
+      "starred": false,
+      "stats": {
+        "attempts": 0,
+        "correct": 0,
+        "wrong": 0,
+        "lastPracticedAt": null,
+        "mastery": 0
+      },
+      "createdAt": 1797250355248
+    },
+    {
+      "id": "q_fintech_ch9_48",
+      "subjectId": "sub_fintech",
+      "type": "boolean",
+      "stem": "商业银行与客户的间接联系被割裂，使商业银行沦落为提供资金、通道、数据的后台。",
+      "options": [
+        {
+          "key": "A",
+          "text": "正确"
+        },
+        {
+          "key": "B",
+          "text": "错误"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "商业银行与客户的直接联系被割裂，使商业银行沦落为提供资金、通道、数据的后台。",
+      "tags": [
+        "第九章"
+      ],
+      "starred": false,
+      "stats": {
+        "attempts": 0,
+        "correct": 0,
+        "wrong": 0,
+        "lastPracticedAt": null,
+        "mastery": 0
+      },
+      "createdAt": 1797250355258
+    },
+    {
+      "id": "q_fintech_ch9_49",
+      "subjectId": "sub_fintech",
+      "type": "boolean",
+      "stem": "金融科技的发展可以完全消除市场风险。",
+      "options": [
+        {
+          "key": "A",
+          "text": "正确"
+        },
+        {
+          "key": "B",
+          "text": "错误"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "市场风险指可能因为市场价格波动导致银行资产负债表内和表外头寸出现亏损的风险，金融科技的发展不能完全消除市场风险。",
+      "tags": [
+        "第九章"
+      ],
+      "starred": false,
+      "stats": {
+        "attempts": 0,
+        "correct": 0,
+        "wrong": 0,
+        "lastPracticedAt": null,
+        "mastery": 0
+      },
+      "createdAt": 1797250355268
+    },
+    {
+      "id": "q_fintech_ch9_50",
+      "subjectId": "sub_fintech",
+      "type": "boolean",
+      "stem": "手机银行的信誉风险不会导致用户流失。",
+      "options": [
+        {
+          "key": "A",
+          "text": "正确"
+        },
+        {
+          "key": "B",
+          "text": "错误"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "信誉风险会导致用户与银行之间缺乏足够的信任感，由此导致银行运作承载着更大的成本压力，并可能导致用户流失。",
+      "tags": [
+        "第九章"
+      ],
+      "starred": false,
+      "stats": {
+        "attempts": 0,
+        "correct": 0,
+        "wrong": 0,
+        "lastPracticedAt": null,
+        "mastery": 0
+      },
+      "createdAt": 1797250355278
+    },
+    {
+      "id": "q_fintech_ch9_51",
+      "subjectId": "sub_fintech",
+      "type": "boolean",
+      "stem": "金融科技提高了资源配置效率，因此金融科技在互联网业务经营的各个过程以及环节中的信息科技风险和操作性风险更加隐蔽。",
+      "options": [
+        {
+          "key": "A",
+          "text": "正确"
+        },
+        {
+          "key": "B",
+          "text": "错误"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "虽然金融科技提高了资源配置效率，但同时也带来了新的风险，如信息科技风险和操作性风险更加突出，潜在的系统性风险也更加复杂。",
+      "tags": [
+        "第九章"
+      ],
+      "starred": false,
+      "stats": {
+        "attempts": 0,
+        "correct": 0,
+        "wrong": 0,
+        "lastPracticedAt": null,
+        "mastery": 0
+      },
+      "createdAt": 1797250355288
+    },
+    {
+      "id": "q_fintech_ch9_52",
+      "subjectId": "sub_fintech",
+      "type": "boolean",
+      "stem": "声誉风险只能由银行自身业务缺陷产生，其他风险不会转化为声誉风险。",
+      "options": [
+        {
+          "key": "A",
+          "text": "正确"
+        },
+        {
+          "key": "B",
+          "text": "错误"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "声誉风险特点：其他各类风险极易转化为声誉风险。",
+      "tags": [
+        "第九章"
+      ],
+      "starred": false,
+      "stats": {
+        "attempts": 0,
+        "correct": 0,
+        "wrong": 0,
+        "lastPracticedAt": null,
+        "mastery": 0
+      },
+      "createdAt": 1797250355298
+    },
+    {
+      "id": "q_fintech_ch9_53",
+      "subjectId": "sub_fintech",
+      "type": "boolean",
+      "stem": "金融互联网时代，银行借助大数据、云计算、区块链等建设开发银行平台已成为银行业的发展趋势，其风险有风险敞口增大和数据共享风险。",
+      "options": [
+        {
+          "key": "A",
+          "text": "正确"
+        },
+        {
+          "key": "B",
+          "text": "错误"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "金融智能化时代，银行借助大数据、云计算、区块链等建设开发银行平台已成为银行业的发展趋势，其风险有风险敞口增大和数据共享风险。",
+      "tags": [
+        "第九章"
+      ],
+      "starred": false,
+      "stats": {
+        "attempts": 0,
+        "correct": 0,
+        "wrong": 0,
+        "lastPracticedAt": null,
+        "mastery": 0
+      },
+      "createdAt": 1797250355308
+    },
+    {
+      "id": "q_fintech_ch9_54",
+      "subjectId": "sub_fintech",
+      "type": "boolean",
+      "stem": "网上银行战略调整风险是指银行错误估计互联网银行对传统银行业务的替代程度带来风险。",
+      "options": [
+        {
+          "key": "A",
+          "text": "正确"
+        },
+        {
+          "key": "B",
+          "text": "错误"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "战略竞争风险：竞争格局误判；战略调整风险：误判互联网银行替代传统银行服务程度。",
+      "tags": [
+        "第九章"
+      ],
+      "starred": false,
+      "stats": {
+        "attempts": 0,
+        "correct": 0,
+        "wrong": 0,
+        "lastPracticedAt": null,
+        "mastery": 0
+      },
+      "createdAt": 1797250355318
+    },
+    {
+      "id": "q_fintech_ch9_55",
+      "subjectId": "sub_fintech",
+      "type": "boolean",
+      "stem": "开放银行的发展不会增加金融机构的风险敞口。",
+      "options": [
+        {
+          "key": "A",
+          "text": "正确"
+        },
+        {
+          "key": "B",
+          "text": "错误"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "开放银行的发展实际上增加了金融机构的风险敞口，包括信息和系统安全风险敞口、洗钱和欺诈风险敞口等。",
+      "tags": [
+        "第九章"
+      ],
+      "starred": false,
+      "stats": {
+        "attempts": 0,
+        "correct": 0,
+        "wrong": 0,
+        "lastPracticedAt": null,
+        "mastery": 0
+      },
+      "createdAt": 1797250355328
+    },
+    {
+      "id": "q_fintech_ch9_56",
+      "subjectId": "sub_fintech",
+      "type": "boolean",
+      "stem": "第三方支付机构的出现完全解决了买卖双方交易的信用风险问题。",
+      "options": [
+        {
+          "key": "A",
+          "text": "正确"
+        },
+        {
+          "key": "B",
+          "text": "错误"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "第三方支付机构的出现虽然在一定程度上约束了买卖双方交易的诚信行为，但由于完善的信息披露机制的缺失，信用风险依旧存在。",
+      "tags": [
+        "第九章"
+      ],
+      "starred": false,
+      "stats": {
+        "attempts": 0,
+        "correct": 0,
+        "wrong": 0,
+        "lastPracticedAt": null,
+        "mastery": 0
+      },
+      "createdAt": 1797250355338
+    },
+    {
+      "id": "q_fintech_ch9_57",
+      "subjectId": "sub_fintech",
+      "type": "boolean",
+      "stem": "操作风险仅源于客户的错误操作。",
+      "options": [
+        {
+          "key": "A",
+          "text": "正确"
+        },
+        {
+          "key": "B",
+          "text": "错误"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "操作风险也可能源于系统设计或实施中的缺陷，以及外部或内部的攻击。",
+      "tags": [
+        "第九章"
+      ],
+      "starred": false,
+      "stats": {
+        "attempts": 0,
+        "correct": 0,
+        "wrong": 0,
+        "lastPracticedAt": null,
+        "mastery": 0
+      },
+      "createdAt": 1797250355348
+    },
+    {
+      "id": "q_fintech_ch9_58",
+      "subjectId": "sub_fintech",
+      "type": "boolean",
+      "stem": "手机银行的操作风险主要来自于银行内部工作人员的操作失误。",
+      "options": [
+        {
+          "key": "A",
+          "text": "正确"
+        },
+        {
+          "key": "B",
+          "text": "错误"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "手机银行的操作风险不仅来自于银行内部工作人员，也来自于用户自身缺乏足够的安全防护意识与能力。",
+      "tags": [
+        "第九章"
+      ],
+      "starred": false,
+      "stats": {
+        "attempts": 0,
+        "correct": 0,
+        "wrong": 0,
+        "lastPracticedAt": null,
+        "mastery": 0
+      },
+      "createdAt": 1797250355358
     }
   ]
 });

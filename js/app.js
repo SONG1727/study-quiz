@@ -340,7 +340,9 @@
               if (
                 packSub.description &&
                 matched.description !== packSub.description &&
-                (matched.description === '金融科技第一章至第七章完整题库（支持按章节标签筛选抽题）' || !matched.description)
+                (matched.description === '金融科技第一章至第七章完整题库（支持按章节标签筛选抽题）' ||
+                 matched.description === '金融科技第一章至第八章完整题库（支持按章节标签筛选抽题）' ||
+                 !matched.description)
               ) {
                 matched.description = packSub.description;
                 newSubjects.push(matched);
