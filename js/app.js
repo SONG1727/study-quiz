@@ -342,6 +342,7 @@
                 matched.description !== packSub.description &&
                 (matched.description === '金融科技第一章至第七章完整题库（支持按章节标签筛选抽题）' ||
                  matched.description === '金融科技第一章至第八章完整题库（支持按章节标签筛选抽题）' ||
+                 matched.description === '金融市场学完整题库（涵盖金融市场概述、金融工具、货币市场、债券市场、股票市场、投资基金市场与外汇市场，支持按专题筛选抽题）' ||
                  !matched.description)
               ) {
                 matched.description = packSub.description;
@@ -353,6 +354,25 @@
               newSubjects.push(packSub);
             }
           });
+
+          var targetSubjectSet = {};
+          Object.keys(subjectIdMap).forEach(function (k) {
+            targetSubjectSet[subjectIdMap[k]] = true;
+          });
+          var obsoleteIds = [];
+          if (pack.obsoleteQuestionIdPattern) {
+            var obsoleteRe = new RegExp(pack.obsoleteQuestionIdPattern);
+            Object.keys(existingById).forEach(function (existingId) {
+              var oldQ = existingById[existingId];
+              if (oldQ && targetSubjectSet[oldQ.subjectId] && obsoleteRe.test(existingId)) {
+                obsoleteIds.push(existingId);
+                if (existingKeyBySubject[oldQ.subjectId]) {
+                  delete existingKeyBySubject[oldQ.subjectId][buildQuestionDedupKey(oldQ)];
+                }
+                delete existingById[existingId];
+              }
+            });
+          }
 
           var toSave = [];
           var addedCount = 0;
@@ -395,6 +415,9 @@
           });
 
           return Promise.all(newSubjects.map(function (s) { return Storage.saveSubject(s); }))
+            .then(function () {
+              return obsoleteIds.length ? Storage.bulkDeleteQuestions(obsoleteIds) : null;
+            })
             .then(function () {
               return toSave.length ? Storage.bulkSaveQuestions(toSave) : [];
             })

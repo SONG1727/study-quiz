@@ -457,12 +457,27 @@
 
   function hydrateCompactPayload(compact, builtinPacks) {
     if (!compact || typeof compact !== 'object') return null;
+    var packs = builtinPacks || StudyApp.BuiltinPacks || [];
+    var obsoletePatterns = [];
+    packs.forEach(function (pack) {
+      if (pack && pack.obsoleteQuestionIdPattern) {
+        obsoletePatterns.push(new RegExp(pack.obsoleteQuestionIdPattern));
+      }
+    });
+    function isObsoleteQuestionId(qid) {
+      return obsoletePatterns.some(function (re) { return re.test(qid); });
+    }
     if (Array.isArray(compact.questions)) {
-      return clone(compact);
+      var legacy = clone(compact);
+      if (obsoletePatterns.length) {
+        legacy.questions = legacy.questions.filter(function (q) {
+          return q && !isObsoleteQuestionId(q.id);
+        });
+      }
+      return legacy;
     }
     if (compact.v !== 2) return null;
 
-    var packs = builtinPacks || StudyApp.BuiltinPacks || [];
     var deletedSubSet = {};
     (compact.deletedSubjectIds || []).forEach(function (id) { deletedSubSet[id] = true; });
     var deletedQSet = {};
@@ -515,7 +530,7 @@
       });
     });
     (compact.customQuestions || []).forEach(function (q) {
-      if (!seenQ[q.id] && !deletedSubSet[q.subjectId] && !deletedQSet[q.id]) {
+      if (!seenQ[q.id] && !deletedSubSet[q.subjectId] && !deletedQSet[q.id] && !isObsoleteQuestionId(q.id)) {
         seenQ[q.id] = true;
         questions.push(clone(q));
       }
