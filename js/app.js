@@ -342,6 +342,7 @@
                 matched.description !== packSub.description &&
                 (matched.description === '金融科技第一章至第七章完整题库（支持按章节标签筛选抽题）' ||
                  matched.description === '金融科技第一章至第八章完整题库（支持按章节标签筛选抽题）' ||
+                 matched.description === '金融科技第一章至第九章完整题库（支持按章节标签筛选抽题）' ||
                  matched.description === '金融市场学完整题库（涵盖金融市场概述、金融工具、货币市场、债券市场、股票市场、投资基金市场与外汇市场，支持按专题筛选抽题）' ||
                  !matched.description)
               ) {
