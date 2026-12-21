@@ -3,7 +3,7 @@
   var StudyApp = (root.StudyApp = root.StudyApp || {});
   StudyApp.BuiltinPacks = StudyApp.BuiltinPacks || [];
   StudyApp.BuiltinPacks.push({
-  "id": "frm_merged_v3",
+  "id": "frm_merged_v4",
   "label": "金融风险管理（两套题库合集）",
   "subjects": [
     {
@@ -6968,25 +6968,25 @@
       "options": [
         {
           "key": "A",
-          "text": "合约规模的70%"
+          "text": "一般占成交额的1%～3%"
         },
         {
           "key": "B",
-          "text": "合约规模的75%"
+          "text": "一般占成交额的5%～20%"
         },
         {
           "key": "C",
-          "text": "合约规模的90%"
+          "text": "一般占成交额的30%～50%"
         },
         {
           "key": "D",
-          "text": "合约规模的60%"
+          "text": "一般占成交额的60%～75%"
         }
       ],
       "answer": [
         "B"
       ],
-      "explanation": "",
+      "explanation": "期货合约的初始保证金一般占成交额的5%～20%（维持保证金通常为初始保证金的75%）。",
       "tags": [
         "第五章"
       ],
