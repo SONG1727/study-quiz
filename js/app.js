@@ -37,8 +37,11 @@
     practiceAutoNext: false,
     practiceFocusMode: false,
     practiceMapOpen: false,
+    practiceExpandedSubjects: {},
     autoNextTimerId: null,
     practiceConfig: {
+      scopeMode: 'all', // 'all' | 'custom'
+      subjectScopes: {}, // { [subjectId]: 'all' | string[] }
       subjectId: 'all',
       strategy: 'random',
       types: ['single', 'multiple', 'boolean', 'short'],
@@ -719,8 +722,19 @@
   }
 
   function startChapterPractice(subjectId, tag) {
-    STATE.practiceConfig.subjectId = subjectId || 'all';
-    STATE.practiceConfig.tag = tag || 'all';
+    var sid = subjectId || 'all';
+    var nextTag = tag || 'all';
+    if (sid !== 'all') {
+      STATE.practiceConfig.scopeMode = 'custom';
+      STATE.practiceConfig.subjectScopes = {};
+      STATE.practiceConfig.subjectScopes[sid] = nextTag !== 'all' ? [nextTag] : 'all';
+      STATE.practiceExpandedSubjects = {};
+      STATE.practiceExpandedSubjects[sid] = true;
+    } else {
+      STATE.practiceConfig.scopeMode = 'all';
+      STATE.practiceConfig.subjectScopes = {};
+    }
+    syncLegacyPracticeScopeFields(STATE.practiceConfig);
     STATE.practiceConfig.strategy = 'smart';
     STATE.practiceConfig.types = ['single', 'multiple', 'boolean', 'short'];
     STATE.practiceConfig.count = '10';
@@ -969,23 +983,35 @@
   }
 
   function startQuickPractice(subjectId, strategy, count, customIds) {
-    STATE.practiceConfig.subjectId = subjectId || 'all';
-    STATE.practiceConfig.strategy = strategy || 'random';
-    STATE.practiceConfig.types = ['single', 'multiple', 'boolean', 'short'];
-    STATE.practiceConfig.tag = 'all';
-    STATE.practiceConfig.count = String(count || 10);
+    var sid = subjectId || 'all';
     if (customIds) {
       beginPracticeSession({
-        subjectId: subjectId || 'all',
+        scopeMode: 'all',
+        subjectId: sid,
         strategy: strategy || 'random',
         questionIds: customIds,
         count: 'all',
         mode: STATE.practiceConfig.mode,
         shuffleOptions: STATE.practiceConfig.shuffleOptions
       });
-    } else {
-      beginPracticeSession(STATE.practiceConfig);
+      return;
     }
+
+    if (sid !== 'all') {
+      STATE.practiceConfig.scopeMode = 'custom';
+      STATE.practiceConfig.subjectScopes = {};
+      STATE.practiceConfig.subjectScopes[sid] = 'all';
+      STATE.practiceExpandedSubjects = {};
+      STATE.practiceExpandedSubjects[sid] = true;
+    } else {
+      STATE.practiceConfig.scopeMode = 'all';
+      STATE.practiceConfig.subjectScopes = {};
+    }
+    syncLegacyPracticeScopeFields(STATE.practiceConfig);
+    STATE.practiceConfig.strategy = strategy || 'random';
+    STATE.practiceConfig.types = ['single', 'multiple', 'boolean', 'short'];
+    STATE.practiceConfig.count = String(count || 10);
+    beginPracticeSession(STATE.practiceConfig);
   }
 
   // =========================================================================
@@ -1049,6 +1075,300 @@
     return sortTagsNaturally(Object.keys(tagSet));
   }
 
+  function collectSubjectChapterMeta(subjectId) {
+    var total = 0;
+    var tagCounts = {};
+    var untaggedCount = 0;
+    STATE.questions.forEach(function (q) {
+      if (q.subjectId !== subjectId) return;
+      total += 1;
+      var qTags = Array.isArray(q.tags) ? q.tags.filter(function (t) { return Boolean(t); }) : [];
+      if (qTags.length === 0) {
+        untaggedCount += 1;
+      } else {
+        var seen = {};
+        qTags.forEach(function (t) {
+          if (seen[t]) return;
+          seen[t] = true;
+          tagCounts[t] = (tagCounts[t] || 0) + 1;
+        });
+      }
+    });
+    var sortedTags = sortTagsNaturally(Object.keys(tagCounts));
+    var tags = sortedTags.map(function (t) {
+      return { key: t, label: t, count: tagCounts[t] };
+    });
+    var allKeys = sortedTags.concat(untaggedCount > 0 ? [Engine.UNTAGGED_KEY] : []);
+    return {
+      total: total,
+      tags: tags,
+      untaggedCount: untaggedCount,
+      allKeys: allKeys
+    };
+  }
+
+  function syncLegacyPracticeScopeFields(cfg) {
+    if (!cfg) return;
+    if (cfg.scopeMode !== 'custom') {
+      cfg.subjectId = 'all';
+      cfg.tag = 'all';
+      return;
+    }
+    var scopes = cfg.subjectScopes && typeof cfg.subjectScopes === 'object' ? cfg.subjectScopes : {};
+    var subIds = Object.keys(scopes).filter(function (id) {
+      var sc = scopes[id];
+      return sc === 'all' || (Array.isArray(sc) && sc.length > 0);
+    });
+    if (subIds.length === 1) {
+      var onlyId = subIds[0];
+      var onlyScope = scopes[onlyId];
+      cfg.subjectId = onlyId;
+      if (Array.isArray(onlyScope) && onlyScope.length === 1 && onlyScope[0] !== Engine.UNTAGGED_KEY) {
+        cfg.tag = onlyScope[0];
+      } else {
+        cfg.tag = 'all';
+      }
+    } else {
+      cfg.subjectId = 'all';
+      cfg.tag = 'all';
+    }
+  }
+
+  function sanitizePracticeScopes(cfg) {
+    if (!cfg) return;
+    if (cfg.scopeMode !== 'all' && cfg.scopeMode !== 'custom') {
+      cfg.scopeMode = 'all';
+    }
+    if (!cfg.subjectScopes || typeof cfg.subjectScopes !== 'object' || Array.isArray(cfg.subjectScopes)) {
+      cfg.subjectScopes = {};
+    }
+    var validSubSet = {};
+    STATE.subjects.forEach(function (s) { validSubSet[s.id] = true; });
+    Object.keys(cfg.subjectScopes).forEach(function (subId) {
+      if (!validSubSet[subId]) {
+        delete cfg.subjectScopes[subId];
+        return;
+      }
+      var scope = cfg.subjectScopes[subId];
+      var meta = collectSubjectChapterMeta(subId);
+      if (meta.total === 0) {
+        delete cfg.subjectScopes[subId];
+        return;
+      }
+      if (scope === 'all') return;
+      if (!Array.isArray(scope)) {
+        delete cfg.subjectScopes[subId];
+        return;
+      }
+      var allowed = {};
+      meta.allKeys.forEach(function (k) { allowed[k] = true; });
+      var seen = {};
+      var cleaned = [];
+      meta.allKeys.forEach(function (k) {
+        if (scope.indexOf(k) !== -1 && allowed[k] && !seen[k]) {
+          seen[k] = true;
+          cleaned.push(k);
+        }
+      });
+      if (cleaned.length === 0) {
+        delete cfg.subjectScopes[subId];
+      } else if (meta.allKeys.length > 0 && cleaned.length === meta.allKeys.length) {
+        cfg.subjectScopes[subId] = 'all';
+      } else {
+        cfg.subjectScopes[subId] = cleaned;
+      }
+    });
+    syncLegacyPracticeScopeFields(cfg);
+  }
+
+  function countSubjectScopeQuestions(subjectId, scope) {
+    if (!scope) return 0;
+    var map = {};
+    map[subjectId] = scope;
+    return Engine.filterQuestions(STATE.questions, {
+      scopeMode: 'custom',
+      subjectScopes: map
+    }).length;
+  }
+
+  function toggleSubjectWholeScope(cfg, subjectId) {
+    if (cfg.scopeMode === 'all') {
+      cfg.scopeMode = 'custom';
+      cfg.subjectScopes = {};
+      cfg.subjectScopes[subjectId] = 'all';
+    } else {
+      if (!cfg.subjectScopes || typeof cfg.subjectScopes !== 'object') {
+        cfg.subjectScopes = {};
+      }
+      if (cfg.subjectScopes[subjectId] === 'all') {
+        delete cfg.subjectScopes[subjectId];
+      } else {
+        cfg.subjectScopes[subjectId] = 'all';
+      }
+    }
+    syncLegacyPracticeScopeFields(cfg);
+  }
+
+  function toggleChapterScope(cfg, subjectId, tagKey) {
+    var meta = collectSubjectChapterMeta(subjectId);
+    if (meta.allKeys.indexOf(tagKey) === -1) return;
+
+    if (cfg.scopeMode === 'all') {
+      cfg.scopeMode = 'custom';
+      cfg.subjectScopes = {};
+      cfg.subjectScopes[subjectId] = (meta.allKeys.length === 1 && meta.allKeys[0] === tagKey) ? 'all' : [tagKey];
+    } else {
+      if (!cfg.subjectScopes || typeof cfg.subjectScopes !== 'object') {
+        cfg.subjectScopes = {};
+      }
+      var cur = cfg.subjectScopes[subjectId];
+      var selected = cur === 'all' ? meta.allKeys.slice() : (Array.isArray(cur) ? cur.slice() : []);
+      var idx = selected.indexOf(tagKey);
+      if (idx === -1) selected.push(tagKey);
+      else selected.splice(idx, 1);
+
+      if (selected.length === 0) {
+        delete cfg.subjectScopes[subjectId];
+      } else {
+        var ordered = meta.allKeys.filter(function (k) { return selected.indexOf(k) !== -1; });
+        if (ordered.length === 0) {
+          delete cfg.subjectScopes[subjectId];
+        } else if (ordered.length === meta.allKeys.length) {
+          cfg.subjectScopes[subjectId] = 'all';
+        } else {
+          cfg.subjectScopes[subjectId] = ordered;
+        }
+      }
+    }
+    syncLegacyPracticeScopeFields(cfg);
+  }
+
+  function invertSubjectScope(cfg, subjectId) {
+    var meta = collectSubjectChapterMeta(subjectId);
+    if (!meta.allKeys.length) return;
+    if (cfg.scopeMode === 'all') {
+      cfg.scopeMode = 'custom';
+      cfg.subjectScopes = {};
+      cfg.subjectScopes[subjectId] = 'all';
+    } else {
+      if (!cfg.subjectScopes || typeof cfg.subjectScopes !== 'object') {
+        cfg.subjectScopes = {};
+      }
+      var cur = cfg.subjectScopes[subjectId];
+      var curArr = cur === 'all' ? meta.allKeys : (Array.isArray(cur) ? cur : []);
+      var inverted = meta.allKeys.filter(function (k) { return curArr.indexOf(k) === -1; });
+      if (inverted.length === 0) {
+        delete cfg.subjectScopes[subjectId];
+      } else if (inverted.length === meta.allKeys.length) {
+        cfg.subjectScopes[subjectId] = 'all';
+      } else {
+        cfg.subjectScopes[subjectId] = inverted;
+      }
+    }
+    syncLegacyPracticeScopeFields(cfg);
+  }
+
+  function describePracticeScope(rawCfg) {
+    var cfg = rawCfg || {};
+    if (cfg.subjectName) {
+      return {
+        subjectId: cfg.subjectId || 'all',
+        subjectName: cfg.subjectName
+      };
+    }
+
+    var hasScopesObj = cfg.subjectScopes && typeof cfg.subjectScopes === 'object';
+    var useScopes =
+      !cfg.questionIds &&
+      (cfg.scopeMode === 'custom' ||
+        (hasScopesObj && cfg.scopeMode !== 'all' && Object.keys(cfg.subjectScopes).length > 0));
+
+    if (useScopes) {
+      var scopes = hasScopesObj ? cfg.subjectScopes : {};
+      var subIds = [];
+      var seenSub = {};
+      STATE.subjects.forEach(function (s) {
+        var sc = scopes[s.id];
+        if (sc === 'all' || (Array.isArray(sc) && sc.length > 0)) {
+          subIds.push(s.id);
+          seenSub[s.id] = true;
+        }
+      });
+      Object.keys(scopes).forEach(function (id) {
+        if (seenSub[id]) return;
+        var sc = scopes[id];
+        if (sc === 'all' || (Array.isArray(sc) && sc.length > 0)) {
+          subIds.push(id);
+        }
+      });
+
+      if (subIds.length === 0) {
+        return { subjectId: 'all', subjectName: '未选范围' };
+      }
+
+      if (subIds.length === 1) {
+        var sid = subIds[0];
+        var subName = getQuestionSubjectName(sid);
+        var scope = scopes[sid];
+        if (scope === 'all') {
+          return { subjectId: sid, subjectName: subName };
+        }
+        var labels = scope.map(function (k) { return k === Engine.UNTAGGED_KEY ? '未分类' : k; });
+        if (labels.length === 1) {
+          return { subjectId: sid, subjectName: subName + ' · ' + labels[0] };
+        }
+        if (labels.length <= 3 && labels.every(function (l) { return l.length <= 6; })) {
+          return { subjectId: sid, subjectName: subName + ' · ' + labels.join('/') };
+        }
+        return { subjectId: sid, subjectName: subName + '（已选 ' + labels.length + ' 章）' };
+      }
+
+      var nonEmptySubs = STATE.subjects.filter(function (s) {
+        return STATE.questions.some(function (q) { return q.subjectId === s.id; });
+      });
+      var isFullAll = nonEmptySubs.length > 0 && nonEmptySubs.every(function (s) {
+        return scopes[s.id] === 'all';
+      });
+      if (isFullAll) {
+        return { subjectId: 'all', subjectName: '全科混合' };
+      }
+
+      if (subIds.length === 2) {
+        var sc1 = scopes[subIds[0]];
+        var sc2 = scopes[subIds[1]];
+        var n1 = getQuestionSubjectName(subIds[0]);
+        var n2 = getQuestionSubjectName(subIds[1]);
+        if (sc1 === 'all' && sc2 === 'all') {
+          return { subjectId: 'all', subjectName: '跨科混合：' + n1 + ' + ' + n2 };
+        }
+        var p1 = n1 + (sc1 === 'all' ? '(整科)' : '(' + sc1.length + '章)');
+        var p2 = n2 + (sc2 === 'all' ? '(整科)' : '(' + sc2.length + '章)');
+        return { subjectId: 'all', subjectName: '跨科混合：' + p1 + ' + ' + p2 };
+      }
+
+      return {
+        subjectId: 'all',
+        subjectName:
+          '跨科混合（' +
+          getQuestionSubjectName(subIds[0]) +
+          '、' +
+          getQuestionSubjectName(subIds[1]) +
+          ' 等 ' +
+          subIds.length +
+          ' 科）'
+      };
+    }
+
+    if (cfg.subjectId && cfg.subjectId !== 'all') {
+      var legacyName = getQuestionSubjectName(cfg.subjectId);
+      if (cfg.tag && cfg.tag !== 'all') {
+        legacyName += ' · ' + cfg.tag;
+      }
+      return { subjectId: cfg.subjectId, subjectName: legacyName };
+    }
+    return { subjectId: 'all', subjectName: '全科混合' };
+  }
+
   function getMatchingPoolCount(cfg) {
     var pool = Engine.filterQuestions(STATE.questions, cfg);
     if (cfg.strategy === 'wrong') {
@@ -1071,24 +1391,170 @@
 
   function renderPracticeSetup(container) {
     var cfg = STATE.practiceConfig;
-    var tags = collectTagsForSubject(cfg.subjectId);
-    if (cfg.tag !== 'all' && tags.indexOf(cfg.tag) === -1) {
-      cfg.tag = 'all';
-    }
+    sanitizePracticeScopes(cfg);
+    var scopePoolCount = Engine.filterQuestions(STATE.questions, {
+      scopeMode: cfg.scopeMode,
+      subjectScopes: cfg.subjectScopes,
+      subjectId: cfg.subjectId,
+      tag: cfg.tag
+    }).length;
     var matchCount = getMatchingPoolCount(cfg);
 
-    var subjectOptionsHtml = '<option value="all"' + (cfg.subjectId === 'all' ? ' selected' : '') + '>全部科目混合（' + STATE.questions.length + ' 题）</option>';
-    STATE.subjects.forEach(function (s) {
-      var cnt = STATE.questions.filter(function (q) { return q.subjectId === s.id; }).length;
-      subjectOptionsHtml +=
-        '<option value="' + escapeHtml(s.id) + '"' + (cfg.subjectId === s.id ? ' selected' : '') + '>' +
-        escapeHtml(s.icon + ' ' + s.name) + '（' + cnt + ' 题）</option>';
+    var isAllMode = cfg.scopeMode === 'all';
+    var customSubIds = Object.keys(cfg.subjectScopes || {}).filter(function (id) {
+      var sc = cfg.subjectScopes[id];
+      return sc === 'all' || (Array.isArray(sc) && sc.length > 0);
+    });
+    var expandableSubs = STATE.subjects.filter(function (s) {
+      return collectSubjectChapterMeta(s.id).tags.length > 0;
+    });
+    var allExpanded = expandableSubs.length > 0 && expandableSubs.every(function (s) {
+      return Boolean(STATE.practiceExpandedSubjects[s.id]);
     });
 
-    var tagOptionsHtml = '<option value="all"' + (cfg.tag === 'all' ? ' selected' : '') + '>全部标签</option>';
-    tags.forEach(function (t) {
-      tagOptionsHtml += '<option value="' + escapeHtml(t) + '"' + (cfg.tag === t ? ' selected' : '') + '>' + escapeHtml(t) + '</option>';
-    });
+    var summaryBarHtml = '';
+    if (isAllMode) {
+      summaryBarHtml =
+        '<div class="scope-summary-bar">' +
+        '  <span class="scope-summary-text">当前范围：<strong>全部科目 · 全部章节</strong>（共 <strong>' + STATE.questions.length + '</strong> 题）— 勾选下方科目整科刷题，或展开选择指定章节自由混合</span>' +
+        '</div>';
+    } else if (customSubIds.length === 0) {
+      summaryBarHtml =
+        '<div class="scope-summary-bar is-empty">' +
+        '  <span class="scope-summary-text">尚未选择任何科目或章节，请在下方勾选，或点击右上角「全科混合」</span>' +
+        '</div>';
+    } else {
+      var pillsHtml = STATE.subjects
+        .filter(function (s) { return customSubIds.indexOf(s.id) !== -1; })
+        .map(function (s) {
+          var sc = cfg.subjectScopes[s.id];
+          var meta = collectSubjectChapterMeta(s.id);
+          var pillMeta = sc === 'all' ? '整科' : (sc.length + '/' + meta.allKeys.length + ' 章');
+          return (
+            '<span class="scope-summary-pill">' +
+            '  <button type="button" class="scope-summary-pill-body" data-focus-sub="' + escapeHtml(s.id) + '" title="点击展开该科章节">' +
+            '    <span>' + escapeHtml(s.icon) + '</span>' +
+            '    <strong>' + escapeHtml(s.name) + '</strong>' +
+            '    <span class="scope-summary-pill-meta">' + escapeHtml(pillMeta) + '</span>' +
+            '  </button>' +
+            '  <button type="button" class="scope-summary-pill-remove" data-remove-sub="' + escapeHtml(s.id) + '" aria-label="移除 ' + escapeHtml(s.name) + '">×</button>' +
+            '</span>'
+          );
+        })
+        .join('');
+      var filterDiffHint = matchCount !== scopePoolCount
+        ? '（符合当前题型/策略 <strong>' + matchCount + '</strong> 题）'
+        : '';
+      summaryBarHtml =
+        '<div class="scope-summary-bar">' +
+        '  <div class="scope-summary-pills">' + pillsHtml + '</div>' +
+        '  <span class="scope-summary-count">已选范围共 <strong>' + scopePoolCount + '</strong> 题' + filterDiffHint + '</span>' +
+        '</div>';
+    }
+
+    var subjectListHtml = '';
+    if (STATE.subjects.length === 0) {
+      subjectListHtml = '<div class="scope-empty-subjects">暂无科目，请先创建科目并导入题库。</div>';
+    } else {
+      subjectListHtml = STATE.subjects
+        .map(function (s) {
+          var meta = collectSubjectChapterMeta(s.id);
+          var hasTags = meta.tags.length > 0;
+          var isDisabled = meta.total === 0;
+          var sc = isAllMode ? null : cfg.subjectScopes[s.id];
+          var isSelectedAll = !isAllMode && sc === 'all';
+          var isSelectedPartial = !isAllMode && Array.isArray(sc) && sc.length > 0;
+          var isExpanded = hasTags && Boolean(STATE.practiceExpandedSubjects[s.id]);
+          var cardCls = 'scope-subject-card';
+          if (isSelectedAll) cardCls += ' is-selected-all';
+          else if (isSelectedPartial) cardCls += ' is-selected-partial';
+          if (isExpanded) cardCls += ' is-expanded';
+          if (isDisabled) cardCls += ' is-disabled';
+
+          var selectedCount = 0;
+          var statusBadgeHtml = '';
+          if (isDisabled) {
+            statusBadgeHtml = '<span class="badge">暂无题目</span>';
+          } else if (isSelectedAll) {
+            selectedCount = meta.total;
+            statusBadgeHtml = '<span class="badge badge-primary">整科已选 · ' + selectedCount + ' 题</span>';
+          } else if (isSelectedPartial) {
+            selectedCount = countSubjectScopeQuestions(s.id, sc);
+            statusBadgeHtml = '<span class="badge badge-primary">已选 ' + sc.length + '/' + meta.allKeys.length + ' 章 · ' + selectedCount + ' 题</span>';
+          } else if (isAllMode) {
+            statusBadgeHtml = '<span class="badge">已含于全科 · ' + meta.total + ' 题</span>';
+          }
+
+          var expandCtrlHtml = hasTags
+            ? '<button type="button" class="scope-expand-btn" data-toggle-expand="' + escapeHtml(s.id) + '" aria-expanded="' + (isExpanded ? 'true' : 'false') + '">' +
+              '<span>' + (isExpanded ? '收起章节' : '选择章节 (' + meta.allKeys.length + ')') + '</span>' +
+              '<span class="scope-chevron" aria-hidden="true">▾</span>' +
+              '</button>'
+            : '<span class="scope-no-tags">' + (isDisabled ? '' : '暂无章节标签') + '</span>';
+
+          var chapterPanelHtml = '';
+          if (hasTags && isExpanded) {
+            var chipsHtml = meta.tags
+              .map(function (t) {
+                var active = !isAllMode && (sc === 'all' || (Array.isArray(sc) && sc.indexOf(t.key) !== -1));
+                return (
+                  '<button type="button" class="scope-chapter-chip' + (active ? ' active' : '') + '" data-sub="' + escapeHtml(s.id) + '" data-tag="' + escapeHtml(t.key) + '" aria-pressed="' + (active ? 'true' : 'false') + '">' +
+                  (active ? '<span class="scope-chip-check" aria-hidden="true">✓</span>' : '') +
+                  '<span class="scope-chip-label">' + escapeHtml(t.label) + '</span>' +
+                  '<span class="scope-chip-count">' + t.count + '</span>' +
+                  '</button>'
+                );
+              })
+              .join('');
+            if (meta.untaggedCount > 0) {
+              var untaggedKey = Engine.UNTAGGED_KEY;
+              var untaggedActive = !isAllMode && (sc === 'all' || (Array.isArray(sc) && sc.indexOf(untaggedKey) !== -1));
+              chipsHtml +=
+                '<button type="button" class="scope-chapter-chip' + (untaggedActive ? ' active' : '') + '" data-sub="' + escapeHtml(s.id) + '" data-tag="' + escapeHtml(untaggedKey) + '" aria-pressed="' + (untaggedActive ? 'true' : 'false') + '">' +
+                (untaggedActive ? '<span class="scope-chip-check" aria-hidden="true">✓</span>' : '') +
+                '<span class="scope-chip-label">未分类章节</span>' +
+                '<span class="scope-chip-count">' + meta.untaggedCount + '</span>' +
+                '</button>';
+            }
+            chapterPanelHtml =
+              '<div class="scope-chapter-panel">' +
+              '  <div class="scope-chapter-toolbar">' +
+              '    <span class="scope-chapter-hint">点击章节标签可多选组合，也可与其他科目章节混合</span>' +
+              '    <div class="scope-chapter-actions">' +
+              '      <button type="button" class="scope-link-btn" data-sub-all="' + escapeHtml(s.id) + '">全选本科</button>' +
+              '      <button type="button" class="scope-link-btn" data-sub-invert="' + escapeHtml(s.id) + '">反选</button>' +
+              '      <button type="button" class="scope-link-btn" data-sub-clear="' + escapeHtml(s.id) + '">清空本科</button>' +
+              '    </div>' +
+              '  </div>' +
+              '  <div class="scope-chapter-grid">' + chipsHtml + '</div>' +
+              '</div>';
+          }
+
+          return (
+            '<div class="' + cardCls + '" data-sub-card="' + escapeHtml(s.id) + '" style="--sub-accent:' + escapeHtml(s.color || 'var(--primary)') + '">' +
+            '  <div class="scope-subject-head" data-head-sub="' + escapeHtml(s.id) + '">' +
+            '    <label class="scope-subject-check">' +
+            '      <input type="checkbox" class="scope-sub-cb" data-sub="' + escapeHtml(s.id) + '"' +
+            (isSelectedAll ? ' checked' : '') +
+            (isSelectedPartial ? ' data-indeterminate="true"' : '') +
+            (isDisabled ? ' disabled' : '') + '>' +
+            '      <span class="scope-subject-icon" style="background:' + escapeHtml(s.color || 'var(--primary)') + '">' + escapeHtml(s.icon) + '</span>' +
+            '      <span class="scope-subject-info">' +
+            '        <span class="scope-subject-name">' + escapeHtml(s.name) + '</span>' +
+            '        <span class="scope-subject-total">共 ' + meta.total + ' 题' + (hasTags ? ' · ' + meta.allKeys.length + ' 个章节' : '') + '</span>' +
+            '      </span>' +
+            '    </label>' +
+            '    <div class="scope-subject-head-right">' +
+            statusBadgeHtml +
+            expandCtrlHtml +
+            '    </div>' +
+            '  </div>' +
+            chapterPanelHtml +
+            '</div>'
+          );
+        })
+        .join('');
+    }
 
     var strategies = [
       { id: 'random', title: '纯随机抽题', desc: '全池等概率打乱抽取，检验真实掌握面' },
@@ -1145,18 +1611,27 @@
     container.innerHTML =
       '<div class="practice-shell">' +
       '  <div class="page-header">' +
-      '    <div><h1 class="page-title">随机抽题练习</h1><p class="page-subtitle">自定义科目、抽题策略与题量，即刻开始刷题</p></div>' +
+      '    <div><h1 class="page-title">随机抽题练习</h1><p class="page-subtitle">支持单科多章或跨学科自由组合，自定义策略与题量即刻刷题</p></div>' +
       '  </div>' +
       '  <div class="card">' +
-      '    <div class="form-grid">' +
-      '      <div class="form-group">' +
-      '        <label class="form-label" for="setupSubjectSelect">选择科目</label>' +
-      '        <select class="select" id="setupSubjectSelect">' + subjectOptionsHtml + '</select>' +
+      '    <div class="form-group scope-picker-group">' +
+      '      <div class="scope-picker-header">' +
+      '        <div>' +
+      '          <label class="form-label" style="display:block;margin-bottom:2px;">选择科目与章节</label>' +
+      '          <div class="scope-picker-subtitle">支持单科多章、整科勾选或跨学科自由混合</div>' +
+      '        </div>' +
+      '        <div class="scope-picker-actions">' +
+      '          <button type="button" class="pill-btn' + (isAllMode ? ' active' : '') + '" id="scopeSelectAllBtn">全科混合（' + STATE.questions.length + ' 题）</button>' +
+      (expandableSubs.length > 0
+        ? '<button type="button" class="btn btn-outline btn-sm" id="scopeExpandAllBtn">' + (allExpanded ? '收起全部' : '展开全部') + '</button>'
+        : '') +
+      (!isAllMode && customSubIds.length > 0
+        ? '<button type="button" class="btn btn-outline btn-sm" id="scopeClearBtn">清空已选</button>'
+        : '') +
+      '        </div>' +
       '      </div>' +
-      '      <div class="form-group">' +
-      '        <label class="form-label" for="setupTagSelect">按知识点标签筛选</label>' +
-      '        <select class="select" id="setupTagSelect">' + tagOptionsHtml + '</select>' +
-      '      </div>' +
+      summaryBarHtml +
+      '      <div class="scope-subject-list">' + subjectListHtml + '</div>' +
       '    </div>' +
       '    <div class="form-group" style="margin-top:8px;">' +
       '      <label class="form-label">抽题策略</label>' +
@@ -1197,14 +1672,117 @@
       '  </div>' +
       '</div>';
 
-    $('setupSubjectSelect').onchange = function (e) {
-      cfg.subjectId = e.target.value;
-      renderPracticeSetup(container);
-    };
-    $('setupTagSelect').onchange = function (e) {
-      cfg.tag = e.target.value;
-      renderPracticeSetup(container);
-    };
+    var selectAllBtn = $('scopeSelectAllBtn');
+    if (selectAllBtn) {
+      selectAllBtn.onclick = function () {
+        cfg.scopeMode = 'all';
+        cfg.subjectScopes = {};
+        syncLegacyPracticeScopeFields(cfg);
+        renderPracticeSetup(container);
+      };
+    }
+    var expandAllBtn = $('scopeExpandAllBtn');
+    if (expandAllBtn) {
+      expandAllBtn.onclick = function () {
+        var nextOpen = !allExpanded;
+        expandableSubs.forEach(function (s) {
+          if (nextOpen) STATE.practiceExpandedSubjects[s.id] = true;
+          else delete STATE.practiceExpandedSubjects[s.id];
+        });
+        renderPracticeSetup(container);
+      };
+    }
+    var clearBtn = $('scopeClearBtn');
+    if (clearBtn) {
+      clearBtn.onclick = function () {
+        cfg.scopeMode = 'custom';
+        cfg.subjectScopes = {};
+        syncLegacyPracticeScopeFields(cfg);
+        renderPracticeSetup(container);
+      };
+    }
+    container.querySelectorAll('.scope-sub-cb').forEach(function (cb) {
+      cb.indeterminate = cb.getAttribute('data-indeterminate') === 'true';
+      cb.onchange = function () {
+        toggleSubjectWholeScope(cfg, cb.getAttribute('data-sub'));
+        renderPracticeSetup(container);
+      };
+    });
+    container.querySelectorAll('.scope-expand-btn').forEach(function (btn) {
+      btn.onclick = function () {
+        var sid = btn.getAttribute('data-toggle-expand');
+        if (STATE.practiceExpandedSubjects[sid]) delete STATE.practiceExpandedSubjects[sid];
+        else STATE.practiceExpandedSubjects[sid] = true;
+        renderPracticeSetup(container);
+      };
+    });
+    container.querySelectorAll('.scope-subject-head').forEach(function (head) {
+      head.onclick = function (e) {
+        var target = e && e.target;
+        if (target && typeof target.closest === 'function' && target.closest('label, input, button')) {
+          return;
+        }
+        var sid = head.getAttribute('data-head-sub');
+        if (collectSubjectChapterMeta(sid).tags.length === 0) return;
+        if (STATE.practiceExpandedSubjects[sid]) delete STATE.practiceExpandedSubjects[sid];
+        else STATE.practiceExpandedSubjects[sid] = true;
+        renderPracticeSetup(container);
+      };
+    });
+    container.querySelectorAll('.scope-chapter-chip').forEach(function (chip) {
+      chip.onclick = function () {
+        toggleChapterScope(cfg, chip.getAttribute('data-sub'), chip.getAttribute('data-tag'));
+        renderPracticeSetup(container);
+      };
+    });
+    container.querySelectorAll('[data-sub-all]').forEach(function (btn) {
+      btn.onclick = function () {
+        var sid = btn.getAttribute('data-sub-all');
+        if (cfg.scopeMode === 'all') {
+          cfg.scopeMode = 'custom';
+          cfg.subjectScopes = {};
+        }
+        cfg.subjectScopes[sid] = 'all';
+        syncLegacyPracticeScopeFields(cfg);
+        renderPracticeSetup(container);
+      };
+    });
+    container.querySelectorAll('[data-sub-invert]').forEach(function (btn) {
+      btn.onclick = function () {
+        invertSubjectScope(cfg, btn.getAttribute('data-sub-invert'));
+        renderPracticeSetup(container);
+      };
+    });
+    container.querySelectorAll('[data-sub-clear]').forEach(function (btn) {
+      btn.onclick = function () {
+        var sid = btn.getAttribute('data-sub-clear');
+        if (cfg.scopeMode === 'all') {
+          cfg.scopeMode = 'custom';
+          cfg.subjectScopes = {};
+        } else {
+          delete cfg.subjectScopes[sid];
+        }
+        syncLegacyPracticeScopeFields(cfg);
+        renderPracticeSetup(container);
+      };
+    });
+    container.querySelectorAll('[data-remove-sub]').forEach(function (btn) {
+      btn.onclick = function () {
+        var sid = btn.getAttribute('data-remove-sub');
+        delete cfg.subjectScopes[sid];
+        syncLegacyPracticeScopeFields(cfg);
+        renderPracticeSetup(container);
+      };
+    });
+    container.querySelectorAll('[data-focus-sub]').forEach(function (btn) {
+      btn.onclick = function () {
+        var sid = btn.getAttribute('data-focus-sub');
+        if (collectSubjectChapterMeta(sid).tags.length > 0) {
+          STATE.practiceExpandedSubjects[sid] = true;
+          renderPracticeSetup(container);
+        }
+      };
+    });
     container.querySelectorAll('.setup-strategy-btn').forEach(function (btn) {
       btn.onclick = function () {
         cfg.strategy = btn.getAttribute('data-strategy');
@@ -1253,8 +1831,14 @@
   }
 
   function beginPracticeSession(rawCfg) {
+    if (rawCfg === STATE.practiceConfig) {
+      sanitizePracticeScopes(rawCfg);
+    }
     var effectiveCount = rawCfg.count === 'custom' ? (Number(rawCfg.customCount) || 10) : rawCfg.count;
+    var hasCustomIds = Array.isArray(rawCfg.questionIds) && rawCfg.questionIds.length > 0;
     var selected = Engine.selectQuestions(STATE.questions, {
+      scopeMode: hasCustomIds ? 'all' : rawCfg.scopeMode,
+      subjectScopes: hasCustomIds ? null : rawCfg.subjectScopes,
       subjectId: rawCfg.subjectId,
       strategy: rawCfg.strategy,
       types: rawCfg.types,
@@ -1268,12 +1852,13 @@
       return;
     }
 
+    var scopeDesc = describePracticeScope(rawCfg);
     var items = Engine.prepareSessionItems(selected, rawCfg.shuffleOptions);
     stopPracticeTimer();
 
     STATE.practiceSession = {
-      subjectId: rawCfg.subjectId || 'all',
-      subjectName: rawCfg.subjectId && rawCfg.subjectId !== 'all' ? getQuestionSubjectName(rawCfg.subjectId) : '全科混合',
+      subjectId: scopeDesc.subjectId,
+      subjectName: scopeDesc.subjectName,
       strategy: rawCfg.strategy || 'random',
       strategyLabel: rawCfg.questionIds ? '错题重练' : (STRATEGY_LABELS[rawCfg.strategy] || '随机抽题'),
       mode: rawCfg.mode || 'instant',
@@ -2059,7 +2644,16 @@
     if (retryWrongBtn) {
       retryWrongBtn.onclick = function () {
         var ids = wrongItems.map(function (it) { return it.questionId; });
-        startQuickPractice(ses.subjectId, 'random', ids.length, ids);
+        beginPracticeSession({
+          scopeMode: 'all',
+          subjectId: ses.subjectId || 'all',
+          subjectName: ses.subjectName,
+          strategy: 'random',
+          questionIds: ids,
+          count: 'all',
+          mode: STATE.practiceConfig.mode,
+          shuffleOptions: STATE.practiceConfig.shuffleOptions
+        });
       };
     }
     container.querySelectorAll('[data-sum-filter]').forEach(function (btn) {
@@ -3455,6 +4049,11 @@
     STATE.practiceSession = null;
     STATE.practicePhase = 'setup';
     STATE.practiceMapOpen = false;
+    STATE.practiceExpandedSubjects = {};
+    STATE.practiceConfig.scopeMode = 'all';
+    STATE.practiceConfig.subjectScopes = {};
+    STATE.practiceConfig.subjectId = 'all';
+    STATE.practiceConfig.tag = 'all';
     STATE.bankSelectedIds = {};
     STATE.bankRevealedIds = {};
     STATE.bankExpandedIds = {};

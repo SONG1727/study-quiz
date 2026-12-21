@@ -2,6 +2,7 @@
   'use strict';
 
   var StudyApp = (root.StudyApp = root.StudyApp || {});
+  var UNTAGGED_KEY = '__untagged__';
 
   function shuffleArray(arr) {
     var copy = arr.slice();
@@ -66,20 +67,46 @@
     var cfg = config || {};
     var res = (allQuestions || []).slice();
 
-    if (cfg.subjectId && cfg.subjectId !== 'all') {
-      res = res.filter(function (q) { return q.subjectId === cfg.subjectId; });
+    var hasScopesObj = cfg.subjectScopes && typeof cfg.subjectScopes === 'object';
+    var useScopes =
+      cfg.scopeMode === 'custom' ||
+      (hasScopesObj && cfg.scopeMode !== 'all' && Object.keys(cfg.subjectScopes).length > 0);
+
+    if (useScopes) {
+      var scopes = hasScopesObj ? cfg.subjectScopes : {};
+      res = res.filter(function (q) {
+        var scope = scopes[q.subjectId];
+        if (!scope) return false;
+        if (scope === 'all') return true;
+        if (Array.isArray(scope)) {
+          if (scope.length === 0) return false;
+          var qTags = Array.isArray(q.tags) ? q.tags : [];
+          if (qTags.length === 0) {
+            return scope.indexOf(UNTAGGED_KEY) !== -1;
+          }
+          for (var i = 0; i < qTags.length; i++) {
+            if (scope.indexOf(qTags[i]) !== -1) return true;
+          }
+          return false;
+        }
+        return false;
+      });
+    } else {
+      if (cfg.subjectId && cfg.subjectId !== 'all') {
+        res = res.filter(function (q) { return q.subjectId === cfg.subjectId; });
+      }
+
+      if (cfg.tag && cfg.tag !== 'all') {
+        res = res.filter(function (q) {
+          return Array.isArray(q.tags) && q.tags.indexOf(cfg.tag) !== -1;
+        });
+      }
     }
 
     if (Array.isArray(cfg.types) && cfg.types.length > 0 && cfg.types.length < 4) {
       var typeSet = {};
       cfg.types.forEach(function (t) { typeSet[t] = true; });
       res = res.filter(function (q) { return typeSet[q.type]; });
-    }
-
-    if (cfg.tag && cfg.tag !== 'all') {
-      res = res.filter(function (q) {
-        return Array.isArray(q.tags) && q.tags.indexOf(cfg.tag) !== -1;
-      });
     }
 
     if (Array.isArray(cfg.questionIds) && cfg.questionIds.length > 0) {
@@ -263,6 +290,7 @@
   }
 
   StudyApp.PracticeEngine = {
+    UNTAGGED_KEY: UNTAGGED_KEY,
     shuffleArray: shuffleArray,
     computeQuestionWeight: computeQuestionWeight,
     filterQuestions: filterQuestions,
